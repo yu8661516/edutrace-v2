@@ -4,10 +4,12 @@ from __future__ import annotations
 import json
 from datetime import timedelta
 
+import pytest
+
 from edutrace.models import CourseTask, KnowledgeUnit, StudentState, TaskDependency, TeachingIntervention, utcnow
 from edutrace.pipeline import build_course_from_files
 from edutrace.serializers import course_detail
-from edutrace.tutoring.classroom import create_question, learning_center, serve_material, submit_answer
+from edutrace.tutoring.classroom import create_question, explain_reading, learning_center, serve_material, serve_reading, submit_answer
 from edutrace.tutoring.qa import answer_question, retrieve_chunks
 from edutrace.tutoring.scheduler import (
     ACTION_ZH,
@@ -152,6 +154,100 @@ def test_material_structured_sections_and_substantive_concept_explanation(db, sa
     assert mat["action_note"] and "掌握度" in mat["action_note"]
     assert "掌握度约" not in mat["explanation"]
     assert mat["key_points"] and mat["example"] and mat["check_question"] and mat["citations"]
+
+
+def _task_for_unit(db, course, title):
+    rows = db.query(CourseTask).filter(CourseTask.course_id == course.id).all()
+    for t in rows:
+        u = db.get(KnowledgeUnit, t.unit_id)
+        if u is not None and u.title == title:
+            return t
+    raise AssertionError(f"task for unit {title} not found")
+
+
+def test_reading_view_exposes_original_text_and_offline_explain_fallback(db, samples):
+    """V2.3 原文优先：默认返回教材原文段落；按需精讲在无 LLM 时诚实回退离线导读。"""
+    course = _course(db, samples, focus="栈", depth="understand", budget=300)
+    task_id = _task_for_unit(db, course, "栈").id
+    reading = serve_reading(db, course, task_id)
+    assert reading["meta"]["has_original"] is True and reading["meta"]["source_count"] >= 2
+    src = reading["sources"][0]
+    assert src["document_title"] and src["section"] and src["page"] >= 1 and src.get("fallback") is False
+    joined = "\n".join(src["paragraphs"])
+    assert "栈" in joined and "后进先出" in joined and len(src["paragraphs"]) >= 3
+    assert "后进先出" in reading["terms"] and "栈溢出" in reading["terms"] and "Stack" in reading["terms"]
+    sup = reading["supplements"]
+    assert sup["key_point_items"] and sup["example"] and sup["check_question"] and sup["misconceptions"]
+    assert reading["task"]["id"] == task_id and reading["action"] in ACTION_ZH
+    # 阅读原文即视为开始学习（not_started -> in_progress），但不产生掌握度证据
+    assert db.get(CourseTask, task_id).status == "in_progress"
+    assert db.query(StudentState).filter_by(course_id=course.id, unit_id=reading["unit"]["id"]).count() == 0
+
+    # 离线按需精讲（整节中的第 1 段）
+    res = explain_reading(db, course, task_id, mode="simple", paragraph_index=0)
+    assert res["explained_by"] == "offline_guide" and res["cached"] is False
+    assert res["target"]["paragraph_index"] == 0 and res["target"]["label"] == "第 1 段"
+    assert len(res["explanation"]) >= 80 and res["takeaway"] and res["citations"]
+    assert "离线" in res["note"] and "未启用" in res["note"]
+
+    # 四种模式 + 选中原文片段 + 整节
+    for mode in ("simple", "example", "prereq", "contrast"):
+        r = explain_reading(db, course, task_id, mode=mode, selection="后进先出是栈最本质的约束")
+        assert r["explained_by"] == "offline_guide" and r["target"]["is_selection"] is True
+        assert len(r["explanation"]) >= 40 and r["takeaway"] and r["mode_zh"]
+    whole = explain_reading(db, course, task_id, mode="example")
+    assert whole["target"]["label"] == "本节原文" and "例子" in (whole["explanation"] + whole["takeaway"])
+    whole_prereq = explain_reading(db, course, task_id, mode="prereq")
+    assert "线性表" in whole_prereq["explanation"]
+
+    # 非法参数
+    with pytest.raises(ValueError):
+        explain_reading(db, course, task_id, mode="bad-mode")
+    with pytest.raises(ValueError):
+        explain_reading(db, course, task_id, paragraph_index=999)
+    with pytest.raises(ValueError):
+        explain_reading(db, course, task_id, chunk_id=999999)
+
+    # 按需精讲记录教学干预（on_demand_explain），不产生学习事件/掌握度证据
+    exps = [e for e in db.query(TeachingIntervention).filter_by(course_id=course.id, action="EXPLAIN").all()
+            if (e.meta or {}).get("kind") == "on_demand_explain"]
+    assert len(exps) >= 5 and all((e.meta or {}).get("explained_by") == "offline_guide" for e in exps)
+    assert db.query(StudentState).filter_by(course_id=course.id).count() == 0
+
+
+def test_on_demand_explain_llm_quality_cache_and_fallback(db, samples):
+    """V2.3 按需精讲：LLM 成功时标注 AI 生成并缓存；输出过短/失败时回退离线导读。"""
+
+    class FakeLLM:
+        enabled = True
+
+        def __init__(self, explanation="这段原文在讲栈的后进先出特性。\n\n可以把它想成一摞盘子：最后放上去的盘子最先被拿走，这就是原文说的 LIFO。",
+                         takeaway="栈是后进先出"):
+            self.calls = 0
+            self.explanation = explanation
+            self.takeaway = takeaway
+
+        def chat_json(self, system, user, temperature=0.2):
+            self.calls += 1
+            assert "【精讲模式】" in user and "后进先出" in user
+            return {"explanation": self.explanation, "takeaway": self.takeaway}
+
+    course = _course(db, samples, focus="栈", depth="understand", budget=300)
+    task_id = _task_for_unit(db, course, "栈").id
+    fake = FakeLLM()
+    r1 = explain_reading(db, course, task_id, mode="simple", paragraph_index=1, llm=fake)
+    assert r1["explained_by"] == "llm" and r1["cached"] is False and fake.calls == 1
+    assert "AI 生成" in r1["note"] and "LIFO" in r1["explanation"] and r1["takeaway"] == "栈是后进先出"
+    # 相同（模式, 段落）命中缓存，不重复调用
+    r2 = explain_reading(db, course, task_id, mode="simple", paragraph_index=1, llm=fake)
+    assert r2["cached"] is True and fake.calls == 1 and r2["explanation"] == r1["explanation"]
+    # 换模式需重新生成
+    r3 = explain_reading(db, course, task_id, mode="contrast", paragraph_index=1, llm=fake)
+    assert r3["explained_by"] == "llm" and r3["cached"] is False and fake.calls == 2 and r3["mode_zh"] == "对比易混"
+    # 输出过短（寥寥数语）→ 自动回退离线导读
+    bad = FakeLLM(explanation="栈就是后进先出。", takeaway="")
+    r4 = explain_reading(db, course, task_id, mode="example", paragraph_index=2, llm=bad)
+    assert r4["explained_by"] == "offline_guide" and "离线" in r4["note"] and len(r4["explanation"]) >= 40
 
 
 def test_answer_correct_completes_task_and_mastery_rises(db, samples):

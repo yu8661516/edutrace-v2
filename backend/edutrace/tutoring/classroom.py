@@ -15,6 +15,7 @@ from ..memory.status import needs_consolidation, task_stage
 from ..models import Assessment, Course, CourseTask, KnowledgeUnit, LearningEvent, MemoryClaim, utcnow
 from ..utils import shorten
 from .qa import answer_question
+from .reading import build_reading_payload, explain_reading_text
 from .scheduler import ACTION_ZH, next_recommendation, recommendation_for_task, task_summary
 from .teaching import generate_material
 
@@ -67,6 +68,67 @@ def serve_material(session: Session, course: Course, task_id: int, action: Optio
     material["relevance"] = task.meta.get("relevance") if task.meta else None
     session.flush()
     return material
+
+
+def serve_reading(session: Session, course: Course, task_id: int, now: Optional[datetime] = None) -> dict:
+    """V2.3 学习入口：默认返回教材原文（全文段落）+ 离线辅助要点；不调用 LLM、不写材料缓存。"""
+    now = now or utcnow()
+    task = _get_task(session, course, task_id)
+    unit = _get_unit(session, task)
+    rec = recommendation_for_task(session, course, task, now)
+    payload = build_reading_payload(session, unit, rec.get("state") or {})
+    if task.status != "completed":
+        _ensure_in_progress(session, course, task, now, reason="reading_served")
+    payload["task"] = {
+        "id": task.id,
+        "title": task.title,
+        "level": task.level,
+        "level_zh": LEVEL_ZH.get(task.level, task.level),
+        "estimated_minutes": task.estimated_minutes,
+        "objectives": task.objectives or [],
+        "unit_id": unit.id,
+    }
+    payload["task_status"] = task.status
+    payload["action"] = rec["action"]
+    payload["action_zh"] = ACTION_ZH.get(rec["action"], rec["action"])
+    payload["rationale"] = rec["rationale"]
+    payload["state"] = rec.get("state")
+    payload["action_note"] = payload["supplements"].get("action_note")
+    payload["relevance"] = task.meta.get("relevance") if task.meta else None
+    session.flush()
+    return payload
+
+
+def explain_reading(
+    session: Session,
+    course: Course,
+    task_id: int,
+    *,
+    mode: str = "simple",
+    selection: Optional[str] = None,
+    chunk_id: Optional[int] = None,
+    paragraph_index: Optional[int] = None,
+    llm=None,
+    now: Optional[datetime] = None,
+) -> dict:
+    """V2.3 按需精讲：整节原文 / 某一段 / 选中文本；LLM 不可用时自动回退离线导读。"""
+    now = now or utcnow()
+    task = _get_task(session, course, task_id)
+    unit = _get_unit(session, task)
+    rec = recommendation_for_task(session, course, task, now)
+    return explain_reading_text(
+        session,
+        course,
+        task,
+        unit,
+        rec.get("state") or {},
+        rec.get("rationale") or "",
+        mode=mode,
+        selection=selection,
+        chunk_id=chunk_id,
+        paragraph_index=paragraph_index,
+        llm=llm,
+    )
 
 
 def create_question(session: Session, course: Course, task_id: int, llm=None, purpose: str = "practice", now: Optional[datetime] = None) -> dict:

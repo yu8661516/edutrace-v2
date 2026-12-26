@@ -1,6 +1,6 @@
 {
-  "passed": 162,
-  "total": 162,
+  "passed": 165,
+  "total": 165,
   "results": [
     {
       "name": "A1 /api/health 200 且 status=ok",
@@ -778,6 +778,21 @@
       "detail": null
     },
     {
+      "name": "L10 原文阅读接口：返回教材原文段落（来源/章节/页码）、术语与离线辅助要点，不调用 LLM",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L11 按需精讲（离线）：段落精讲返回 offline_guide、目标段落与引用，并明确标注未启用大模型",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L12 按需精讲：选中片段可按模式生成；非法模式/越界段落 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
       "name": "L3 未登录与无效 Token 访问受保护接口 → 401",
       "ok": true,
       "detail": null
@@ -788,7 +803,7 @@
       "detail": null
     },
     {
-      "name": "L5 账号数据隔离：新账号课程列表为空，查看/取材料/出题/删除他人课程均 404",
+      "name": "L5 账号数据隔离：新账号课程列表为空，查看/取材料/原文/精讲/出题/删除他人课程均 404",
       "ok": true,
       "detail": null
     },

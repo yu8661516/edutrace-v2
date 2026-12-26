@@ -54,6 +54,13 @@ class CorrectMemoryRequest(BaseModel):
     source: str = "teacher"  # teacher：教师/系统审核修正；student：学生自述修正（置信度较低）
 
 
+class ExplainRequest(BaseModel):
+    mode: str = "simple"  # simple / example / prereq / contrast
+    selection: Optional[str] = None
+    source_chunk_id: Optional[int] = None
+    paragraph_index: Optional[int] = None
+
+
 class ForgetMemoryRequest(BaseModel):
     unit_id: int
     dimension: Optional[str] = None

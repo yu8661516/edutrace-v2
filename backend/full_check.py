@@ -1139,6 +1139,40 @@ def main():
               and bool(lmat.get("citations")),
               {"len": len(exp_text), "paras": len(lmat.get("concept_paragraphs") or []) if isinstance(lmat, dict) else None,
                "points": len(lmat.get("key_point_items") or []) if isinstance(lmat, dict) else None})
+        st, lread = req("GET", f"/api/courses/{l_cid}/tasks/{l_tid}/reading") if (l_cid and l_tid) else (None, {})
+        lsrcs = lread.get("sources") or [] if isinstance(lread, dict) else []
+        lfirst = lsrcs[0] if lsrcs else {}
+        lparas = lfirst.get("paragraphs") or []
+        ljoined = "\n".join(lparas)
+        lsup = (lread.get("supplements") or {}) if isinstance(lread, dict) else {}
+        check("L10 原文阅读接口：返回教材原文段落（来源/章节/页码）、术语与离线辅助要点，不调用 LLM",
+              st == 200 and bool(lsrcs) and bool(lfirst.get("document_title")) and bool(lfirst.get("section"))
+              and bool(lfirst.get("page")) and bool(lparas) and bool(ljoined.strip())
+              and bool(lread.get("terms")) and bool(lsup.get("key_point_items")) and bool(lsup.get("example"))
+              and bool(lread.get("action_note")) and bool((lread.get("meta") or {}).get("explain_modes")),
+              {"st": st, "sources": len(lsrcs), "paras": len(lparas), "terms": len(lread.get("terms") or []) if isinstance(lread, dict) else 0})
+        lfirst_chunk = lfirst.get("chunk_id")
+        st_exp, lexp = req("POST", f"/api/courses/{l_cid}/tasks/{l_tid}/explain",
+                           {"mode": "simple", "source_chunk_id": lfirst_chunk, "paragraph_index": 0}) if lsrcs else (None, {})
+        check("L11 按需精讲（离线）：段落精讲返回 offline_guide、目标段落与引用，并明确标注未启用大模型",
+              st_exp == 200 and lexp.get("explained_by") == "offline_guide" and lexp.get("cached") is False
+              and (lexp.get("target") or {}).get("paragraph_index") == 0
+              and (lexp.get("target") or {}).get("label") == "第 1 段"
+              and len(lexp.get("explanation") or "") >= 80 and bool(lexp.get("takeaway"))
+              and bool(lexp.get("citations")) and "离线" in lexp.get("note", "") and "未启用" in lexp.get("note", ""),
+              {"st": st_exp, "by": lexp.get("explained_by") if isinstance(lexp, dict) else lexp,
+               "target": lexp.get("target") if isinstance(lexp, dict) else None})
+        st_sel, lsel = req("POST", f"/api/courses/{l_cid}/tasks/{l_tid}/explain",
+                           {"mode": "example", "selection": "栈"}) if (l_cid and l_tid) else (None, {})
+        st_badm, _ = req("POST", f"/api/courses/{l_cid}/tasks/{l_tid}/explain", {"mode": "bogus"}) if (l_cid and l_tid) else (None, None)
+        st_badp, _ = req("POST", f"/api/courses/{l_cid}/tasks/{l_tid}/explain",
+                         {"mode": "simple", "source_chunk_id": lfirst_chunk, "paragraph_index": 9999}) if lsrcs else (None, None)
+        check("L12 按需精讲：选中片段可按模式生成；非法模式/越界段落 → 400",
+              st_sel == 200 and (lsel.get("target") or {}).get("is_selection") is True
+              and lsel.get("mode_zh") == "举个例子" and len(lsel.get("explanation") or "") >= 30
+              and st_badm == 400 and st_badp == 400,
+              {"sel": st_sel, "sel_by": lsel.get("explained_by") if isinstance(lsel, dict) else lsel,
+               "mode": st_badm, "para": st_badp})
         st_noauth, _ = req("GET", "/api/courses", auth=False)
         st_badtok, _ = req("GET", "/api/courses", auth=False, headers={"Authorization": "Bearer invalid-token"})
         check("L3 未登录与无效 Token 访问受保护接口 → 401", st_noauth == 401 and st_badtok == 401, (st_noauth, st_badtok))
@@ -1152,13 +1186,17 @@ def main():
         st, llist = req("GET", "/api/courses", token=lt)
         st_other, _ = req("GET", f"/api/courses/{l_cid}", token=lt)
         st_other_mat, _ = req("GET", f"/api/courses/{l_cid}/tasks/{l_tid}/material", token=lt)
+        st_other_read, _ = req("GET", f"/api/courses/{l_cid}/tasks/{l_tid}/reading", token=lt)
+        st_other_exp, _ = req("POST", f"/api/courses/{l_cid}/tasks/{l_tid}/explain", {"mode": "simple"}, token=lt)
         st_other_ans, _ = req("POST", f"/api/courses/{l_cid}/tasks/{l_tid}/question", token=lt)
         st_other_del, _ = req("DELETE", f"/api/courses/{l_cid}", token=lt)
-        check("L5 账号数据隔离：新账号课程列表为空，查看/取材料/出题/删除他人课程均 404",
+        check("L5 账号数据隔离：新账号课程列表为空，查看/取材料/原文/精讲/出题/删除他人课程均 404",
               st == 200 and llist.get("courses") == [] and st_other == 404 and st_other_mat == 404
+              and st_other_read == 404 and st_other_exp == 404
               and st_other_ans == 404 and st_other_del == 404,
               {"list": llist.get("courses") if isinstance(llist, dict) else llist,
-               "get": st_other, "mat": st_other_mat, "q": st_other_ans, "del": st_other_del})
+               "get": st_other, "mat": st_other_mat, "read": st_other_read, "explain": st_other_exp,
+               "q": st_other_ans, "del": st_other_del})
         st, lseed = req("POST", "/api/demo/seed", {"force": True}, token=lt)
         lseed_id = lseed.get("id") if st == 200 else None
         st_l, llist2 = req("GET", "/api/courses", token=lt) if lseed_id else (None, {})

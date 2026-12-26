@@ -63,7 +63,14 @@ from ..serializers import (
     memory_view,
     task_detail_view,
 )
-from ..tutoring.classroom import create_question, learning_center, serve_material, submit_answer
+from ..tutoring.classroom import (
+    create_question,
+    explain_reading,
+    learning_center,
+    serve_material,
+    serve_reading,
+    submit_answer,
+)
 from ..tutoring.qa import answer_question
 from ..tutoring.scheduler import (
     ACTION_ZH,
@@ -77,6 +84,7 @@ from .schemas import (
     AskRequest,
     CorrectMemoryRequest,
     CourseFromSamplesRequest,
+    ExplainRequest,
     ForgetMemoryRequest,
     LoginRequest,
     RegisterRequest,
@@ -539,6 +547,48 @@ def get_material(
         raise HTTPException(status_code=404, detail=str(exc))
     db.commit()
     return material
+
+
+@app.get("/api/courses/{course_id}/tasks/{task_id}/reading")
+def get_reading(
+    course_id: int,
+    task_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """V2.3 原文优先：返回单元对应教材原文段落（多教材分来源）、术语与离线辅助要点（不调用 LLM）。"""
+    course = _get_course(db, course_id, user)
+    try:
+        reading = serve_reading(db, course, task_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    db.commit()
+    return reading
+
+
+@app.post("/api/courses/{course_id}/tasks/{task_id}/explain")
+def post_explain(
+    course_id: int,
+    task_id: int,
+    req: ExplainRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """V2.3 按需精讲：整节 / 段落 / 选中片段；未启用 LLM 时回退离线结构化导读。不直接更新掌握度。"""
+    course = _get_course(db, course_id, user)
+    task = db.get(CourseTask, task_id)
+    if task is None or task.course_id != course.id:
+        raise HTTPException(status_code=404, detail="教学任务不存在")
+    try:
+        result = explain_reading(
+            db, course, task_id,
+            mode=req.mode, selection=req.selection, chunk_id=req.source_chunk_id,
+            paragraph_index=req.paragraph_index, llm=get_llm(),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    db.commit()
+    return result
 
 
 @app.post("/api/courses/{course_id}/tasks/{task_id}/question")

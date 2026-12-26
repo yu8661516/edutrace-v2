@@ -711,3 +711,31 @@ def generate_material(
     }
     material["prerequisites_titles"] = prerequisites
     return material
+
+
+def build_supplements(session: Session, unit: KnowledgeUnit, state: Optional[dict] = None) -> dict:
+    """离线辅助材料（不调用 LLM、不写缓存/干预）：关键要点、示例、误区、自检等。
+
+    供「教材原文优先」阅读页的次级 Tab 使用，也作为按需精讲离线模式的素材来源。
+    """
+    citations = _citations(session, unit)
+    details = _detail_entities(session, unit)
+    prerequisites = _prereq_titles(session, unit)
+    content = _template_material(
+        "INTRODUCE",
+        unit,
+        state or {"mastery": 0.25, "confidence": 0.0, "dimension_zh": "尚无学习证据"},
+        citations,
+        details,
+        prerequisites,
+    )
+    return {
+        "key_point_items": content["key_point_items"],
+        "key_points": content["key_points"],
+        "example": content["example"],
+        "misconceptions": content["misconceptions"],
+        "check_question": content["check_question"],
+        "objectives": content["objectives"],
+        "detail_names": content["detail_names"],
+        "action_note": content["action_note"],
+    }

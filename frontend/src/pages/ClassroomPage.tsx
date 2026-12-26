@@ -13,8 +13,6 @@ import {
 import { useApp } from "../store";
 import type { Recommendation } from "../types";
 
-const ACTION_OPTIONS = Object.keys(ACTION);
-
 const PRIORITY_FIELDS: { key: string; label: string; weight: number; neg?: boolean }[] = [
   { key: "goal_relevance", label: "目标相关 G", weight: 0.25 },
   { key: "weakness", label: "薄弱度 W", weight: 0.23 },
@@ -24,187 +22,280 @@ const PRIORITY_FIELDS: { key: string; label: string; weight: number; neg?: boole
   { key: "time_cost", label: "时间成本 C", weight: 0.1, neg: true },
 ];
 
-const SECTION_KIND_LABEL: Record<string, string> = {
-  definition: "先抓住核心",
-  concept: "顺着思路读",
-  points: "必须掌握",
-  example: "学会应用",
-  warning: "避开误区",
-  check: "检验理解",
+const EXPLAIN_MODE_LABELS: Record<string, string> = {
+  simple: "通俗解释",
+  example: "举个例子",
+  prereq: "联系先修",
+  contrast: "对比易混",
 };
 
-/** 把讲解中的「关键术语」轻度高亮，避免大段纯文字带来的阅读疲劳。 */
-function richText(text: string) {
-  const parts = String(text || "").split(/(「[^」]{1,30}」)/g);
-  return parts.map((part, i) =>
-    /^「[^」]{1,30}」$/.test(part) ? (
-      <strong key={i} className="mat-term">
-        {part}
-      </strong>
-    ) : (
-      part
-    ),
+const EXPLAIN_MODE_HINTS: Record<string, string> = {
+  simple: "把这段原文换成更通俗的话，解释关键术语",
+  example: "用一个具体例子说明这段原文",
+  prereq: "读懂这段需要哪些先修知识",
+  contrast: "辨析最容易混淆的概念、前提与条件",
+};
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** 原文视图：对知识图谱术语做高亮（优先匹配更长的词）。 */
+function highlightTerms(text: string, terms: string[]) {
+  const valid = (terms || []).filter((t) => t && t.length >= 2).slice(0, 40);
+  if (!valid.length) return text;
+  const pattern = new RegExp(`(${valid.map(escapeRegex).join("|")})`, "gi");
+  const lookup = new Set(valid.map((t) => t.toLowerCase()));
+  return String(text || "")
+    .split(pattern)
+    .map((part, i) =>
+      lookup.has(part.toLowerCase()) ? (
+        <mark key={i} className="orig-term">
+          {part}
+        </mark>
+      ) : (
+        part
+      ),
+    );
+}
+
+function cleanBlockText(text: string): string {
+  return String(text || "")
+    .replace(/\*\*/g, "")
+    .trim();
+}
+
+function splitParagraphs(text: string): string[] {
+  return cleanBlockText(text)
+    .split(/\n\s*\n/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** 教材原文（主视图）：按来源展示完整段落，段落可单独请求精讲，支持选中文字。 */
+function OriginalReading({
+  source,
+  terms,
+  selectionText,
+  onSelectText,
+  onExplainParagraph,
+  explainDisabled,
+}: {
+  source: any;
+  terms: string[];
+  selectionText: string;
+  onSelectText: (text: string) => void;
+  onExplainParagraph: (index: number) => void;
+  explainDisabled: boolean;
+}) {
+  const handleMouseUp = () => {
+    const sel = window.getSelection();
+    const raw = sel ? sel.toString() : "";
+    const text = raw.replace(/\s+/g, " ").trim();
+    if (text.length >= 6) onSelectText(text.slice(0, 1200));
+  };
+  const paragraphs: string[] = source?.paragraphs || [];
+  return (
+    <div className="original-wrap">
+      <div className="original-head">
+        <div>
+          <div className="mat-kicker">教材原文 · 先自己读</div>
+          <div className="original-doc">
+            {source.document_title}
+            {source.section ? ` · ${source.section}` : ""}
+          </div>
+          <div className="original-meta">
+            {source.chapter && source.chapter !== source.section && <span>所属：{source.chapter}</span>}
+            {source.page && (
+              <span>
+                第 {source.page}
+                {source.page_end && source.page_end !== source.page ? `–${source.page_end}` : ""} 页
+              </span>
+            )}
+            <span>共 {paragraphs.length} 段</span>
+            {source.fallback && <span className="orig-warning">仅保留抽取引文（未找到完整原文块）</span>}
+          </div>
+        </div>
+        {selectionText && <div className="orig-selection-flag">已选中 {selectionText.length} 字</div>}
+      </div>
+      <div className="original-body" onMouseUp={handleMouseUp}>
+        {paragraphs.map((p, i) => (
+          <div className="orig-para-row" key={i}>
+            <span className="orig-para-no">{i + 1}</span>
+            <p className="orig-para">{highlightTerms(p, terms)}</p>
+            <button
+              type="button"
+              className="orig-para-btn"
+              disabled={explainDisabled}
+              onClick={() => onExplainParagraph(i)}
+              title="只看不懂这一段？让 AI 结合原文讲清楚"
+            >
+              精讲这段
+            </button>
+          </div>
+        ))}
+      </div>
+      <div className="orig-hint">读原文时如果卡住：可直接点某段右侧「精讲这段」，或用鼠标选中任意片段（≥6 字）后点下方「解释选中片段」。</div>
+    </div>
   );
 }
 
-function paragraphClass(text: string, index: number, sectionId: string): string {
-  if (sectionId !== "concept") return "mat-p";
-  if (index === 0) return "mat-p mat-p-lead";
-  if (/^(这些内容建立在|把上面的要点)/.test(text)) return "mat-p mat-p-note";
-  return "mat-p";
-}
-
-function materialSections(m: any): any[] {
-  if (Array.isArray(m?.sections) && m.sections.length) return m.sections;
-  const secs: any[] = [];
-  if (m?.definition) secs.push({ id: "definition", title: "概念定义", kind: "definition", text: m.definition });
-  if (m?.explanation) {
-    secs.push({
-      id: "concept",
-      title: "概念精讲",
-      kind: "concept",
-      paragraphs: String(m.explanation).split(/\n\s*\n/).filter((x: string) => x.trim()),
-    });
+/** 按需精讲结果面板：明确区分 LLM 生成 / 离线导读，并标注原文出处与提示。 */
+function ExplainPanel({
+  explain,
+  loading,
+  error,
+  activeMode,
+}: {
+  explain: any | null;
+  loading: boolean;
+  error: string | null;
+  activeMode: string;
+}) {
+  if (loading) {
+    return (
+      <div className="explain-panel explain-panel-loading">
+        <span className="explain-spark">✦</span> 正在基于教材原文与知识图谱生成「{EXPLAIN_MODE_LABELS[activeMode] || activeMode}」…
+      </div>
+    );
   }
-  if (m?.key_points?.length) {
-    secs.push({
-      id: "points",
-      title: "关键要点",
-      kind: "points",
-      items: m.key_points.map((k: string, i: number) => ({ title: `要点 ${i + 1}`, text: k })),
-    });
+  if (error) {
+    return (
+      <div className="explain-panel explain-panel-error">
+        <ErrorBox error={error} />
+      </div>
+    );
   }
-  if (m?.example) secs.push({ id: "example", title: "示例与应用", kind: "example", paragraphs: [m.example] });
-  if (m?.check_question) secs.push({ id: "check", title: "自我检查", kind: "check", paragraphs: [m.check_question] });
-  return secs;
-}
-
-function MaterialContent({ material, onStartPractice }: { material: any; onStartPractice: () => void }) {
-  const sections = materialSections(material);
-  const generated =
-    material.generated_by === "cache" ? "缓存复用" : material.generated_by === "llm" ? "LLM 生成" : "离线结构化讲义";
-  const mastery = Math.round((material.state?.mastery ?? 0) * 100);
-  const stage = material.state?.dimension_zh && material.state.dimension_zh !== "无学习证据"
-    ? material.state.dimension_zh
-    : "尚无学习证据";
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(`mat-${id}`);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  if (!explain) return null;
+  const isLLM = explain.explained_by === "llm";
   return (
-    <div className="material-v2">
-      <div className="mat-hero">
+    <div className={`explain-panel ${isLLM ? "is-llm" : "is-offline"}`}>
+      <div className="explain-panel-head">
         <div>
-          <div className="mat-kicker">学习材料 · {material.action_zh || material.action}</div>
-          <h2 className="mat-title">{material.title}</h2>
-          <div className="mat-meta-row">
-            <span className="mat-meta-chip">生成方式：{generated}</span>
-            <span className="mat-meta-chip">当前维度：{stage}</span>
-            <span className="mat-meta-chip">掌握度约 {mastery}%</span>
-            {material.task?.estimated_minutes ? <span className="mat-meta-chip">建议 {material.task.estimated_minutes} 分钟</span> : null}
+          <div className="explain-kicker">按需精讲 · {explain.mode_zh || EXPLAIN_MODE_LABELS[explain.mode] || explain.mode}</div>
+          <div className="explain-target">
+            {explain.target?.label || "原文"}
+            {explain.target?.document_title ? ` · ${explain.target.document_title}` : ""}
+            {explain.target?.paragraph_index !== null && explain.target?.paragraph_index !== undefined
+              ? `（第 ${explain.target.paragraph_index + 1} 段）`
+              : ""}
           </div>
         </div>
-        {sections.length > 0 && (
-          <div className="mat-toc" aria-label="本节内容导航">
-            {sections.map((sec: any, i: number) => (
-              <button key={sec.id || i} type="button" className="mat-toc-btn" onClick={() => scrollTo(sec.id || `sec${i}`)}>
-                {String(i + 1).padStart(2, "0")} {sec.title}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="explain-badges">
+          <span className={`explain-badge ${isLLM ? "badge-llm" : "badge-offline"}`}>
+            {isLLM ? "LLM 生成" : "离线导读（未启用大模型）"}
+          </span>
+          {explain.cached && <span className="explain-badge badge-cache">缓存复用</span>}
+        </div>
       </div>
-
-      {material.action_note && (
-        <div className="mat-guide">
-          <span className="mat-guide-tag">本节怎么学</span>
-          <span>{material.action_note}</span>
+      <div className="explain-body">
+        {splitParagraphs(explain.explanation).map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </div>
+      {explain.takeaway && (
+        <div className="explain-takeaway">
+          <span>一句话记住</span>
+          {explain.takeaway}
         </div>
       )}
+      <div className="explain-foot">
+        {(explain.citations || []).map((c: any, i: number) => (
+          <span key={i} className="explain-cite">
+            参考原文：{c.document_title}
+            {c.page ? ` 第 ${c.page} 页` : ""}
+          </span>
+        ))}
+        {explain.note && <span className="explain-note">{explain.note}</span>}
+      </div>
+    </div>
+  );
+}
 
-      {Array.isArray(material.objectives) && material.objectives.length > 0 && (
-        <div className="mat-objectives">
-          <div className="mat-objectives-title">学完本节，你将能够</div>
-          <ul>
-            {material.objectives.slice(0, 4).map((o: string, i: number) => (
-              <li key={i}>{o}</li>
-            ))}
-          </ul>
+/** 次级 Tab：知识图谱整理的要点、示例、误区与自检（离线，不调用 LLM）。 */
+function SupplementsView({
+  supplements,
+  onBack,
+  onStartPractice,
+}: {
+  supplements: any;
+  onBack: () => void;
+  onStartPractice: () => void;
+}) {
+  const sup = supplements || {};
+  const items: any[] = sup.key_point_items || [];
+  const misconceptions: any[] = sup.misconceptions || [];
+  return (
+    <div className="supplements">
+      <div className="supp-head">
+        <div>
+          <div className="supp-title">知识要点、示例与自测</div>
+          <div className="supp-desc">以下内容由知识图谱离线整理（不调用大模型），适合读完原文后用来核对重点、检查理解。</div>
         </div>
-      )}
-
-      {material.rationale && (
-        <details className="mat-why">
-          <summary>为什么这样教？（推荐依据与学习状态）</summary>
-          <p>{material.rationale}</p>
-          {material.state?.conflict && <p>提示：当前存在矛盾证据，系统已优先安排诊断，请结合练习与自检如实作答。</p>}
-        </details>
-      )}
-
-      <div className="mat-sections">
-        {sections.map((sec: any, idx: number) => {
-          const secId = sec.id || `sec${idx}`;
-          const kind = sec.kind || sec.id || "concept";
-          return (
-            <section key={secId} id={`mat-${secId}`} className={`mat-section mat-kind-${kind}`}>
-              <header className="mat-section-head">
-                <span className="mat-section-no">{String(idx + 1).padStart(2, "0")}</span>
-                <h3>{sec.title}</h3>
-                {SECTION_KIND_LABEL[kind] && <span className="mat-section-tag">{SECTION_KIND_LABEL[kind]}</span>}
-              </header>
-              {sec.text && <p className="mat-definition">{richText(sec.text)}</p>}
-              {Array.isArray(sec.extra) && sec.extra.length > 0 && (
-                <div className="mat-definition-extra">
-                  {sec.extra.map((x: string, i: number) => (
-                    <span key={i}>{x}</span>
-                  ))}
-                </div>
-              )}
-              {Array.isArray(sec.paragraphs) &&
-                sec.paragraphs.map((p: string, i: number) => (
-                  <p key={i} className={paragraphClass(p, i, secId)}>
-                    {richText(p)}
-                  </p>
-                ))}
-              {Array.isArray(sec.items) && sec.items.length > 0 && (
-                <div className="mat-items">
-                  {sec.items.map((it: any, i: number) => (
-                    <div className="mat-item" key={i}>
-                      <div className="mat-item-no">{i + 1}</div>
-                      <div className="mat-item-body">
-                        {it.title && <div className="mat-item-title">{richText(it.title)}</div>}
-                        <div className="mat-item-text">{richText(it.text)}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </section>
-          );
-        })}
+        <button type="button" className="btn btn-sm" onClick={onBack}>
+          ← 回到教材原文
+        </button>
       </div>
 
-      {material.citations?.length > 0 && (
-        <details className="mat-sources">
-          <summary>教材原文与出处（{material.citations.length} 条）—— 回到原文核对</summary>
-          <div className="citations">
-            {material.citations.map((c: any, i: number) => (
-              <div key={i} className="citation">
-                <div className="citation-head">
-                  <span className="citation-no">[{i + 1}]</span>《{c.document_title}》
-                  {c.page ? ` · 第 ${c.page} 页` : ""}
-                  {c.node_name ? ` · ${c.node_name}` : ""}
+      {items.length > 0 && (
+        <div className="supp-block mat-kind-points">
+          <div className="supp-block-title">关键要点</div>
+          <div className="mat-items">
+            {items.map((it: any, i: number) => (
+              <div className="mat-item" key={i}>
+                <div className="mat-item-no">{i + 1}</div>
+                <div className="mat-item-body">
+                  <div className="mat-item-title">{it.title}</div>
+                  <div className="mat-item-text">{it.text}</div>
                 </div>
-                <div className="citation-quote">“{c.quote}”</div>
               </div>
             ))}
           </div>
-        </details>
+        </div>
+      )}
+
+      {sup.example && (
+        <div className="supp-block mat-kind-example">
+          <div className="supp-block-title">示例与应用</div>
+          {splitParagraphs(String(sup.example)).map((p, i) => (
+            <p className="mat-p" key={i}>
+              {p}
+            </p>
+          ))}
+        </div>
+      )}
+
+      {misconceptions.length > 0 && (
+        <div className="supp-block mat-kind-warning">
+          <div className="supp-block-title">常见误区</div>
+          <div className="mat-items">
+            {misconceptions.map((it: any, i: number) => (
+              <div className="mat-item" key={i}>
+                <div className="mat-item-no">{i + 1}</div>
+                <div className="mat-item-body">
+                  <div className="mat-item-title">{it.title || "常见误区"}</div>
+                  <div className="mat-item-text">{it.text}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {sup.check_question && (
+        <div className="supp-block mat-kind-check">
+          <div className="supp-block-title">自我检查</div>
+          {splitParagraphs(String(sup.check_question)).map((p, i) => (
+            <p className="mat-p" key={i}>
+              {p}
+            </p>
+          ))}
+        </div>
       )}
 
       <div className="material-actions">
-        <button className="btn btn-primary" onClick={onStartPractice}>
-          开始练习与作答 →
+        <button type="button" className="btn btn-primary" onClick={onStartPractice}>
+          读完了？开始练习与作答 →
         </button>
       </div>
     </div>
@@ -224,11 +315,18 @@ export default function ClassroomPage() {
   const [recLoading, setRecLoading] = useState(false);
 
   const [tab, setTab] = useState("material");
-  const [actionOverride, setActionOverride] = useState("");
-  const [material, setMaterial] = useState<any | null>(null);
-  const [materialLoading, setMaterialLoading] = useState(false);
-  const [materialError, setMaterialError] = useState<string | null>(null);
-  const [materialTick, setMaterialTick] = useState(0);
+  const [reading, setReading] = useState<any | null>(null);
+  const [readingLoading, setReadingLoading] = useState(false);
+  const [readingError, setReadingError] = useState<string | null>(null);
+  const [readingTick, setReadingTick] = useState(0);
+  const [sourceIdx, setSourceIdx] = useState(0);
+  const [matSubTab, setMatSubTab] = useState<"reading" | "notes">("reading");
+  const [selectionText, setSelectionText] = useState("");
+  const [explainMode, setExplainMode] = useState("simple");
+  const [explain, setExplain] = useState<any | null>(null);
+  const [explainTarget, setExplainTarget] = useState<any | null>(null);
+  const [explainLoading, setExplainLoading] = useState(false);
+  const [explainError, setExplainError] = useState<string | null>(null);
 
   const [diagnosis, setDiagnosis] = useState<any | null>(null);
   const [diagnosisLoading, setDiagnosisLoading] = useState(false);
@@ -273,12 +371,17 @@ export default function ClassroomPage() {
   useEffect(() => {
     setTaskId(null);
     setRec(null);
-    setMaterial(null);
+    setReading(null);
     setQuestion(null);
     setResult(null);
     setQaHistory([]);
     setAnswer("");
-    setActionOverride("");
+    setSourceIdx(0);
+    setMatSubTab("reading");
+    setSelectionText("");
+    setExplain(null);
+    setExplainTarget(null);
+    setExplainError(null);
     setTab("material");
     if (!currentId) return;
     const q = queryTask ? Number(queryTask) : NaN;
@@ -302,36 +405,75 @@ export default function ClassroomPage() {
       setResult(null);
       setAnswer("");
       setAnswerError(null);
-      setActionOverride("");
       setTab("material");
+      setMatSubTab("reading");
+      setSelectionText("");
+      setExplain(null);
+      setExplainTarget(null);
+      setExplainError(null);
     },
     [setSearchParams],
   );
 
-  // 加载学习材料
+  // V2.3 加载教材原文（默认视图）+ 离线辅助要点；不调用 LLM
   useEffect(() => {
     if (!currentId || !taskId) return;
     let cancelled = false;
-    setMaterialLoading(true);
-    setMaterialError(null);
-    const url = `/api/courses/${currentId}/tasks/${taskId}/material${actionOverride ? `?action=${actionOverride}` : ""}`;
-    getJSON(url)
-      .then((m) => {
-        if (!cancelled) setMaterial(m);
+    setReadingLoading(true);
+    setReadingError(null);
+    setSelectionText("");
+    setExplain(null);
+    setExplainTarget(null);
+    setExplainError(null);
+    setMatSubTab("reading");
+    getJSON(`/api/courses/${currentId}/tasks/${taskId}/reading`)
+      .then((r) => {
+        if (!cancelled) {
+          setReading(r);
+          setSourceIdx(0);
+        }
       })
       .catch((e) => {
         if (!cancelled) {
-          setMaterial(null);
-          setMaterialError(errText(e));
+          setReading(null);
+          setReadingError(errText(e));
         }
       })
       .finally(() => {
-        if (!cancelled) setMaterialLoading(false);
+        if (!cancelled) setReadingLoading(false);
       });
     return () => {
       cancelled = true;
     };
-  }, [currentId, taskId, actionOverride, materialTick]);
+  }, [currentId, taskId, readingTick]);
+
+  // 按需精讲：整节原文 / 某一段 / 选中的原文片段（用户点击后才请求）
+  const runExplain = useCallback(
+    async (target: any, modeArg?: string) => {
+      if (!currentId || !taskId) return;
+      const mode = modeArg || explainMode;
+      const source = reading?.sources?.[sourceIdx];
+      setExplainMode(mode);
+      setExplainTarget(target);
+      setExplainLoading(true);
+      setExplainError(null);
+      setExplain(null);
+      try {
+        const body: any = { mode };
+        if (source?.chunk_id !== undefined && source?.chunk_id !== null) body.source_chunk_id = source.chunk_id;
+        if (target.kind === "paragraph") body.paragraph_index = target.paragraphIndex;
+        if (target.kind === "selection") body.selection = target.selectionText || selectionText;
+        const res = await postJSON(`/api/courses/${currentId}/tasks/${taskId}/explain`, body);
+        setExplain(res);
+        refreshCurrent().catch(() => undefined);
+      } catch (e) {
+        setExplainError(errText(e));
+      } finally {
+        setExplainLoading(false);
+      }
+    },
+    [currentId, taskId, reading, sourceIdx, explainMode, selectionText, refreshCurrent],
+  );
 
   // 加载多跳先修根因诊断（先修图谱 × 长期记忆）；作答完成后刷新
   useEffect(() => {
@@ -351,7 +493,7 @@ export default function ClassroomPage() {
     return () => {
       cancelled = true;
     };
-  }, [currentId, taskId, result, materialTick]);
+  }, [currentId, taskId, result, readingTick]);
 
   // 首次切到「练习与作答」时按需出题
   useEffect(() => {
@@ -374,10 +516,10 @@ export default function ClassroomPage() {
       cancelled = true;
     };
   // 注意：questionLoading 不能放进依赖（否则 setQuestionLoading(true) 会触发 cleanup 取消请求并卡在加载态）
-  }, [tab, currentId, taskId, question, result, submitting, materialTick]);
+  }, [tab, currentId, taskId, question, result, submitting, readingTick]);
 
   const task = useMemo(() => current?.tasks.find((t) => t.id === taskId) || null, [current, taskId]);
-  const unit = useMemo(() => current?.units.find((u) => u.id === (task?.unit_id ?? material?.task?.unit_id)) || null, [current, task, material]);
+  const unit = useMemo(() => current?.units.find((u) => u.id === (task?.unit_id ?? reading?.task?.unit_id ?? reading?.unit?.id)) || null, [current, task, reading]);
 
   async function submitAnswer() {
     if (!currentId || !taskId || !question || !answer.trim() || submitting) return;
@@ -426,7 +568,7 @@ export default function ClassroomPage() {
       setResult(null);
       setQuestion(null);
       setAnswer("");
-      setMaterialTick((x) => x + 1);
+      setReadingTick((x) => x + 1);
       setTab("material");
     }
   }
@@ -530,44 +672,191 @@ export default function ClassroomPage() {
             <Card
               title={
                 <span>
-                  学习材料{" "}
-                  {material?.action && <span className={`action-badge action-${material.action}`}>{material.action_zh || material.action}</span>}
+                  学习材料 <span className="material-priority-badge">先读原文 · 按需精讲</span>
                 </span>
               }
               subtitle={
-                material
-                  ? `教学动作：${ACTION[material.action] || material.action} · 生成方式：${
-                      material.generated_by === "cache" ? "缓存复用" : material.generated_by === "llm" ? "LLM 生成" : "离线结构化讲义"
-                    } · 掌握度约 ${Math.round((material.state?.mastery ?? 0) * 100)}%`
+                reading
+                  ? `当前任务：${reading.task?.title || task?.title || "学习任务"} · 掌握度约 ${Math.round((reading.state?.mastery ?? 0) * 100)}% · 原文来自 ${reading.meta?.source_count || 0} 个教材来源`
                   : undefined
               }
               right={
                 <div className="inline-tools">
-                  <select
-                    className="input input-sm"
-                    value={actionOverride}
-                    onChange={(e) => setActionOverride(e.target.value)}
-                    title="指定教学动作（缺省由调度器决定）"
-                  >
-                    <option value="">动作：自动（按学情）</option>
-                    {ACTION_OPTIONS.map((a) => (
-                      <option key={a} value={a}>
-                        指定：{ACTION[a]}（{a}）
-                      </option>
-                    ))}
-                  </select>
-                  <button className="btn btn-sm" onClick={() => setMaterialTick((x) => x + 1)}>
-                    刷新
+                  <button className="btn btn-sm" onClick={() => setReadingTick((x) => x + 1)} disabled={readingLoading}>
+                    刷新原文
                   </button>
                 </div>
               }
             >
-              <ErrorBox error={materialError} />
-              {materialLoading && <Loading text="正在按当前学情生成学习材料…" />}
-              {!materialLoading && material && (
-                <MaterialContent material={material} onStartPractice={() => setTab("practice")} />
-              )}
-              {!materialLoading && !material && !materialError && <Empty text="暂无材料" />}
+              <ErrorBox error={readingError} />
+              {readingLoading && !reading && <Loading text="正在加载教材原文与本节要点…" />}
+              {reading && (() => {
+                const sources: any[] = reading.sources || [];
+                const safeIdx = sourceIdx < sources.length ? sourceIdx : 0;
+                const source = sources[safeIdx] || null;
+                const modeZh = EXPLAIN_MODE_LABELS[explainMode] || explainMode;
+                return (
+                  <div className="material-v3">
+                    {reading.action_note && (
+                      <div className="mat-guide">
+                        <span className="mat-guide-tag">本节怎么学</span>
+                        <span>{reading.action_note}</span>
+                      </div>
+                    )}
+                    {Array.isArray(reading.supplements?.objectives) && reading.supplements.objectives.length > 0 && (
+                      <div className="mat-objectives">
+                        <div className="mat-objectives-title">学完本节，你将能够</div>
+                        <ul>
+                          {reading.supplements.objectives.slice(0, 4).map((o: string, i: number) => (
+                            <li key={i}>{o}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {reading.rationale && (
+                      <details className="mat-why">
+                        <summary>为什么这样教？（推荐依据与学习状态）</summary>
+                        <p>{reading.rationale}</p>
+                      </details>
+                    )}
+
+                    <div className="mat-subtabs">
+                      <button type="button" className={matSubTab === "reading" ? "active" : ""} onClick={() => setMatSubTab("reading")}>
+                        ① 教材原文
+                      </button>
+                      <button type="button" className={matSubTab === "notes" ? "active" : ""} onClick={() => setMatSubTab("notes")}>
+                        ② 要点 · 示例 · 误区 · 自测
+                      </button>
+                    </div>
+
+                    {matSubTab === "reading" && (
+                      source ? (
+                        <>
+                          {sources.length > 1 && (
+                            <div className="orig-source-tabs">
+                              <span className="orig-source-label">教材来源（{sources.length}）：</span>
+                              {sources.map((s: any, i: number) => (
+                                <button
+                                  key={`${s.chunk_id ?? "c"}-${i}`}
+                                  type="button"
+                                  className={`orig-source-btn ${i === safeIdx ? "active" : ""}`}
+                                  onClick={() => {
+                                    setSourceIdx(i);
+                                    setSelectionText("");
+                                    setExplain(null);
+                                    setExplainTarget(null);
+                                    setExplainError(null);
+                                  }}
+                                >
+                                  {s.document_title}
+                                  {s.section ? ` · ${s.section}` : ""}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+
+                          <OriginalReading
+                            source={source}
+                            terms={reading.terms || []}
+                            selectionText={selectionText}
+                            explainDisabled={explainLoading}
+                            onSelectText={(text) => {
+                              setSelectionText(text);
+                              setExplain(null);
+                              setExplainTarget(null);
+                              setExplainError(null);
+                            }}
+                            onExplainParagraph={(idx) => runExplain({ kind: "paragraph", paragraphIndex: idx })}
+                          />
+
+                          <div className="explain-bar">
+                            <div className="explain-bar-main">
+                              <div className="explain-bar-title">没看懂？让 AI 只基于原文与知识图谱帮你讲清楚</div>
+                              <div className="explain-modes" role="group" aria-label="精讲模式">
+                                {Object.entries(EXPLAIN_MODE_LABELS).map(([key, label]) => (
+                                  <button
+                                    key={key}
+                                    type="button"
+                                    title={EXPLAIN_MODE_HINTS[key]}
+                                    className={`explain-mode ${explainMode === key ? "active" : ""}`}
+                                    onClick={() => {
+                                      setExplainMode(key);
+                                      if (explainTarget) runExplain(explainTarget, key);
+                                    }}
+                                  >
+                                    {label}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                            <div className="explain-bar-actions">
+                              <button
+                                type="button"
+                                className="btn btn-sm btn-primary"
+                                disabled={explainLoading}
+                                onClick={() => runExplain({ kind: "whole" })}
+                              >
+                                AI 精讲本节原文
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-sm"
+                                disabled={explainLoading || !selectionText}
+                                onClick={() => runExplain({ kind: "selection", selectionText })}
+                              >
+                                解释选中片段{selectionText ? `（${selectionText.length} 字）` : ""}
+                              </button>
+                            </div>
+                          </div>
+                          {selectionText && (
+                            <div className="selection-tip">
+                              已选中：<i>{selectionText.slice(0, 90)}{selectionText.length > 90 ? "…" : ""}</i>
+                              <button
+                                type="button"
+                                className="link-btn"
+                                onClick={() => {
+                                  setSelectionText("");
+                                  setExplain(null);
+                                  setExplainTarget(null);
+                                }}
+                              >
+                                清除选中
+                              </button>
+                            </div>
+                          )}
+                          {!explain && !explainLoading && !explainError && (
+                            <div className="explain-placeholder">
+                              建议先自己把原文读一遍；确实卡住时再点「AI 精讲本节原文」「精讲这段」或选中文字后「解释选中片段」——当前模式：<b>{modeZh}</b>（{EXPLAIN_MODE_HINTS[explainMode]}）。
+                            </div>
+                          )}
+                          <ExplainPanel explain={explain} loading={explainLoading} error={explainError} activeMode={explainMode} />
+                          <div className="reading-next">
+                            <button type="button" className="btn btn-primary" onClick={() => setTab("practice")}>
+                              读完原文，开始练习与作答 →
+                            </button>
+                          </div>
+                        </>
+                      ) : (
+                        <div className="orig-empty">
+                          <p>本单元暂无可用的教材原文片段。请查看「要点 · 示例 · 误区 · 自测」，或回到课程编排页重新导入教材。</p>
+                          <button type="button" className="btn btn-sm" onClick={() => setMatSubTab("notes")}>
+                            查看要点与自测
+                          </button>
+                        </div>
+                      )
+                    )}
+
+                    {matSubTab === "notes" && (
+                      <SupplementsView
+                        supplements={reading.supplements || {}}
+                        onBack={() => setMatSubTab("reading")}
+                        onStartPractice={() => setTab("practice")}
+                      />
+                    )}
+                  </div>
+                );
+              })()}
+              {!readingLoading && !reading && !readingError && <Empty text="暂无学习材料" />}
             </Card>
           )}
 
