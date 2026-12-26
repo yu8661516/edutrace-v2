@@ -1,6 +1,6 @@
 {
-  "passed": 152,
-  "total": 152,
+  "passed": 162,
+  "total": 162,
   "results": [
     {
       "name": "A1 /api/health 200 且 status=ok",
@@ -34,6 +34,11 @@
     },
     {
       "name": "A7 /api/samples 返回 4 份样例且含跨学科样本（经济学）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A7b 新账号注册成功：返回 Bearer Token 与用户信息，成为当前登录用户",
       "ok": true,
       "detail": null
     },
@@ -759,6 +764,51 @@
     },
     {
       "name": "K8 清理诊断测试课程",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L1 学习材料为结构化讲义：定义/概念精讲/关键要点/示例/常见误区/自我检查分节清晰",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L2 概念精讲具备可学习内容（多段、≥260 字、≥3 要点），并与学情提示/推荐依据分离",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L3 未登录与无效 Token 访问受保护接口 → 401",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L4 重复用户名注册→409；错误密码登录→401；弱密码注册→400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L5 账号数据隔离：新账号课程列表为空，查看/取材料/出题/删除他人课程均 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L6 新账号一键载入演示课程归属本人（12 任务），原账号不可见",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L7 登录返回新会话；/auth/me 可用；退出后该会话失效而其他会话仍有效",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L8 内置演示账号（demo）可登录，/auth/me 标记 demo_account=true",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "L9 清理 L 组测试课程（原账号课程 + 新账号演示课程）",
       "ok": true,
       "detail": null
     }

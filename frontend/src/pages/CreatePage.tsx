@@ -111,7 +111,7 @@ export default function CreatePage() {
     setError(null);
     setBusy("seed");
     try {
-      const detail = await postJSON<CourseDetail>("/api/demo/seed", { force: true, user_id: 1 });
+      const detail = await postJSON<CourseDetail>("/api/demo/seed", { force: false });
       applyDetail(detail);
       await refreshCourses();
       setLastSeed(

@@ -10,12 +10,24 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from .. import __version__
+from ..auth import (
+    create_session,
+    ensure_demo_account,
+    hash_password,
+    normalize_username,
+    revoke_token,
+    user_for_token,
+    user_public,
+    validate_password,
+    validate_username,
+    verify_password,
+)
 from ..config import DIMENSIONS, DIMENSION_ZH, LEVEL_ZH, DEPTH_ZH, UPLOAD_DIR, normalize_depth
 from ..curriculum.compiler import compile_course
 from ..db import get_db, init_db
@@ -66,6 +78,8 @@ from .schemas import (
     CorrectMemoryRequest,
     CourseFromSamplesRequest,
     ForgetMemoryRequest,
+    LoginRequest,
+    RegisterRequest,
     ReplanRequest,
     SeedDemoRequest,
 )
@@ -79,7 +93,7 @@ async def lifespan(app: FastAPI):
 
     db = SessionLocal()
     try:
-        ensure_user(db, 1, "演示学习者")
+        ensure_demo_account(db)
         db.commit()
     finally:
         db.close()
@@ -108,9 +122,35 @@ app.add_middleware(
 # --------------------------------------------------------------------------- #
 # 辅助
 # --------------------------------------------------------------------------- #
-def _get_course(db: Session, course_id: int) -> Course:
+def _extract_bearer(authorization: Optional[str]) -> Optional[str]:
+    if not authorization:
+        return None
+    parts = authorization.strip().split(None, 1)
+    if len(parts) == 2 and parts[0].lower() == "bearer" and parts[1].strip():
+        return parts[1].strip()
+    return None
+
+
+def get_current_user(
+    authorization: Optional[str] = Header(default=None),
+    db: Session = Depends(get_db),
+) -> User:
+    """从 Authorization: Bearer <token> 解析当前登录用户；未登录返回 401。"""
+    token = _extract_bearer(authorization)
+    user = user_for_token(db, token) if token else None
+    if user is None:
+        raise HTTPException(
+            status_code=401,
+            detail="未登录或登录已过期，请先登录",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return user
+
+
+def _get_course(db: Session, course_id: int, user: Optional[User] = None) -> Course:
     course = db.get(Course, course_id)
-    if course is None:
+    # 对非所有者统一返回 404，避免暴露他人课程是否存在
+    if course is None or (user is not None and course.user_id != user.id):
         raise HTTPException(status_code=404, detail=f"课程 {course_id} 不存在")
     return course
 
@@ -195,11 +235,75 @@ def samples():
     return {"samples": list_sample_files()}
 
 
-@app.get("/api/users")
-def list_users(db: Session = Depends(get_db)):
-    ensure_user(db, 1, "演示学习者")
+# --------------------------------------------------------------------------- #
+# 账号认证（注册 / 登录 / 当前用户 / 退出）
+# --------------------------------------------------------------------------- #
+def _auth_payload(db: Session, user: User) -> Dict[str, Any]:
+    token, sess = create_session(db, user.id)
     db.commit()
-    return {"users": [{"id": u.id, "name": u.name, "email": u.email} for u in db.query(User).order_by(User.id).all()]}
+    return {
+        "token": token,
+        "token_type": "bearer",
+        "expires_at": sess.expires_at.isoformat(),
+        "user": user_public(user),
+    }
+
+
+@app.post("/api/auth/register")
+def register(req: RegisterRequest, db: Session = Depends(get_db)):
+    """注册独立账号并自动登录，后续课程与学习记忆均归属于该账号。"""
+    try:
+        username = validate_username(req.username)
+        password = validate_password(req.password)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    existing = db.query(User).filter(func.lower(User.username) == username).first()
+    if existing is not None:
+        raise HTTPException(status_code=409, detail="该用户名已被注册，请换一个")
+    email = (req.email or "").strip()[:120] or None
+    if email and ("@" not in email or " " in email or email.startswith("@") or email.endswith("@")):
+        raise HTTPException(status_code=400, detail="邮箱格式不正确")
+    display_name = (req.name or "").strip()[:80] or username
+    user = User(name=display_name, username=username, password_hash=hash_password(password), email=email)
+    db.add(user)
+    db.flush()
+    return _auth_payload(db, user)
+
+
+@app.post("/api/auth/login")
+def login(req: LoginRequest, db: Session = Depends(get_db)):
+    username = normalize_username(req.username)
+    user = db.query(User).filter(func.lower(User.username) == username).first()
+    if user is None or not verify_password(req.password or "", user.password_hash):
+        raise HTTPException(status_code=401, detail="用户名或密码错误")
+    return _auth_payload(db, user)
+
+
+@app.get("/api/auth/me")
+def auth_me(user: User = Depends(get_current_user)):
+    return {"user": user_public(user), "demo_account": user.id == 1 and user.username == "demo"}
+
+
+@app.post("/api/auth/logout")
+def logout(
+    authorization: Optional[str] = Header(default=None),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    revoke_token(db, _extract_bearer(authorization))
+    db.commit()
+    return {"ok": True}
+
+
+@app.get("/api/users")
+def list_users(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """兼容旧接口：仅返回公开的 id / 名称 / 用户名（不含邮箱与密码信息）。"""
+    return {
+        "users": [
+            {"id": u.id, "name": u.name, "username": u.username}
+            for u in db.query(User).order_by(User.id).all()
+        ]
+    }
 
 
 # --------------------------------------------------------------------------- #
@@ -213,7 +317,7 @@ async def create_course(
     time_budget_minutes: int = Form(240),
     focus_topics: str = Form(""),
     preferences: str = Form(""),
-    user_id: int = Form(1),
+    user: User = Depends(get_current_user),
     files: List[UploadFile] = File(...),
     db: Session = Depends(get_db),
 ):
@@ -243,7 +347,7 @@ async def create_course(
 
     try:
         course = build_course_from_files(
-            db, int(user_id), title.strip(), goal, depth, int(time_budget_minutes), prefs, payload_files
+            db, int(user.id), title.strip(), goal, depth, int(time_budget_minutes), prefs, payload_files
         )
         db.commit()
     except ValueError as exc:
@@ -256,7 +360,11 @@ async def create_course(
 
 
 @app.post("/api/courses/from-samples")
-def create_course_from_samples(req: CourseFromSamplesRequest, db: Session = Depends(get_db)):
+def create_course_from_samples(
+    req: CourseFromSamplesRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
     names = req.sample_files
     paths = sample_paths(names)
     if names:
@@ -275,7 +383,7 @@ def create_course_from_samples(req: CourseFromSamplesRequest, db: Session = Depe
     files = [{"filename": p.name, "content": p.read_bytes()} for p in paths]
     try:
         course = build_course_from_files(
-            db, int(req.user_id), req.title.strip(), req.goal, req.depth,
+            db, int(user.id), req.title.strip(), req.goal, req.depth,
             max(15, int(req.time_budget_minutes)), prefs, files,
         )
         db.commit()
@@ -286,10 +394,10 @@ def create_course_from_samples(req: CourseFromSamplesRequest, db: Session = Depe
 
 
 @app.get("/api/courses")
-def list_courses(user_id: int = 1, db: Session = Depends(get_db)):
+def list_courses(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     rows = (
         db.query(Course)
-        .filter(Course.user_id == user_id)
+        .filter(Course.user_id == user.id)
         .order_by(Course.id.desc())
         .all()
     )
@@ -298,23 +406,28 @@ def list_courses(user_id: int = 1, db: Session = Depends(get_db)):
 
 
 @app.get("/api/courses/{course_id}")
-def get_course(course_id: int, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def get_course(course_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    course = _get_course(db, course_id, user)
     return course_detail(db, course)
 
 
 @app.delete("/api/courses/{course_id}")
-def delete_course(course_id: int, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def delete_course(course_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    course = _get_course(db, course_id, user)
     _delete_course_rows(db, course_id)
     db.commit()
     return {"deleted": True, "course_id": course_id, "title": course.title}
 
 
 @app.post("/api/courses/{course_id}/replan")
-def replan_course(course_id: int, req: ReplanRequest, db: Session = Depends(get_db)):
+def replan_course(
+    course_id: int,
+    req: ReplanRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
     """调整目标/深度/预算/偏好后重新编译课程（保留任务完成状态按单元-层级匹配）。"""
-    course = _get_course(db, course_id)
+    course = _get_course(db, course_id, user)
     normalized_depth: Optional[str] = None
     if req.depth is not None:
         try:
@@ -367,14 +480,19 @@ def replan_course(course_id: int, req: ReplanRequest, db: Session = Depends(get_
 # 知识图谱 / 任务
 # --------------------------------------------------------------------------- #
 @app.get("/api/courses/{course_id}/graph")
-def get_graph(course_id: int, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def get_graph(course_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    course = _get_course(db, course_id, user)
     return graph_view(db, course)
 
 
 @app.get("/api/courses/{course_id}/tasks/{task_id}")
-def get_task(course_id: int, task_id: int, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def get_task(
+    course_id: int,
+    task_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    course = _get_course(db, course_id, user)
     task = db.get(CourseTask, task_id)
     if task is None or task.course_id != course.id:
         raise HTTPException(status_code=404, detail="教学任务不存在")
@@ -385,9 +503,14 @@ def get_task(course_id: int, task_id: int, db: Session = Depends(get_db)):
 
 
 @app.get("/api/courses/{course_id}/tasks/{task_id}/diagnosis")
-def get_task_diagnosis(course_id: int, task_id: int, db: Session = Depends(get_db)):
+def get_task_diagnosis(
+    course_id: int,
+    task_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
     """基于先修图谱与长期记忆的多跳根因诊断（规则排序 + 可选 LLM 摘要）。"""
-    course = _get_course(db, course_id)
+    course = _get_course(db, course_id, user)
     task = db.get(CourseTask, task_id)
     if task is None or task.course_id != course.id:
         raise HTTPException(status_code=404, detail="教学任务不存在")
@@ -402,9 +525,10 @@ def get_material(
     course_id: int,
     task_id: int,
     action: Optional[str] = Query(default=None, description="指定教学动作，缺省时由调度器决定"),
+    user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    course = _get_course(db, course_id)
+    course = _get_course(db, course_id, user)
     if action:
         action = action.upper().strip()
         if action not in ACTION_ZH:
@@ -422,9 +546,10 @@ def post_question(
     course_id: int,
     task_id: int,
     purpose: str = Query(default="practice"),
+    user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    course = _get_course(db, course_id)
+    course = _get_course(db, course_id, user)
     try:
         question = create_question(db, course, task_id, llm=get_llm(), purpose=purpose)
     except ValueError as exc:
@@ -434,8 +559,14 @@ def post_question(
 
 
 @app.post("/api/courses/{course_id}/tasks/{task_id}/answer")
-def post_answer(course_id: int, task_id: int, req: AnswerRequest, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def post_answer(
+    course_id: int,
+    task_id: int,
+    req: AnswerRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    course = _get_course(db, course_id, user)
     if not req.response or not req.response.strip():
         raise HTTPException(status_code=400, detail="请填写作答内容")
     try:
@@ -450,8 +581,8 @@ def post_answer(course_id: int, task_id: int, req: AnswerRequest, db: Session = 
 # 智能课堂：推荐 / 问答 / 学习中心
 # --------------------------------------------------------------------------- #
 @app.get("/api/courses/{course_id}/next")
-def get_next(course_id: int, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def get_next(course_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    course = _get_course(db, course_id, user)
     now = utcnow()
     nxt = next_recommendation(db, course, now)
     return {
@@ -461,8 +592,13 @@ def get_next(course_id: int, db: Session = Depends(get_db)):
 
 
 @app.post("/api/courses/{course_id}/ask")
-def ask(course_id: int, req: AskRequest, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def ask(
+    course_id: int,
+    req: AskRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    course = _get_course(db, course_id, user)
     question = (req.question or "").strip()
     if not question:
         raise HTTPException(status_code=400, detail="问题不能为空")
@@ -472,8 +608,8 @@ def ask(course_id: int, req: AskRequest, db: Session = Depends(get_db)):
 
 
 @app.get("/api/courses/{course_id}/learning-center")
-def get_learning_center(course_id: int, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def get_learning_center(course_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    course = _get_course(db, course_id, user)
     return learning_center(db, course)
 
 
@@ -481,8 +617,8 @@ def get_learning_center(course_id: int, db: Session = Depends(get_db)):
 # 记忆管理
 # --------------------------------------------------------------------------- #
 @app.get("/api/courses/{course_id}/memory")
-def get_memory(course_id: int, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def get_memory(course_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    course = _get_course(db, course_id, user)
     return memory_view(db, course)
 
 
@@ -492,9 +628,10 @@ def get_memory_events(
     event_type: Optional[str] = None,
     limit: int = Query(default=100, ge=1, le=500),
     offset: int = Query(default=0, ge=0),
+    user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    course = _get_course(db, course_id)
+    course = _get_course(db, course_id, user)
     q = db.query(LearningEvent).filter(
         LearningEvent.user_id == course.user_id, LearningEvent.course_id == course.id
     )
@@ -514,8 +651,13 @@ def get_memory_events(
 
 
 @app.post("/api/courses/{course_id}/memory/correct")
-def post_memory_correct(course_id: int, req: CorrectMemoryRequest, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def post_memory_correct(
+    course_id: int,
+    req: CorrectMemoryRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    course = _get_course(db, course_id, user)
     unit = db.get(KnowledgeUnit, req.unit_id)
     if unit is None or unit.course_id != course.id:
         raise HTTPException(status_code=404, detail="知识单元不存在")
@@ -545,8 +687,13 @@ def post_memory_correct(course_id: int, req: CorrectMemoryRequest, db: Session =
 
 
 @app.post("/api/courses/{course_id}/memory/forget")
-def post_memory_forget(course_id: int, req: ForgetMemoryRequest, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def post_memory_forget(
+    course_id: int,
+    req: ForgetMemoryRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    course = _get_course(db, course_id, user)
     unit = db.get(KnowledgeUnit, req.unit_id)
     if unit is None or unit.course_id != course.id:
         raise HTTPException(status_code=404, detail="知识单元不存在")
@@ -556,8 +703,13 @@ def post_memory_forget(course_id: int, req: ForgetMemoryRequest, db: Session = D
 
 
 @app.get("/api/courses/{course_id}/interventions")
-def get_interventions(course_id: int, limit: int = 50, db: Session = Depends(get_db)):
-    course = _get_course(db, course_id)
+def get_interventions(
+    course_id: int,
+    limit: int = 50,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    course = _get_course(db, course_id, user)
     rows = (
         db.query(TeachingIntervention)
         .filter(TeachingIntervention.course_id == course.id)
@@ -581,10 +733,15 @@ def get_interventions(course_id: int, limit: int = 50, db: Session = Depends(get
 # 演示数据
 # --------------------------------------------------------------------------- #
 @app.post("/api/demo/seed")
-def seed_demo(req: SeedDemoRequest, db: Session = Depends(get_db)):
-    seed = seed_demo_course(db, user_id=int(req.user_id), force=bool(req.force))
+def seed_demo(
+    req: SeedDemoRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """为当前登录账号创建（或复用）带模拟学习历史的演示课程；账号之间互不影响。"""
+    seed = seed_demo_course(db, user_id=int(user.id), force=bool(req.force))
     db.commit()
-    course = _get_course(db, seed["course_id"])
+    course = _get_course(db, seed["course_id"], user)
     detail = course_detail(db, course)
     detail["seed"] = {"created": seed.get("created"), "simulated_answers": seed.get("simulation", 0)}
     return detail

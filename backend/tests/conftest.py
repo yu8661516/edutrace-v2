@@ -17,6 +17,7 @@ for _key in ("EDUTRACE_LLM_API_KEY", "OPENAI_API_KEY", "DEEPSEEK_API_KEY", "DASH
 
 import pytest  # noqa: E402
 
+from edutrace.config import UPLOAD_DIR  # noqa: E402
 from edutrace.db import SessionLocal, engine, init_db  # noqa: E402
 from edutrace.models import Base  # noqa: E402
 
@@ -27,6 +28,11 @@ def reset_db() -> None:
     init_db()
     Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
+    # 同时在用例间清理上传目录，避免上一用例的课程 id 对应文件与当前用例冲突
+    import shutil
+
+    shutil.rmtree(UPLOAD_DIR, ignore_errors=True)
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
 @pytest.fixture()
@@ -55,7 +61,8 @@ def samples():
 
 
 @pytest.fixture()
-def client():
+def anon_client():
+    """未登录的 API 客户端（用于认证/权限测试）。"""
     from fastapi.testclient import TestClient
 
     from edutrace.api.app import app
@@ -63,3 +70,16 @@ def client():
     reset_db()
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture()
+def client(anon_client):
+    """已登录的 API 客户端：注册独立测试账号并自动携带 Bearer Token。"""
+    r = anon_client.post(
+        "/api/auth/register",
+        json={"username": "pytest_user", "password": "pytest123", "name": "测试学习者"},
+    )
+    assert r.status_code == 200, r.text
+    token = r.json()["token"]
+    anon_client.headers.update({"Authorization": f"Bearer {token}"})
+    return anon_client

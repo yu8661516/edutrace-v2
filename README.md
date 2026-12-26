@@ -6,9 +6,9 @@
 >
 > **GitHub 仓库**：<https://github.com/yu8661516/edutrace-v2> · 版本 2.0.0 · 最近更新 2026-12-26
 
-**仓库简介**：EduTrace V2 是一个可直接运行的个性化教学智能体原型——把任意教材自动转换为带来源的知识图谱，按学习目标/认知深度/时间预算编译课程，并在每次作答后用证据驱动的长期记忆更新掌握度、识别冲突、安排诊断、巩固与复习。系统默认离线确定性运行（无需任何 API Key），配置 OpenAI 兼容大模型后可启用知识抽取、实体对齐、材料、出题、评分与问答六个 LLM 环节，并自动回退。
+**仓库简介**：EduTrace V2 是一个可直接运行的个性化教学智能体原型——把任意教材自动转换为带来源的知识图谱，按学习目标/认知深度/时间预算编译课程，并在每次作答后用证据驱动的长期记忆更新掌握度、识别冲突、安排诊断、巩固与复习。系统内置**账号机制**（注册/登录/退出，每个账号的课程、学习材料、作答记录、长期记忆与推荐完全独立）；学习材料采用**结构化讲义**（概念定义 / 概念精讲 / 关键要点 / 示例与应用 / 常见误区 / 自我检查 / 教材原文出处）。默认离线确定性运行（无需任何 API Key），配置 OpenAI 兼容大模型后可启用知识抽取、实体对齐、材料、出题、评分与问答六个 LLM 环节，并自动回退。
 
-**当前状态（V2 · 第二轮）**：47 项 pytest 与 152 项全链路 API 断言全部通过；3 份真实教材章节 + 两本真实教材融合 + 6 个 LLM 环节 + 10 对困难对齐已完成 DeepSeek 真实调用验证（最终轮 71 次调用 0 失败）；离线消融评测、六页面浏览器走查与前端生产构建均通过。真实教材上的先修关系推断仍较弱，详见 [`docs/LLM真实验证报告.md`](docs/LLM真实验证报告.md) 与 [`docs/测试报告.md`](docs/测试报告.md)。
+**当前状态（V2.1 · 第四轮：账号与学习材料升级）**：**51 项 pytest** 与 **162 项全链路 API 断言**全部通过；真实 LLM 与真实教材验证累计最终轮 71 次调用 0 失败（另对升级后的学习材料提示词做了 DeepSeek 单次真实探针：916 字/5 段精讲、6 要点、3 误区、结构校验通过）；账号注册/登录/数据隔离经 pytest、全链路断言与浏览器实测；离线消融评测、六页面浏览器走查与前端生产构建均通过。真实教材上的先修关系推断仍较弱，详见 [`docs/LLM真实验证报告.md`](docs/LLM真实验证报告.md) 与 [`docs/测试报告.md`](docs/测试报告.md)。
 
 EduTrace 是一个**学科无关**的个性化教学智能体原型：给定任意教材、课件或讲义，系统自动抽取通用知识实体、融合为带来源的知识图谱、按先修关系与学习预算编译课程，并在每次作答后依据证据更新长期记忆、识别矛盾、安排诊断与复习。
 
@@ -35,12 +35,12 @@ EduTrace 是一个**学科无关**的个性化教学智能体原型：给定任�
 
 | 文档 | 内容 |
 |---|---|
-| [`docs/项目说明书.md`](docs/项目说明书.md) | 完整项目说明书：选题对照、需求、架构、17 张表数据设计、四类引擎与公式、25 个 API、前端设计、部署与生产化路径 |
+| [`docs/项目说明书.md`](docs/项目说明书.md) | 完整项目说明书：选题对照、需求、架构、18 张表数据设计、四类引擎与公式、29 个 API、前端设计、部署与生产化路径 |
 | [`docs/操作指南.md`](docs/操作指南.md) | 安装启动、六页面逐步操作（含界面字段与按钮）、典型场景演练、LLM 配置、数据维护、常见问题排查、复跑命令 |
-| [`docs/测试报告.md`](docs/测试报告.md) | 测试环境与策略、47 项 pytest 用例清单、152 项全链路断言分组、浏览器走查、消融结果、一致性审计、缺陷记录与结论 |
+| [`docs/测试报告.md`](docs/测试报告.md) | 测试环境与策略、51 项 pytest 用例清单、162 项全链路断言分组、浏览器走查、消融结果、一致性审计、缺陷记录与结论 |
 | [`docs/项目报告.md`](docs/项目报告.md) | 项目报告：背景、需求、架构、算法、评测设计与分析、局限与参考文献 |
 | [`docs/LLM真实验证报告.md`](docs/LLM真实验证报告.md) / [`llm_validation_results.json`](docs/llm_validation_results.json) | DeepSeek 真实调用验证：3 份真实教材建课、两本真实教材融合、教学六环节、困难对齐基准、个性化对照与局限 |
-| [`docs/eval_results.md`](docs/eval_results.md) / [`docs/e2e_check_results.json`](docs/e2e_check_results.json) | 三组消融评测结果 / 全链路 API 检验 152 项明细 |
+| [`docs/eval_results.md`](docs/eval_results.md) / [`docs/e2e_check_results.json`](docs/e2e_check_results.json) | 三组消融评测结果 / 全链路 API 检验 162 项明细 |
 
 | 知识地图 | 智能课堂 | 记忆管理 |
 |---|---|---|
@@ -76,8 +76,9 @@ npm run dev          # http://127.0.0.1:5173 ，/api 自动代理到 127.0.0.1:8
 
 打开 <http://127.0.0.1:5173>：
 
-1. 在「课程创建」页点击 **一键载入演示课程（含学习历史）**，或直接填写表单点击 **构建个性化课程**；
-2. 在左侧依次进入「课程编排 → 知识地图 → 智能课堂（学习 → 练习作答 → 问答）→ 学习中心 → 记忆管理」。
+1. **注册 / 登录账号**：首次使用点「注册新账号」创建自己的用户名与密码（每个账号拥有独立的课程、学习记录与长期记忆）；也可在登录页点「填入演示账号」使用内置演示账号 `demo` / `edutrace2026` 查看预置演示课程；
+2. 登录后自动进入「课程创建」页：点击 **一键载入演示课程（含学习历史）**（会在当前账号下生成一份演示课程），或填写表单点击 **构建个性化课程**；
+3. 在左侧依次进入「课程编排 → 知识地图 → 智能课堂（结构化学习材料 → 练习作答 → 问答）→ 学习中心 → 记忆管理」。
 
 后端交互式 API 文档：<http://127.0.0.1:8000/docs>。
 
@@ -104,7 +105,7 @@ LLM 参与环节：① 知识抽取（分批 + 章节标题约束）；② 实�
 ### 2.4 测试与评测
 
 ```powershell
-# 单元/接口测试（47 个）
+# 单元/接口测试（51 个）
 python -X utf8 -m pytest backend/tests -q
 
 # 消融评测（离线，约 15 秒，重新生成 docs/eval_results.json / .md）
@@ -154,7 +155,7 @@ Windows PowerShell 下建议设置 `$env:PYTHONIOENCODING='utf-8'` 以避免中�
 backend/
   run.py                     启动脚本（--seed-demo / --port）
   run_eval.py                评测入口
-  full_check.py              全流程 API 检验（独立临时库，152 项断言）
+  full_check.py              全流程 API 检验（独立临时库，162 项断言）
   run_llm_validation.py      真实 LLM 验证（真实教材/多教材融合/教学闭环/困难对齐）
   run_personalization_check.py 个性化教学对照实验
   fetch_openstax.py / fetch_libretexts.py  真实教材章节抓取（CC 许可）
@@ -171,7 +172,7 @@ backend/
     memory/                  event_store.py  knowledge_tracing.py  forgetting.py  claim_manager.py  engine.py  migration.py
     evaluation/              metrics.py  kg_evaluation.py  curriculum_evaluation.py  memory_evaluation.py  runner.py  db_utils.py
     api/                     app.py  schemas.py
-  tests/                     47 个 pytest 用例（抽取/对齐/课程/评分/记忆/课堂/诊断/API）
+  tests/                     51 个 pytest 用例（抽取/对齐/课程/评分/记忆/课堂/诊断/API）
 frontend/
   src/
     pages/                   CreatePage  PlanPage  GraphPage  ClassroomPage  LearningPage  MemoryPage
@@ -179,10 +180,10 @@ frontend/
     api.ts  types.ts  store.tsx  labels.ts  styles.css  App.tsx  main.tsx
 docs/
   eval_results.md / .json    消融评测结果
-  e2e_check_results.json     全流程 API 检验结果（152 项）
+  e2e_check_results.json     全流程 API 检验结果（162 项）
   llm_validation_results.json / personalization_check_results.json  真实 LLM 验证与个性化对照原始结果
   项目说明书.md 操作指南.md 测试报告.md LLM真实验证报告.md 项目报告.md
-  screenshots/               六个页面实机截图（8 张）
+  screenshots/               六个页面实机截图（9 张）
   项目说明书.md               完整项目说明书（规格/架构/数据/算法/API）
   操作指南.md                 安装、启动、六页面操作、维护与排障
   测试报告.md                 测试范围、结果、缺陷与结论
@@ -267,7 +268,7 @@ P = 0.25·G + 0.23·W + 0.15·U + 0.15·F + 0.12·B − 0.10·C
 
 **按需生成与缓存**（`teaching.py`）：
 
-- 学习材料：标题、讲解正文、关键要点、示例/应用、自我检查题、引文（教材片段+页码）；同一（任务, 动作, 状态桶）命中缓存则复用（`generated_by = cache`）。
+- **学习材料 V2（结构化讲义，`material_version=v2`）**：不再把学情提示与零散定义混成一段，而是输出清晰分节的 `sections`：`definition` 概念定义、`concept` 概念精讲（多段连贯正文：核心含义 → 关键概念 → 方法/性质 → 示例作用 → 先修联系 → 学习目标，离线模式下正文通常 500–900 字）、`points` 关键要点（结构化 `{title,text}`）、`example` 示例与应用、`pitfalls` 常见误区、`check` 自我检查；学情与动作提示单独放在 `action_note`，推荐依据放在 `rationale`；教材原文与出处单独折叠展示。LLM 模式要求 3–5 段、500–900 字并禁止「寥寥数语」，不足 150 字或要点少于 2 条时自动回退离线结构化讲义；仍保留 `explanation`、`key_points`、`example`、`check_question` 兼容字段。缓存键升级为 `v2:{动作}:{掌握度桶}:{冲突}:{代理}`，同一状态命中缓存复用（`generated_by = cache`）。
 - 题目：按维度/层级/难度生成 `single_choice / fill_blank / short_answer / numeric / code` 等；经**质量门控**（选项数、答案一致性、题干完整度等）后才投放，记录 `quality`。
 - 评分（`assessment/evaluators.py`）：客观题按选项/文本匹配；填空题按可接受答案规范化匹配；数值题按容差比较；简答题/开放题按评分要点做关键词/词项覆盖度（`rubric_keyword`）或 LLM 评分（`rubric_llm`）。**未实现代码执行沙箱与测试用例验证**：`code` 类型题目仅按开放题评分细则处理。统一输出 `score / result / evidence_strength / grading_confidence / requires_review / feedback / error_candidates / rubric_breakdown`。低置信或答案有歧义时标记 `requires_review`，且**不直接完成任务**。
 - 任务状态：`passed = score ≥ 0.70 且无需复核`；通过则 `completed` 并写 `task_completed`；已完成任务再次失败则重开 `in_progress` 并写 `task_reopened`；否则 `in_progress`。
@@ -333,8 +334,10 @@ reliability r = evidence_strength × grading_confidence
 
 | 方法 | 路径 | 用途 |
 |---|---|---|
-| GET | `/api/health` `/api/meta` `/api/samples` `/api/users` | 健康检查（含 LLM 状态）、枚举元数据、样例教材清单、用户 |
-| POST | `/api/courses`（multipart） `/api/courses/from-samples` | 上传教材或选用样例构建课程 |
+| GET | `/api/health` `/api/meta` `/api/samples` | 健康检查（含 LLM 状态与调用计数）、枚举元数据、样例教材清单（公开） |
+| POST | `/api/auth/register` `/api/auth/login` `/api/auth/logout`；GET `/api/auth/me` | 账号注册（自动登录）/ 登录 / 退出 / 当前用户（Bearer Token） |
+| GET | `/api/users` | 登录后返回公开用户列表（仅 id / 名称 / 用户名） |
+| POST | `/api/courses`（multipart） `/api/courses/from-samples` | 上传教材或选用样例构建课程（归属当前登录账号） |
 | GET | `/api/courses` `/api/courses/{id}` | 课程列表 / 课程详情（单元、任务、编译报告、资料、图谱统计、迁移记录） |
 | POST | `/api/courses/{id}/replan` | 调整目标/深度/预算后重编排 |
 | DELETE | `/api/courses/{id}` | 删除课程及其文档、图谱、任务、记忆与事件（同步清理上传的源文件） |
@@ -349,7 +352,15 @@ reliability r = evidence_strength × grading_confidence
 | POST | `/api/courses/{id}/memory/correct` `/memory/forget` | 人工修正 / 遗忘 |
 | POST | `/api/demo/seed` | 生成演示课程与模拟学习历史 |
 
-交互式文档：`/docs`（Swagger UI）。
+交互式文档：`/docs`（Swagger UI）。除 `/api/health`、`/api/meta`、`/api/samples`、`/api/auth/register`、`/api/auth/login` 外，其余接口均需请求头 `Authorization: Bearer <token>`；访问不属于当前账号的课程统一返回 404。
+
+### 4.8 账号与数据隔离（V2.1）
+
+- **注册 / 登录**：`POST /api/auth/register`（用户名 3–24 位中英文/数字/下划线/连字符，密码 ≥6 位；成功后直接返回 Bearer Token 并自动登录）、`POST /api/auth/login`、`GET /api/auth/me`、`POST /api/auth/logout`。
+- **密码与会话安全**：密码使用 PBKDF2-HMAC-SHA256（120,000 次迭代 + 随机盐）保存；登录令牌为随机 32 字节 URL-safe 字符串，数据库仅存其 SHA-256 摘要，默认 30 天过期，可退出撤销。
+- **全链路数据隔离**：`users.id → courses.user_id → tasks / knowledge / student_states / memory_claims / learning_events / auth_sessions` 严格按当前登录用户过滤；新建课程、演示种子、重编排、作答、材料、问答、记忆修正/遗忘等均以 Token 解析出的用户为准，客户端传入的 `user_id` 不再生效；跨账号访问他人课程及其子资源统一返回 404。
+- **前端**：未登录时只显示账号页（登录 / 注册 / 演示账号快捷填入）；登录后顶栏显示当前用户与「退出登录」，切换账号会清空课程选择并重新加载该账号的课程；401 时自动退出到登录页。
+- **内置演示账号**：`demo` / `edutrace2026`（用户 #1，旧版无用户名/密码的演示学习者数据会在启动时自动接管）。演示账号数据所有访客共享，适合快速查看预置演示；个人学习建议注册独立账号。
 
 ---
 
@@ -435,12 +446,12 @@ reliability r = evidence_strength × grading_confidence
 
 ```powershell
 python -X utf8 -m pytest backend/tests -q
-# 47 passed
+# 51 passed
 ```
 
 覆盖：文档解析与切分（含真实教材长编号标题）、通用实体抽取、对齐融合（别名/多表述/来源/单元-细节粒度保护）、先修闭包与拓扑、课程编译与重编排（含非法深度/预算校验）、题目生成与质量门控、各类评分器、BKT/遗忘/冲突/声明/迁移、有效复习计数、低→高证据阈值、修正来源置信度、同名异义迁移保护、事件链重放、调度器（含无对应任务冲突状态跳过、已通过未掌握优先巩固、学习阶段语义）、多跳根因诊断、课堂完整作答链路、问答、全部 API 端点、演示数据与级联删除（含上传文件清理与数据库一致性）。
 
-此外还执行了**独立临时数据库 + 独立服务进程**的全链路 API 检验（**152 项断言全部通过**）：MD/TXT/PDF/DOCX 四类上传、图谱对齐与来源可追溯、课程编译与重编排、复习/诊断/三条冲突路径（低→高确认、高→低误报、高→低确认）、已通过未掌握巩固、开放题评分细则、问答、人工修正/遗忘、跨课程迁移、演示种子优先级、删除级联、多跳根因诊断（K 组 10 项）、事件链重放（J15），以及数据库级一致性审计。同时在真实浏览器（Edge）中完成六页面交互走查，并对新增的先修根因诊断卡片、学习阶段徽章与巩固推荐做了增量巡检。
+此外还执行了**独立临时数据库 + 独立服务进程**的全链路 API 检验（**162 项断言全部通过**）：MD/TXT/PDF/DOCX 四类上传、图谱对齐与来源可追溯、课程编译与重编排、复习/诊断/三条冲突路径（低→高确认、高→低误报、高→低确认）、已通过未掌握巩固、开放题评分细则、问答、人工修正/遗忘、跨课程迁移、演示种子优先级、删除级联、多跳根因诊断（K 组 10 项）、事件链重放（J15），以及数据库级一致性审计。同时在真实浏览器（Edge）中完成六页面交互走查，并对新增的先修根因诊断卡片、学习阶段徽章与巩固推荐做了增量巡检。
 
 **真实 LLM 与真实教材验证（DeepSeek deepseek-chat）**：使用 3 份公开许可的真实教材章节（OpenStax 经济学 Ch1-2、心理学 Ch1；LibreTexts 微观经济学 Ch1-2）完成未知教材自主建课、两本真实教材融合、跨学科教材、教学六环节实测与 10 对困难对齐基准；最终轮 71 次真实调用 0 失败；详见 [`docs/LLM真实验证报告.md`](docs/LLM真实验证报告.md) 与 [`docs/llm_validation_results.json`](docs/llm_validation_results.json)。
 
@@ -454,7 +465,7 @@ python -X utf8 -m pytest backend/tests -q
 - **主观题评分**：离线 `rubric_keyword` 依赖关键词，对「关键词丰富但概念错误」的回答会偏高（实测 0.7867/correct）；LLM `rubric_llm` 能识别概念错误但可能偏严。两者均需校准、多评分器融合与 `requires_review` 人工复核；代码题尚无执行沙箱。
 - **跨语言检索与问答**：中文提问检索英文教材片段会失败（LLM 仍如实拒答、无幻觉），需多语言句向量或查询改写。
 - **学习效果验证**：消融评测为合成数据；真实教材验证为小规模人工审查与机制测试；真实教学效果需在课程中开展前后测与对照实验。
-- **多用户**：当前 API 主要面向演示用户 #1；数据模型已包含 `user_id`，可扩展认证与多租户隔离。
+- **账号体系仍为课程原型级**：已有注册/登录/退出、PBKDF2 密码哈希、可撤销会话与数据隔离，但尚无邮箱验证、找回密码、第三方登录、角色权限与登录限流；生产环境需补齐。
 
 ---
 

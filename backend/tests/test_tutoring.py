@@ -125,6 +125,31 @@ def test_material_generation_actions_cache_and_citations(db, samples):
     assert db.get(CourseTask, task_id).status == "in_progress"
 
 
+def test_material_structured_sections_and_substantive_concept_explanation(db, samples):
+    """学习材料应结构清晰、区分度明确，概念精讲具备可学习的实质内容。"""
+    course = _course(db, samples, focus="栈")
+    task_id = next_recommendation(db, course)["task_id"]
+    mat = serve_material(db, course, task_id)
+    assert mat["material_version"] == "v2"
+    assert mat["definition"] and mat["concept_paragraphs"] and len(mat["concept_paragraphs"]) >= 3
+    # 概念精讲不能是寥寥数语：应包含定义 + 关键概念 + 方法/示例/目标等完整段落
+    assert len(mat["explanation"]) >= 260, len(mat["explanation"])
+    assert "概念定义" in [s["title"] for s in mat["sections"]]
+    assert {"definition", "concept", "points", "example", "check"} <= {s["id"] for s in mat["sections"]}
+    concept = next(s for s in mat["sections"] if s["id"] == "concept")
+    assert all(isinstance(p, str) and len(p) >= 12 for p in concept["paragraphs"])
+    points = next(s for s in mat["sections"] if s["id"] == "points")
+    assert points["items"] and all(it.get("title") and it.get("text") for it in points["items"])
+    # 栈单元包含「常见误区」细节实体 -> 单独成节
+    assert "pitfalls" in {s["id"] for s in mat["sections"]}
+    pitfalls = next(s for s in mat["sections"] if s["id"] == "pitfalls")
+    assert pitfalls["items"] and all(it.get("text") for it in pitfalls["items"])
+    # 学情/动作提示与讲解分离
+    assert mat["action_note"] and "掌握度" in mat["action_note"]
+    assert "掌握度约" not in mat["explanation"]
+    assert mat["key_points"] and mat["example"] and mat["check_question"] and mat["citations"]
+
+
 def test_answer_correct_completes_task_and_mastery_rises(db, samples):
     course = _course(db, samples, focus="栈")
     nxt = next_recommendation(db, course)

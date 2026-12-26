@@ -24,6 +24,172 @@ const PRIORITY_FIELDS: { key: string; label: string; weight: number; neg?: boole
   { key: "time_cost", label: "时间成本 C", weight: 0.1, neg: true },
 ];
 
+const SECTION_KIND_LABEL: Record<string, string> = {
+  definition: "先抓住核心",
+  concept: "逐层讲透",
+  points: "必须掌握",
+  example: "学会应用",
+  warning: "避开误区",
+  check: "检验理解",
+};
+
+function materialSections(m: any): any[] {
+  if (Array.isArray(m?.sections) && m.sections.length) return m.sections;
+  const secs: any[] = [];
+  if (m?.definition) secs.push({ id: "definition", title: "概念定义", kind: "definition", text: m.definition });
+  if (m?.explanation) {
+    secs.push({
+      id: "concept",
+      title: "概念精讲",
+      kind: "concept",
+      paragraphs: String(m.explanation).split(/\n\s*\n/).filter((x: string) => x.trim()),
+    });
+  }
+  if (m?.key_points?.length) {
+    secs.push({
+      id: "points",
+      title: "关键要点",
+      kind: "points",
+      items: m.key_points.map((k: string, i: number) => ({ title: `要点 ${i + 1}`, text: k })),
+    });
+  }
+  if (m?.example) secs.push({ id: "example", title: "示例与应用", kind: "example", paragraphs: [m.example] });
+  if (m?.check_question) secs.push({ id: "check", title: "自我检查", kind: "check", paragraphs: [m.check_question] });
+  return secs;
+}
+
+function MaterialContent({ material, onStartPractice }: { material: any; onStartPractice: () => void }) {
+  const sections = materialSections(material);
+  const generated =
+    material.generated_by === "cache" ? "缓存复用" : material.generated_by === "llm" ? "LLM 生成" : "离线结构化讲义";
+  const mastery = Math.round((material.state?.mastery ?? 0) * 100);
+  const stage = material.state?.dimension_zh && material.state.dimension_zh !== "无学习证据"
+    ? material.state.dimension_zh
+    : "尚无学习证据";
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(`mat-${id}`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  return (
+    <div className="material-v2">
+      <div className="mat-hero">
+        <div>
+          <div className="mat-kicker">学习材料 · {material.action_zh || material.action}</div>
+          <h2 className="mat-title">{material.title}</h2>
+          <div className="mat-meta-row">
+            <span className="mat-meta-chip">生成方式：{generated}</span>
+            <span className="mat-meta-chip">当前维度：{stage}</span>
+            <span className="mat-meta-chip">掌握度约 {mastery}%</span>
+            {material.task?.estimated_minutes ? <span className="mat-meta-chip">建议 {material.task.estimated_minutes} 分钟</span> : null}
+          </div>
+        </div>
+        {sections.length > 0 && (
+          <div className="mat-toc" aria-label="本节内容导航">
+            {sections.map((sec: any, i: number) => (
+              <button key={sec.id || i} type="button" className="mat-toc-btn" onClick={() => scrollTo(sec.id || `sec${i}`)}>
+                {String(i + 1).padStart(2, "0")} {sec.title}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {material.action_note && (
+        <div className="mat-guide">
+          <span className="mat-guide-tag">本节怎么学</span>
+          <span>{material.action_note}</span>
+        </div>
+      )}
+
+      {Array.isArray(material.objectives) && material.objectives.length > 0 && (
+        <div className="mat-objectives">
+          <div className="mat-objectives-title">学完本节，你将能够</div>
+          <ul>
+            {material.objectives.slice(0, 4).map((o: string, i: number) => (
+              <li key={i}>{o}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {material.rationale && (
+        <details className="mat-why">
+          <summary>为什么这样教？（推荐依据与学习状态）</summary>
+          <p>{material.rationale}</p>
+          {material.state?.conflict && <p>提示：当前存在矛盾证据，系统已优先安排诊断，请结合练习与自检如实作答。</p>}
+        </details>
+      )}
+
+      <div className="mat-sections">
+        {sections.map((sec: any, idx: number) => {
+          const secId = sec.id || `sec${idx}`;
+          const kind = sec.kind || sec.id || "concept";
+          return (
+            <section key={secId} id={`mat-${secId}`} className={`mat-section mat-kind-${kind}`}>
+              <header className="mat-section-head">
+                <span className="mat-section-no">{String(idx + 1).padStart(2, "0")}</span>
+                <h3>{sec.title}</h3>
+                {SECTION_KIND_LABEL[kind] && <span className="mat-section-tag">{SECTION_KIND_LABEL[kind]}</span>}
+              </header>
+              {sec.text && <p className="mat-definition">{sec.text}</p>}
+              {Array.isArray(sec.extra) && sec.extra.length > 0 && (
+                <div className="mat-definition-extra">
+                  {sec.extra.map((x: string, i: number) => (
+                    <span key={i}>{x}</span>
+                  ))}
+                </div>
+              )}
+              {Array.isArray(sec.paragraphs) &&
+                sec.paragraphs.map((p: string, i: number) => (
+                  <p key={i} className="mat-p">
+                    {p}
+                  </p>
+                ))}
+              {Array.isArray(sec.items) && sec.items.length > 0 && (
+                <div className="mat-items">
+                  {sec.items.map((it: any, i: number) => (
+                    <div className="mat-item" key={i}>
+                      <div className="mat-item-no">{i + 1}</div>
+                      <div className="mat-item-body">
+                        {it.title && <div className="mat-item-title">{it.title}</div>}
+                        <div className="mat-item-text">{it.text}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          );
+        })}
+      </div>
+
+      {material.citations?.length > 0 && (
+        <details className="mat-sources">
+          <summary>教材原文与出处（{material.citations.length} 条）—— 回到原文核对</summary>
+          <div className="citations">
+            {material.citations.map((c: any, i: number) => (
+              <div key={i} className="citation">
+                <div className="citation-head">
+                  <span className="citation-no">[{i + 1}]</span>《{c.document_title}》
+                  {c.page ? ` · 第 ${c.page} 页` : ""}
+                  {c.node_name ? ` · ${c.node_name}` : ""}
+                </div>
+                <div className="citation-quote">“{c.quote}”</div>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+
+      <div className="material-actions">
+        <button className="btn btn-primary" onClick={onStartPractice}>
+          开始练习与作答 →
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function ClassroomPage() {
   const { current, currentId, refreshCurrent, applyDetail } = useApp();
   const navigate = useNavigate();
@@ -350,7 +516,7 @@ export default function ClassroomPage() {
               subtitle={
                 material
                   ? `教学动作：${ACTION[material.action] || material.action} · 生成方式：${
-                      material.generated_by === "cache" ? "缓存复用" : material.generated_by === "llm" ? "LLM 生成" : "离线模板"
+                      material.generated_by === "cache" ? "缓存复用" : material.generated_by === "llm" ? "LLM 生成" : "离线结构化讲义"
                     } · 掌握度约 ${Math.round((material.state?.mastery ?? 0) * 100)}%`
                   : undefined
               }
@@ -378,61 +544,7 @@ export default function ClassroomPage() {
               <ErrorBox error={materialError} />
               {materialLoading && <Loading text="正在按当前学情生成学习材料…" />}
               {!materialLoading && material && (
-                <div className="material">
-                  {material.rationale && (
-                    <Notice kind="info">
-                      <b>为什么这样教：</b>
-                      {material.rationale}
-                    </Notice>
-                  )}
-                  <div className="material-title">{material.title}</div>
-                  <div className="material-text">{material.explanation}</div>
-
-                  {material.key_points?.length > 0 && (
-                    <div className="material-block">
-                      <div className="material-block-title">关键要点</div>
-                      <ul className="bullet">
-                        {material.key_points.map((k: string, i: number) => (
-                          <li key={i}>{k}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  {material.example && (
-                    <div className="material-block example">
-                      <div className="material-block-title">示例 / 应用</div>
-                      <div className="material-text">{material.example}</div>
-                    </div>
-                  )}
-                  {material.check_question && (
-                    <div className="material-block check">
-                      <div className="material-block-title">自我检查</div>
-                      <div>{material.check_question}</div>
-                    </div>
-                  )}
-                  {material.citations?.length > 0 && (
-                    <div className="material-block">
-                      <div className="material-block-title">教材来源（{material.citations.length}）</div>
-                      <div className="citations">
-                        {material.citations.map((c: any, i: number) => (
-                          <div key={i} className="citation">
-                            <div className="citation-head">
-                              <span className="citation-no">[{i + 1}]</span>《{c.document_title}》
-                              {c.page ? ` · 第 ${c.page} 页` : ""}
-                              {c.node_name ? ` · ${c.node_name}` : ""}
-                            </div>
-                            <div className="citation-quote">“{c.quote}”</div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  <div className="material-actions">
-                    <button className="btn btn-primary" onClick={() => setTab("practice")}>
-                      开始练习与作答 →
-                    </button>
-                  </div>
-                </div>
+                <MaterialContent material={material} onStartPractice={() => setTab("practice")} />
               )}
               {!materialLoading && !material && !materialError && <Empty text="暂无材料" />}
             </Card>

@@ -35,8 +35,21 @@ class User(Base):
     __tablename__ = "users"
     id = Column(Integer, primary_key=True)
     name = Column(String(80), nullable=False, default="学习者")
+    username = Column(String(40), nullable=True, unique=True, index=True)
+    password_hash = Column(String(200), nullable=True)
     email = Column(String(120), nullable=True)
     created_at = Column(DateTime, default=utcnow)
+
+
+class AuthSession(Base):
+    """登录会话：只保存随机令牌的 SHA-256 摘要，便于撤销与过期控制。"""
+    __tablename__ = "auth_sessions"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    token_hash = Column(String(64), nullable=False, unique=True, index=True)
+    created_at = Column(DateTime, default=utcnow)
+    expires_at = Column(DateTime, nullable=False)
+    last_used_at = Column(DateTime, default=utcnow)
 
 
 class Course(Base):

@@ -6,6 +6,18 @@ from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 
 
+class RegisterRequest(BaseModel):
+    username: str
+    password: str
+    name: str = ""
+    email: str = ""
+
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
 class CourseFromSamplesRequest(BaseModel):
     title: str = Field(default="演示课程")
     goal: str = ""

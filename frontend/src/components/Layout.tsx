@@ -13,7 +13,7 @@ const NAV = [
 ];
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const { courses, currentId, current, selectCourse, loadingCourses } = useApp();
+  const { user, logout, courses, currentId, current, selectCourse, loadingCourses } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
   const [llm, setLlm] = useState<any>(null);
@@ -95,9 +95,26 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             )}
           </div>
           <div className="topbar-right">
-            <span className="muted">学习者：演示学习者 #1</span>
+            <div className="user-chip" title={user?.email || ""}>
+              <span className="user-avatar">{(user?.name || user?.username || "学").slice(0, 1)}</span>
+              <span className="user-meta">
+                <span className="user-name">{user?.name || user?.username}</span>
+                <span className="user-sub">@{user?.username}</span>
+              </span>
+            </div>
             <button className="btn btn-ghost" onClick={() => navigate("/create")}>
               新建课程
+            </button>
+            <button
+              className="btn btn-ghost"
+              title="退出当前账号，返回登录页"
+              onClick={() => {
+                logout()
+                  .then(() => navigate("/create"))
+                  .catch(() => navigate("/create"));
+              }}
+            >
+              退出登录
             </button>
           </div>
         </header>
@@ -108,6 +125,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <div className="empty-icon">◌</div>
               <h2>还没有选中的课程</h2>
               <p>你可以上传自己的教材/课件创建课程，或一键载入内置的数据结构演示课程（含模拟学习历史）。</p>
+              <p className="empty-sub">当前账号：{user?.name}（@{user?.username}）· 所有课程与学习记忆仅属于本账号</p>
               <button className="btn btn-primary" onClick={() => navigate("/create")}>
                 去课程创建
               </button>

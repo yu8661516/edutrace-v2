@@ -183,12 +183,14 @@
 |---|---|---|---|
 | 知识抽取 | `ingestion/extractor.py::_extract_llm` | 三份教材共 19 批（7+8+4）全部成功、0 失败批；`extraction_mode=llm` | 此前轮次曾出现 1 个批次 JSON 解析失败 → 该批跳过、由章节约束补齐单元，整体未失败（回退机制有效）；最终轮 0 失败 |
 | 实体语义对齐 | `knowledge/fusion.py::_llm_judge_merge` | 三份真实教材 + 融合共 28 次融合判别（4+14+10）：合并 6、拒绝 22；`llm_alias_checks` 3 次；10 对困难基准 10/10 | 判别失败时回退规则（仅别名精确/高分合并）；未观察到异常（0 调用失败） |
-| 学习材料生成 | `tutoring/teaching.py::_llm_material` | `generated_by=llm`，内容包含定义、例子、公式、适用条件与要点 | 结果不符合 JSON 字段校验时回退离线模板（本轮未触发） |
+| 学习材料生成 | `tutoring/teaching.py::_llm_material` | `generated_by=llm`，内容包含定义、例子、公式、适用条件与要点（本轮为 V1 提示词）；**V2.1 升级后另做单次探针**：`material_version=v2`，概念精讲 916 字/5 段、6 要点、3 误区、4 引用 | 结果不符合 JSON 字段校验时回退离线模板（本轮未触发）；V2.1 增加质量底线：`explanation < 150` 字或 `key_points < 2` 即回退离线结构化讲义 |
 | 题目生成 | `assessment/generator.py::_try_llm_question` | `mode=llm`，`numeric` 题，质量门控通过 | 校验失败回退确定性模板（本轮未触发） |
 | 主观题评分 | `assessment/evaluators.py::_eval_rubric_llm` | `grading_method=rubric_llm`，区分错误回答与部分正确回答 | 细则缺失/返回不完整时回退 `rubric_keyword`（本轮未触发） |
 | 课程问答 | `tutoring/qa.py::_llm_answer` | 英文问题 `mode=llm`、引用 4 条；中文问题如实拒答 | 模型失败/空回答回退抽取式回答（本轮未触发） |
 
 **调用/失败统计（最终轮）**：`calls=71, successes=71, failures=0, last_error=null`；场景 A 11 + 教学 7 + 场景 B 29 + 场景 C 14 + 困难基准 10 = 71。整个验证过程跨越 6+ 次完整运行与若干探针（累计 400+ 次真实调用），所有网络/JSON/字段异常均被回退或批级容错处理，无一次导致课程构建失败。
+
+> **V2.1 更新说明（学习材料重构）**：针对「学习材料内容混杂、概念精讲只有寥寥数语」的反馈，`_llm_material` 提示词与结构已升级为 3–5 段、500–900 字并输出 `definition / explanation / key_points / example / misconceptions / check_question`，不达质量底线自动回退离线六节结构化讲义。新增的单次真实探针（DeepSeek `deepseek-chat`，独立临时目录，共 4 次调用 0 失败）在「单调栈」单元得到 `generated_by=llm`、916 字/5 段概念精讲、6 条要点、3 条误区、含步骤示例与 4 条教材引用；该探针未纳入上表 71 次统计，完整的 `run_llm_validation.py` 回归（71 次）尚未在 V2.1 提示词下重新执行。
 
 ---
 

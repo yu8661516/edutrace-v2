@@ -1,5 +1,13 @@
 export type AnyMap = Record<string, any>;
 
+export interface AuthUser {
+  id: number;
+  username: string | null;
+  name: string;
+  email?: string | null;
+  created_at?: string | null;
+}
+
 export interface CourseSummary {
   id: number;
   title: string;

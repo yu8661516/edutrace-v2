@@ -38,6 +38,8 @@ DB_PATH = DATA_DIR / "edutrace.db"
 SAMPLE_DIR = ROOT / "backend" / "sample_data"
 
 RESULTS = []
+AUTH_TOKEN = None
+MAIN_UID = None
 
 
 def check(name, cond, detail=""):
@@ -55,9 +57,13 @@ def section(title):
 # --------------------------------------------------------------------------- #
 # HTTP helpers
 # --------------------------------------------------------------------------- #
-def req(method, path, body=None, headers=None, timeout=60):
+def req(method, path, body=None, headers=None, timeout=60, token=None, auth=True):
     url = BASE + path
     hdrs = dict(headers or {})
+    if "Authorization" not in hdrs:
+        tok = token if token is not None else (AUTH_TOKEN if auth else None)
+        if tok:
+            hdrs["Authorization"] = f"Bearer {tok}"
     data = None
     if body is not None:
         if isinstance(body, (bytes, bytearray)):
@@ -80,6 +86,14 @@ def req(method, path, body=None, headers=None, timeout=60):
         except Exception:
             pass
         return e.code, raw
+
+
+def register_user(username, name, password="e2e-pass-123"):
+    """在 E2E 临时库中注册独立账号，返回 {token, user}。"""
+    st, data = req("POST", "/api/auth/register", {"username": username, "password": password, "name": name}, auth=False)
+    if st != 200 or not isinstance(data, dict) or not data.get("token"):
+        raise RuntimeError(f"register_user failed: {st} {data}")
+    return data
 
 
 def multipart(fields, files):
@@ -215,6 +229,7 @@ def _is_json(text):
 
 
 def main():
+    global AUTH_TOKEN, MAIN_UID
     if DATA_DIR.exists():
         shutil.rmtree(DATA_DIR, ignore_errors=True)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -256,6 +271,12 @@ def main():
         st, samples = req("GET", "/api/samples")
         names = [s["filename"] for s in samples.get("samples", [])]
         check("A7 /api/samples 返回 4 份样例且含跨学科样本（经济学）", st == 200 and len(names) == 4 and any("经济学" in n for n in names), names)
+        main_auth = register_user("e2e_main", "E2E 主测试用户")
+        AUTH_TOKEN = main_auth["token"]
+        MAIN_UID = main_auth["user"]["id"]
+        check("A7b 新账号注册成功：返回 Bearer Token 与用户信息，成为当前登录用户",
+              len(AUTH_TOKEN) >= 32 and MAIN_UID >= 2 and main_auth["user"].get("username") == "e2e_main",
+              {"uid": MAIN_UID, "username": main_auth["user"].get("username")})
         st, users = req("GET", "/api/users")
         check("A8 /api/users 含演示学习者 #1", st == 200 and any(u["id"] == 1 for u in users.get("users", [])), users)
         st, empty = req("GET", "/api/courses")
@@ -831,7 +852,11 @@ def main():
         # ================================================================== #
         section("H. 演示种子课程（独立学习者 #2：复习优先级 / 冲突诊断 / 幂等）")
         # ================================================================== #
-        st, seed = req("POST", "/api/demo/seed", {"force": True, "user_id": 2})
+        user2 = register_user("e2e_user2", "E2E 用户2")
+        token2 = user2["token"]
+        old_token = AUTH_TOKEN
+        AUTH_TOKEN = token2
+        st, seed = req("POST", "/api/demo/seed", {"force": True})
         seed_info = seed.get("seed") or {} if isinstance(seed, dict) else {}
         check("H1 一键载入演示课程：12 任务、已完成 3、模拟历史、冲突 1",
               st == 200 and seed.get("task_count") == 12 and seed.get("completed_tasks") == 3
@@ -883,12 +908,13 @@ def main():
                       and (rr["memory_updates"][0].get("state", {}).get("review_count", 0) or 0) >= 1,
                       (st, rr.get("evaluation", {}).get("score") if isinstance(rr, dict) else rr,
                        rr.get("memory_updates", [{}])[0].get("state", {}).get("review_count") if isinstance(rr, dict) and rr.get("memory_updates") else None))
-        st, seed2 = req("POST", "/api/demo/seed", {"force": False, "user_id": 2})
+        st, seed2 = req("POST", "/api/demo/seed", {"force": False})
         check("H9 重复 seed（force=false）幂等：返回同一课程且 created=false",
               st == 200 and seed2.get("id") == scid and (seed2.get("seed") or {}).get("created") is False,
               {"id": seed2.get("id") if isinstance(seed2, dict) else None, "seed": seed2.get("seed") if isinstance(seed2, dict) else None})
 
         # ================================================================== #
+        AUTH_TOKEN = old_token
         section("I. 删除课程与级联清理")
         # ================================================================== #
         if md_course_id:
@@ -909,9 +935,9 @@ def main():
             st, e = req("DELETE", "/api/courses/999999")
             check("I4 删除不存在课程 → 404", st == 404, (st, e))
         st, courses_after = req("GET", "/api/courses")
-        check("I5 课程列表与数据库一致", st == 200 and len(courses_after.get("courses", [])) == q("SELECT COUNT(*) AS n FROM courses WHERE user_id=1")[0]["n"],
+        check("I5 课程列表与数据库一致", st == 200 and len(courses_after.get("courses", [])) == q("SELECT COUNT(*) AS n FROM courses WHERE user_id=?", (MAIN_UID,))[0]["n"],
               (len(courses_after.get("courses", [])) if isinstance(courses_after, dict) else None,))
-        st, users_after = req("GET", "/api/courses?user_id=2")
+        st, users_after = req("GET", "/api/courses", token=token2)
         check("I6 学习者 #2 独立拥有种子课程", st == 200 and len(users_after.get("courses", [])) == 1
               and users_after["courses"][0]["id"] == scid,
               [c.get("id") for c in users_after.get("courses", [])] if isinstance(users_after, dict) else users_after)
@@ -1006,12 +1032,15 @@ def main():
         # ================================================================== #
         section("K. 图谱多跳根因诊断（先修链 × 长期记忆）")
         # ================================================================== #
+        user3 = register_user("e2e_user3", "E2E 用户3")
+        token3 = user3["token"]
+        old_token = AUTH_TOKEN
+        AUTH_TOKEN = token3
         st, kc = req("POST", "/api/courses/from-samples", {
             "title": "K 根因诊断课程", "goal": "掌握哈希表并能应用", "depth": "apply",
             "time_budget_minutes": 600,
             "sample_files": ["教材A_数据结构理论.md", "教材B_数据结构实践.md", "教材C_数据结构进阶.md"],
             "focus_topics": ["哈希表"],
-            "user_id": 3,
         })
         kcid = kc.get("id") if st == 200 else None
         ktasks = kc.get("tasks", []) if st == 200 else []
@@ -1079,6 +1108,87 @@ def main():
             check("K7 诊断接口错误处理：不存在任务 / 不存在课程 → 404", st1 == 404 and st2 == 404, (st1, st2))
             st, kd_del = req("DELETE", f"/api/courses/{kcid}")
             check("K8 清理诊断测试课程", st == 200 and kd_del.get("deleted") is True, (st, kd_del))
+
+        AUTH_TOKEN = old_token
+
+        # ================================================================== #
+        section("L. 账号认证、数据隔离与学习材料结构（V2 改进）")
+        # ================================================================== #
+        st, lc_course = req("POST", "/api/courses/from-samples", {
+            "title": "L 账号与材料测试", "goal": "掌握栈并能应用", "depth": "understand",
+            "time_budget_minutes": 200, "sample_files": ["教材A_数据结构理论.md"], "focus_topics": ["栈"],
+        })
+        l_cid = lc_course.get("id") if st == 200 else None
+        st, lnext = req("GET", f"/api/courses/{l_cid}/next") if l_cid else (None, {})
+        l_tid = (lnext.get("recommendation") or {}).get("task_id") if isinstance(lnext, dict) else None
+        st, lmat = req("GET", f"/api/courses/{l_cid}/tasks/{l_tid}/material") if (l_cid and l_tid) else (None, {})
+        secs = lmat.get("sections") or [] if isinstance(lmat, dict) else []
+        sec_ids = {sec.get("id") for sec in secs}
+        concept_sec = next((sec for sec in secs if sec.get("id") == "concept"), {})
+        check("L1 学习材料为结构化讲义：定义/概念精讲/关键要点/示例/常见误区/自我检查分节清晰",
+              st == 200 and lmat.get("material_version") == "v2"
+              and {"definition", "concept", "points", "example", "pitfalls", "check"} <= sec_ids,
+              {"st": st, "sections": sorted(sec_ids), "version": lmat.get("material_version") if isinstance(lmat, dict) else None})
+        exp_text = lmat.get("explanation") or "" if isinstance(lmat, dict) else ""
+        check("L2 概念精讲具备可学习内容（多段、≥260 字、≥3 要点），并与学情提示/推荐依据分离",
+              len(exp_text) >= 260 and len(lmat.get("concept_paragraphs") or []) >= 3
+              and len(lmat.get("key_point_items") or []) >= 3
+              and len(concept_sec.get("paragraphs") or []) >= 3
+              and "掌握度" not in exp_text and "首次学习本节" not in exp_text
+              and bool(lmat.get("action_note")) and "掌握度" in lmat.get("action_note", "")
+              and bool(lmat.get("citations")),
+              {"len": len(exp_text), "paras": len(lmat.get("concept_paragraphs") or []) if isinstance(lmat, dict) else None,
+               "points": len(lmat.get("key_point_items") or []) if isinstance(lmat, dict) else None})
+        st_noauth, _ = req("GET", "/api/courses", auth=False)
+        st_badtok, _ = req("GET", "/api/courses", auth=False, headers={"Authorization": "Bearer invalid-token"})
+        check("L3 未登录与无效 Token 访问受保护接口 → 401", st_noauth == 401 and st_badtok == 401, (st_noauth, st_badtok))
+        st_dup, _ = req("POST", "/api/auth/register", {"username": "e2e_main", "password": "another123"}, auth=False)
+        st_badlogin, _ = req("POST", "/api/auth/login", {"username": "e2e_main", "password": "wrong-pass"}, auth=False)
+        st_weak, _ = req("POST", "/api/auth/register", {"username": "weak_user", "password": "123"}, auth=False)
+        check("L4 重复用户名注册→409；错误密码登录→401；弱密码注册→400",
+              st_dup == 409 and st_badlogin == 401 and st_weak == 400, (st_dup, st_badlogin, st_weak))
+        luser = register_user("e2e_l_user", "隔离测试用户")
+        lt = luser["token"]
+        st, llist = req("GET", "/api/courses", token=lt)
+        st_other, _ = req("GET", f"/api/courses/{l_cid}", token=lt)
+        st_other_mat, _ = req("GET", f"/api/courses/{l_cid}/tasks/{l_tid}/material", token=lt)
+        st_other_ans, _ = req("POST", f"/api/courses/{l_cid}/tasks/{l_tid}/question", token=lt)
+        st_other_del, _ = req("DELETE", f"/api/courses/{l_cid}", token=lt)
+        check("L5 账号数据隔离：新账号课程列表为空，查看/取材料/出题/删除他人课程均 404",
+              st == 200 and llist.get("courses") == [] and st_other == 404 and st_other_mat == 404
+              and st_other_ans == 404 and st_other_del == 404,
+              {"list": llist.get("courses") if isinstance(llist, dict) else llist,
+               "get": st_other, "mat": st_other_mat, "q": st_other_ans, "del": st_other_del})
+        st, lseed = req("POST", "/api/demo/seed", {"force": True}, token=lt)
+        lseed_id = lseed.get("id") if st == 200 else None
+        st_l, llist2 = req("GET", "/api/courses", token=lt) if lseed_id else (None, {})
+        st_main_other, _ = req("GET", f"/api/courses/{lseed_id}") if lseed_id else (None, None)
+        check("L6 新账号一键载入演示课程归属本人（12 任务），原账号不可见",
+              st == 200 and lseed.get("task_count") == 12 and st_l == 200
+              and [c["id"] for c in llist2.get("courses", [])] == [lseed_id] and st_main_other == 404,
+              {"seed_id": lseed_id, "courses": [c.get("id") for c in llist2.get("courses", [])] if isinstance(llist2, dict) else None,
+               "main_get": st_main_other})
+        st, l_login = req("POST", "/api/auth/login", {"username": "e2e_l_user", "password": "e2e-pass-123"}, auth=False)
+        lt2 = l_login.get("token") if st == 200 else None
+        st_me, lme = req("GET", "/api/auth/me", token=lt2) if lt2 else (None, {})
+        st_lo, _ = req("POST", "/api/auth/logout", token=lt2) if lt2 else (None, None)
+        st_me2, _ = req("GET", "/api/auth/me", token=lt2) if lt2 else (None, None)
+        st_old_me, _ = req("GET", "/api/auth/me", token=lt)
+        check("L7 登录返回新会话；/auth/me 可用；退出后该会话失效而其他会话仍有效",
+              st == 200 and st_me == 200 and (lme.get("user") or {}).get("username") == "e2e_l_user"
+              and st_lo == 200 and st_me2 == 401 and st_old_me == 200,
+              {"login": st, "me": st_me, "logout": st_lo, "after": st_me2, "other": st_old_me})
+        st, demo_login = req("POST", "/api/auth/login", {"username": "demo", "password": "edutrace2026"}, auth=False)
+        dt = demo_login.get("token") if st == 200 else None
+        st_dm, dme = req("GET", "/api/auth/me", token=dt) if dt else (None, {})
+        check("L8 内置演示账号（demo）可登录，/auth/me 标记 demo_account=true",
+              st == 200 and (demo_login.get("user") or {}).get("id") == 1 and st_dm == 200 and dme.get("demo_account") is True,
+              {"st": st, "uid": (demo_login.get("user") or {}).get("id") if isinstance(demo_login, dict) else None, "me": st_dm})
+        st, l_del = req("DELETE", f"/api/courses/{l_cid}") if l_cid else (None, {})
+        st2, l_del2 = req("DELETE", f"/api/courses/{lseed_id}", token=lt) if lseed_id else (None, {})
+        check("L9 清理 L 组测试课程（原账号课程 + 新账号演示课程）",
+              st == 200 and st2 == 200 and l_del.get("deleted") is True and l_del2.get("deleted") is True, (st, st2))
+
 
     finally:
         try:
