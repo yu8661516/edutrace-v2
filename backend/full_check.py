@@ -5,7 +5,7 @@
 
 覆盖：基础/元数据/样例、四类上传格式（MD/TXT/PDF/DOCX）+ 校验错误、
 样例课程构建、图谱与来源、重编排、调度与材料/题目/评分/记忆更新、
-三条冲突路径（低→高确认、高→低误报恢复、高→低确认）、开放题评分、
+三条冲突路径（低→高确认、高→低误报恢复、高→低确认）、应用层级题评分、
 问答、学习中心、记忆审计/修正/遗忘、跨课程迁移、演示种子（复习与诊断优先级）、
 删除级联、数据库一致性审计。
 """
@@ -621,25 +621,43 @@ def main():
                   and len([e for e in q("SELECT payload FROM learning_events WHERE course_id=? AND event_type='memory_conflict_resolved'", (cid,)) if "confirmed_new_state" in (e["payload"] or "")]) >= 2,
                   claims_c)
 
-        # ---------- 开放题（apply 层级）评分路径 ----------
+        # ---------- 应用层级题目评分路径（优先情境/条件/误区型选择题；开放题仅作兜底） ----------
         t_apply = pick_task("apply")
         if t_apply is None:
             check("D33 找到应用层级任务", False, "none")
         else:
             st, qap = req("POST", f"/api/courses/{cid}/tasks/{t_apply['id']}/question?purpose=practice")
             ut_ap = unit_title_of(t_apply)
+            qtype_ap = qap.get("question_type") if isinstance(qap, dict) else None
             rich = answer_for_question(qap["id"], ut_ap)
             st, rap = req("POST", f"/api/courses/{cid}/tasks/{t_apply['id']}/answer", {"question_id": qap["id"], "response": rich})
             ev_ap = rap.get("evaluation", {}) if isinstance(rap, dict) else {}
-            check("D33 开放题（应用层级）按评分细则评分：rubric_breakdown 命中、得分≥0.70、低证据强度 0.52",
-                  st == 200 and ev_ap.get("grading_method") == "rubric_keyword" and ev_ap.get("score", 0) >= 0.70
-                  and len(ev_ap.get("rubric_breakdown", [])) >= 2 and any(x.get("met") for x in ev_ap.get("rubric_breakdown", []))
-                  and ev_ap.get("evidence_strength") == 0.52,
-                  {"st": st, "type": qap.get("question_type") if isinstance(qap, dict) else None,
+            opts_public_clean = all(set(o.keys()) == {"key", "text"} for o in qap.get("options", [])) if isinstance(qap, dict) else False
+            if qtype_ap == "single_choice":
+                # 离线出题已把应用层级从「写一段话踩关键词」升级为情境/条件/误区辨析选择题
+                ok_ap = (
+                    st == 200 and ev_ap.get("grading_method") == "deterministic_objective"
+                    and ev_ap.get("score") == 1.0 and ev_ap.get("result") == "correct"
+                    and ev_ap.get("evidence_strength") == 1.0 and opts_public_clean
+                    and "下列关于" not in qap.get("prompt", "")
+                )
+                ap_name = "D33 应用层级练习题：情境/条件/误区型选择题，按确定性客观题判分（correct、证据强度 1.0）"
+                rubric_ok = True
+            else:
+                ok_ap = (
+                    st == 200 and ev_ap.get("grading_method") == "rubric_keyword" and ev_ap.get("score", 0) >= 0.70
+                    and len(ev_ap.get("rubric_breakdown", [])) >= 2 and any(x.get("met") for x in ev_ap.get("rubric_breakdown", []))
+                    and ev_ap.get("evidence_strength") == 0.52
+                )
+                ap_name = "D33 应用层级练习题（无可用知识点兜底开放题）：按评分细则评分，rubric_breakdown 命中、得分≥0.70、低证据强度 0.52"
+                rubric_ok = True
+            check(ap_name, ok_ap,
+                  {"st": st, "type": qtype_ap, "prompt": (qap.get("prompt", "")[:60] if isinstance(qap, dict) else None),
+                   "public_options_clean": opts_public_clean,
                    "ev": {k: ev_ap.get(k) for k in ("score", "result", "evidence_strength", "grading_method")} if isinstance(ev_ap, dict) else ev_ap})
-            check("D34 开放题作答写入记忆并返回评分细则明细/反馈/下一步",
+            check("D34 应用层级题作答写入记忆并返回反馈/下一步",
                   isinstance(rap, dict) and rap.get("memory_updates") and rap["memory_updates"][0].get("after") is not None
-                  and ev_ap.get("feedback") and isinstance(ev_ap.get("rubric_breakdown"), list) and rap.get("next"),
+                  and ev_ap.get("feedback") and isinstance(ev_ap.get("rubric_breakdown"), list) and rap.get("next") and rubric_ok,
                   rap.get("memory_updates") if isinstance(rap, dict) else rap)
 
         # ---------- 校验 ----------

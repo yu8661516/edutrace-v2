@@ -49,6 +49,14 @@ def _make_result(
     return out
 
 
+_OPTION_ERROR_TYPE_ZH = {
+    "misconception": "落入了常见误区",
+    "wrong_condition": "把适用条件/方向/性质说反",
+    "concept_confusion": "与相邻概念或正确表述混淆",
+    "irrelevant": "答非所问，没有回应题干",
+}
+
+
 def _label(score: float) -> str:
     if score >= 0.75:
         return "correct"
@@ -75,17 +83,26 @@ def _eval_objective(assessment, response: str) -> dict:
     correct = bool(correct_key) and chosen_key == correct_key
     score = 1.0 if correct else 0.0
     wrong_text = ""
+    chosen_error_type = ""
+    chosen_error_label = ""
     for opt in options:
         if isinstance(opt, dict) and str(opt.get("key", "")).upper() == chosen_key:
             wrong_text = str(opt.get("text") or "")
+            chosen_error_type = str(opt.get("error_type") or "").strip()
+            chosen_error_label = _OPTION_ERROR_TYPE_ZH.get(chosen_error_type, "")
     feedback = "回答正确。" if correct else f"回答不正确，正确答案是 {correct_key}。"
+    if not correct and chosen_error_label:
+        feedback += f" 你选择的选项错在：{chosen_error_label}。"
     errors = []
     if not correct:
+        desc = f"概念辨析错误：选择了“{wrong_text[:60]}”" if wrong_text else "未选择有效选项"
+        if chosen_error_label:
+            desc += f"（错因：{chosen_error_label}）"
         errors.append(
             {
-                "type": "knowledge_gap_or_misconception",
+                "type": chosen_error_type or "knowledge_gap_or_misconception",
                 "unit_id": assessment.unit_id,
-                "description": f"概念辨析错误：选择了“{wrong_text[:60]}”" if wrong_text else "未选择有效选项",
+                "description": desc,
                 "severity": "medium",
             }
         )
@@ -97,7 +114,11 @@ def _eval_objective(assessment, response: str) -> dict:
         grading_confidence=1.0,
         feedback=feedback,
         error_candidates=errors,
-        extra={"chosen_key": chosen_key, "correct_key": correct_key},
+        extra={
+            "chosen_key": chosen_key,
+            "correct_key": correct_key,
+            "chosen_error_type": chosen_error_type,
+        },
     )
 
 

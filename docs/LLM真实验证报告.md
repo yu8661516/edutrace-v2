@@ -184,7 +184,7 @@
 | 知识抽取 | `ingestion/extractor.py::_extract_llm` | 三份教材共 19 批（7+8+4）全部成功、0 失败批；`extraction_mode=llm` | 此前轮次曾出现 1 个批次 JSON 解析失败 → 该批跳过、由章节约束补齐单元，整体未失败（回退机制有效）；最终轮 0 失败 |
 | 实体语义对齐 | `knowledge/fusion.py::_llm_judge_merge` | 三份真实教材 + 融合共 28 次融合判别（4+14+10）：合并 6、拒绝 22；`llm_alias_checks` 3 次；10 对困难基准 10/10 | 判别失败时回退规则（仅别名精确/高分合并）；未观察到异常（0 调用失败） |
 | 学习材料生成 | `tutoring/teaching.py::_llm_material` | `generated_by=llm`，内容包含定义、例子、公式、适用条件与要点（本轮为 V1 提示词）；**V2.1 升级后另做单次探针**：`material_version=v2`，概念精讲 916 字/5 段、6 要点、3 误区、4 引用 | 结果不符合 JSON 字段校验时回退离线模板（本轮未触发）；V2.1 增加质量底线：`explanation < 150` 字或 `key_points < 2` 即回退离线结构化讲义 |
-| 题目生成 | `assessment/generator.py::_try_llm_question` | `mode=llm`，`numeric` 题，质量门控通过 | 校验失败回退确定性模板（本轮未触发） |
+| 题目生成 | `assessment/generator.py::_try_llm_question` | `mode=llm`，`numeric` 题，质量门控通过（该次为 V2.3 及以前提示词；V2.4 新提示词与门控未重跑真实 LLM 探针，见下方更新说明） | 校验失败回退确定性模板（本轮未触发；V2.4 新增拒绝旧模板/照抄描述/缺标签干扰项） |
 | 主观题评分 | `assessment/evaluators.py::_eval_rubric_llm` | `grading_method=rubric_llm`，区分错误回答与部分正确回答 | 细则缺失/返回不完整时回退 `rubric_keyword`（本轮未触发） |
 | 课程问答 | `tutoring/qa.py::_llm_answer` | 英文问题 `mode=llm`、引用 4 条；中文问题如实拒答 | 模型失败/空回答回退抽取式回答（本轮未触发） |
 
@@ -193,6 +193,8 @@
 > **V2.1/V2.2 更新说明（学习材料重构与叙述修订）**：针对「学习材料内容混杂、概念精讲只有寥寥数语」的反馈，`_llm_material` 提示词与结构已升级为 3–5 段、500–900 字并输出 `definition / explanation / key_points / example / misconceptions / check_question`，不达质量底线自动回退离线六节结构化讲义。**V2.2 进一步要求 `explanation` 写成一节能顺着读下去的连贯讲义**：第一段用自己的话点明含义与问题，中间段按「为什么需要 → 核心思想/关键概念如何配合 → 具体怎么做/性质」自然推进并用过渡句承接，最后落到适用条件、边界或先修联系；明确禁止「下面从…展开」「这些概念从不同侧面…」等套话、禁止用分号硬拼要点、禁止逐条复述会单独成节的「关键要点/示例/常见误区」。新增的单次真实探针（DeepSeek `deepseek-chat`，独立临时目录，共 4 次调用 0 失败）在「单调栈」单元得到 `generated_by=llm`、916 字/5 段概念精讲、6 条要点、3 条误区、含步骤示例与 4 条教材引用；该探针使用 V2.1 提示词、未纳入上表 71 次统计，**V2.2 连贯性提示词与完整 `run_llm_validation.py`（71 次）尚未重新执行**；离线 V2.2 叙述已通过 pytest 禁用套话断言、全链路 L1/L2、浏览器与截图验证。
 >
 > **V2.3 更新说明（原文优先 + 按需精讲）**：学习流程改为默认展示教材原文全文（不调用 LLM），用户点击后再调用 `explain_reading`（提示词要求只用原文与单元知识、只解释不替代原文、输出 2–4 个连贯短段 150–400 字 + 一句话 takeaway）。独立临时库真实探针（DeepSeek `deepseek-chat`）：对「栈」原文第 2 段生成 `simple`（255 字 / 3 段）与 `contrast`（305 字 / 3 段）均成功，`explained_by=llm`，含 takeaway 与参考原文；探针共 5 次调用 0 失败（建课 3 次 + 精讲 2 次），未纳入原 71 次统计，完整 71 次回归与多单元/多模式系统评测尚未重跑。
+>
+> **V2.4 更新说明（图谱联系型练习与错因反馈）**：`_try_llm_question` 提示词与校验已升级：`single_choice` 要求 4 个互不相同选项、3 个错误干扰项逐个带合法 `error_type`（`misconception/wrong_condition/concept_confusion/irrelevant`），拒绝旧「下列关于 X 的描述，哪一项最准确」模板、照抄本单元/其它单元描述原句、正确答案原句泄露进题干、选项重复/空/非 4 项；任一不通过自动回退离线联系型题。V2.4 **未重新执行真实 LLM 出题探针**，上述门控仅由 FakeLLM 单元测试验证（合法情境题保留并重排 A–D、缺标签/照抄其它单元描述被拒绝并回退）；离线出题、错因标签与评分反馈不依赖 LLM。本节 71 次真实调用结果与探针记录保持原样，未纳入 V2.4 的虚拟/离线测试。
 
 ---
 
