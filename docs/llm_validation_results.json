@@ -1,0 +1,1846 @@
+{
+  "generated_at": "2026-12-26T01:42:47.575765",
+  "llm": {
+    "mode": "llm",
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com",
+    "note": "使用 OpenAI 兼容大模型服务"
+  },
+  "materials": {
+    "econ": {
+      "file": "openstax_principles-economics-2e_ch1-2.txt",
+      "exists": true,
+      "chars": 86533
+    },
+    "micro_curtis": {
+      "file": "libretexts_curtis-irvine_micro_ch1-2.txt",
+      "exists": true,
+      "chars": 63109
+    },
+    "psych": {
+      "file": "openstax_psychology-2e_ch1.txt",
+      "exists": true,
+      "chars": 63782
+    }
+  },
+  "scenario_A_real_textbook": {
+    "course_id": 1,
+    "title": "真实教材-OpenStax 经济学原理 Ch1-2",
+    "goal": "系统掌握稀缺性、机会成本、生产可能性边界与专业化分工",
+    "depth": "apply",
+    "time_budget_minutes": 600,
+    "status": "ready",
+    "extraction_mode": "llm",
+    "unit_count": 7,
+    "task_count": 14,
+    "graph_stats": {
+      "nodes": 70,
+      "edges": 108,
+      "units": 7,
+      "input_entities": 70,
+      "new_nodes_total": 70,
+      "merged_nodes_total": 0,
+      "aliases_merged_total": 0,
+      "relations_added_total": 108,
+      "relations_merged_total": 14,
+      "llm_fusion_calls": 4,
+      "llm_fusion_merges": 0,
+      "llm_fusion_rejects": 4
+    },
+    "documents": [
+      {
+        "title": "openstax_principles-economics-2e_ch1-2",
+        "doc_type": "txt",
+        "pages": 12,
+        "chars": 85125,
+        "chunks": 45,
+        "extraction_mode": "llm",
+        "extraction_stats": {
+          "llm_batches": 7,
+          "llm_processed_batches": 7,
+          "llm_failed_batches": 0,
+          "injected_units": 0
+        },
+        "fusion": {
+          "input_entities": 70,
+          "input_relations": 129,
+          "new_nodes": 70,
+          "merged_nodes": 0,
+          "aliases_merged": 0,
+          "relations_added": 108,
+          "relations_merged": 14,
+          "llm_calls": 4,
+          "llm_merges": 0,
+          "llm_rejects": 4,
+          "llm_alias_checks": 0,
+          "unresolved_relations": [
+            {
+              "source": "Microeconomics",
+              "target": "Microeconomics and Macroeconomics",
+              "type": "part_of"
+            },
+            {
+              "source": "Macroeconomics",
+              "target": "Microeconomics and Macroeconomics",
+              "type": "part_of"
+            },
+            {
+              "source": "Microeconomics",
+              "target": "Macroeconomics",
+              "type": "related_to"
+            },
+            {
+              "source": "Microeconomics",
+              "target": "Microeconomics and Macroeconomics",
+              "type": "part_of"
+            },
+            {
+              "source": "Macroeconomics",
+              "target": "Microeconomics and Macroeconomics",
+              "type": "part_of"
+            },
+            {
+              "source": "Budget Constraint",
+              "target": "How Individuals Make Choices Based on Their Budget Constraint",
+              "type": "part_of"
+            },
+            {
+              "source": "production possibilities frontier (PPF)",
+              "target": "The Production Possibilities Frontier and Social Choices",
+              "type": "part_of"
+            }
+          ]
+        }
+      }
+    ],
+    "compile_report": {
+      "coverage_rate": 1.0,
+      "prerequisite_coverage": 1.0,
+      "prerequisite_violations": null,
+      "feasible": true,
+      "total_estimated_minutes": 330,
+      "warnings": [],
+      "target_unit_titles": [
+        "What Is Economics, and Why Is It Important?",
+        "Microeconomics and Macroeconomics",
+        "How Economists Use Theories and Models to Understand Economic Issues",
+        "How To Organize Economies: An Overview of Economic Systems",
+        "How Individuals Make Choices Based on Their Budget Constraint",
+        "The Production Possibilities Frontier and Social Choices",
+        "Confronting Objections to the Economic Approach"
+      ],
+      "trimmed_target_unit_titles": []
+    },
+    "units": [
+      {
+        "title": "What Is Economics, and Why Is It Important?",
+        "estimated_minutes": 45,
+        "source_count": 9,
+        "description": "Economics is the study of how humans make decisions in the face of scarcity. It also explains why studying economics is important for unders",
+        "detail_names": [
+          "Economics",
+          "Scarcity",
+          "FRED",
+          "Division of labor",
+          "Specialization"
+        ]
+      },
+      {
+        "title": "Microeconomics and Macroeconomics",
+        "estimated_minutes": 40,
+        "source_count": 6,
+        "description": "Economics can be divided into two parts: Microeconomics focuses on the actions of individual agents within the economy, like households, wor",
+        "detail_names": [
+          "Microeconomics",
+          "Macroeconomics",
+          "Monetary policy",
+          "Fiscal policy",
+          "Macroeconomic health goals"
+        ]
+      },
+      {
+        "title": "How Economists Use Theories and Models to Understand Economic Issues",
+        "estimated_minutes": 40,
+        "source_count": 8,
+        "description": "Economists use theories and models as simplified representations to analyze economic issues, with theories being more abstract and models mo",
+        "detail_names": [
+          "John Maynard Keynes",
+          "Theory",
+          "Model",
+          "Circular Flow Diagram",
+          "Goods and Services Market"
+        ]
+      },
+      {
+        "title": "How To Organize Economies: An Overview of Economic Systems",
+        "estimated_minutes": 55,
+        "source_count": 13,
+        "description": "An overview of how societies organize their economies, including traditional, command, and market systems, and the rise of globalization.",
+        "detail_names": [
+          "Traditional Economy",
+          "Command Economy",
+          "Market Economy",
+          "Market",
+          "Mixed Economy"
+        ]
+      },
+      {
+        "title": "How Individuals Make Choices Based on Their Budget Constraint",
+        "estimated_minutes": 50,
+        "source_count": 10,
+        "description": "The budget constraint shows the combinations of two goods a consumer can afford given prices and income, and illustrates tradeoffs and oppor",
+        "detail_names": [
+          "Budget Constraint",
+          "Opportunity Cost",
+          "Budget Constraint Equation",
+          "Slope of Budget Constraint",
+          "Marginal Analysis"
+        ]
+      },
+      {
+        "title": "The Production Possibilities Frontier and Social Choices",
+        "estimated_minutes": 45,
+        "source_count": 8,
+        "description": "A model that illustrates the constraints society faces due to limited resources and the tradeoffs involved in social choices.",
+        "detail_names": [
+          "production possibilities frontier (PPF)",
+          "tradeoff",
+          "law of increasing opportunity cost",
+          "productive efficiency",
+          "allocative efficiency"
+        ]
+      },
+      {
+        "title": "Confronting Objections to the Economic Approach",
+        "estimated_minutes": 55,
+        "source_count": 15,
+        "description": "讨论对经济学分析方法的两种常见反对意见：人们并不按经济学假设的方式行动，以及即使如此人们也不应那样行动，并给出经济学家的回应。",
+        "detail_names": [
+          "First Objection: People, Firms, and Society Do Not Act Like This",
+          "Second Objection: People, Firms, and Society Should Not Act This Way",
+          "basketball bounce-pass analogy",
+          "positive statements",
+          "normative statements"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "What Is Economics, and Why Is It Important?（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 20,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "What Is Economics, and Why Is It Important?（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 25,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "What Is Economics, and Why Is It Important?（概念理解）"
+        ]
+      },
+      {
+        "title": "How Economists Use Theories and Models to Understand Economic Issues（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 18,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "How Economists Use Theories and Models to Understand Economic Issues（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 22,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "How Economists Use Theories and Models to Understand Economic Issues（概念理解）"
+        ]
+      },
+      {
+        "title": "How To Organize Economies: An Overview of Economic Systems（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 25,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "How To Organize Economies: An Overview of Economic Systems（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 30,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "How To Organize Economies: An Overview of Economic Systems（概念理解）"
+        ]
+      },
+      {
+        "title": "Microeconomics and Macroeconomics（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 18,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Microeconomics and Macroeconomics（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 22,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "Microeconomics and Macroeconomics（概念理解）"
+        ]
+      },
+      {
+        "title": "How Individuals Make Choices Based on Their Budget Constraint（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 22,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "How Individuals Make Choices Based on Their Budget Constraint（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 28,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "How Individuals Make Choices Based on Their Budget Constraint（概念理解）"
+        ]
+      },
+      {
+        "title": "The Production Possibilities Frontier and Social Choices（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 20,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "The Production Possibilities Frontier and Social Choices（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 25,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "The Production Possibilities Frontier and Social Choices（概念理解）"
+        ]
+      },
+      {
+        "title": "Confronting Objections to the Economic Approach（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 25,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Confronting Objections to the Economic Approach（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 30,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "Confronting Objections to the Economic Approach（概念理解）"
+        ]
+      }
+    ],
+    "llm": {
+      "mode": "llm",
+      "enabled": true,
+      "model": "deepseek-chat",
+      "base_url": "https://api.deepseek.com",
+      "note": "使用 OpenAI 兼容大模型服务",
+      "calls": 11,
+      "successes": 11,
+      "failures": 0,
+      "last_error": null
+    },
+    "ok": true,
+    "elapsed_sec": 56.1,
+    "llm_usage": {
+      "calls": 11,
+      "successes": 11,
+      "failures": 0,
+      "last_error": null
+    }
+  },
+  "scenario_B_multi_textbook": {
+    "course_id": 2,
+    "title": "真实多教材融合-经济学（OpenStax + Curtis&Irvine）",
+    "goal": "系统掌握经济学基本概念：稀缺性、机会成本、生产可能性与市场",
+    "depth": "apply",
+    "time_budget_minutes": 900,
+    "status": "ready",
+    "extraction_mode": "llm",
+    "unit_count": 15,
+    "task_count": 30,
+    "graph_stats": {
+      "nodes": 124,
+      "edges": 209,
+      "units": 15,
+      "input_entities": 136,
+      "new_nodes_total": 124,
+      "merged_nodes_total": 12,
+      "aliases_merged_total": 2,
+      "relations_added_total": 209,
+      "relations_merged_total": 29,
+      "llm_fusion_calls": 14,
+      "llm_fusion_merges": 6,
+      "llm_fusion_rejects": 8
+    },
+    "documents": [
+      {
+        "title": "openstax_principles-economics-2e_ch1-2",
+        "doc_type": "txt",
+        "pages": 12,
+        "chars": 85125,
+        "chunks": 45,
+        "extraction_mode": "llm",
+        "extraction_stats": {
+          "llm_batches": 7,
+          "llm_processed_batches": 7,
+          "llm_failed_batches": 0,
+          "injected_units": 1
+        },
+        "fusion": {
+          "input_entities": 68,
+          "input_relations": 129,
+          "new_nodes": 66,
+          "merged_nodes": 2,
+          "aliases_merged": 0,
+          "relations_added": 108,
+          "relations_merged": 15,
+          "llm_calls": 6,
+          "llm_merges": 2,
+          "llm_rejects": 4,
+          "llm_alias_checks": 2,
+          "unresolved_relations": [
+            {
+              "source": "Microeconomics",
+              "target": "Microeconomics and Macroeconomics",
+              "type": "part_of"
+            },
+            {
+              "source": "Macroeconomics",
+              "target": "Microeconomics and Macroeconomics",
+              "type": "part_of"
+            },
+            {
+              "source": "Microeconomics",
+              "target": "Macroeconomics",
+              "type": "related_to"
+            },
+            {
+              "source": "Microeconomics",
+              "target": "Microeconomics and Macroeconomics",
+              "type": "part_of"
+            },
+            {
+              "source": "Macroeconomics",
+              "target": "Microeconomics and Macroeconomics",
+              "type": "part_of"
+            },
+            {
+              "source": "production possibilities frontier",
+              "target": "The Production Possibilities Frontier and Social Choices",
+              "type": "part_of"
+            }
+          ]
+        }
+      },
+      {
+        "title": "libretexts_curtis-irvine_micro_ch1-2",
+        "doc_type": "txt",
+        "pages": 8,
+        "chars": 62331,
+        "chunks": 30,
+        "extraction_mode": "llm",
+        "extraction_stats": {
+          "llm_batches": 8,
+          "llm_processed_batches": 8,
+          "llm_failed_batches": 0,
+          "injected_units": 0
+        },
+        "fusion": {
+          "input_entities": 68,
+          "input_relations": 116,
+          "new_nodes": 58,
+          "merged_nodes": 10,
+          "aliases_merged": 2,
+          "relations_added": 101,
+          "relations_merged": 14,
+          "llm_calls": 8,
+          "llm_merges": 4,
+          "llm_rejects": 4,
+          "llm_alias_checks": 1,
+          "unresolved_relations": [
+            {
+              "source": "Economy-wide PPF",
+              "target": "Economy-wide production possibilities",
+              "type": "part_of"
+            }
+          ]
+        }
+      }
+    ],
+    "compile_report": {
+      "coverage_rate": 1.0,
+      "prerequisite_coverage": 1.0,
+      "prerequisite_violations": null,
+      "feasible": true,
+      "total_estimated_minutes": 605,
+      "warnings": [],
+      "target_unit_titles": [
+        "What Is Economics, and Why Is It Important?",
+        "Microeconomics and Macroeconomics",
+        "How Economists Use Theories and Models to Understand Economic Issues",
+        "How To Organize Economies: An Overview of Economic Systems",
+        "How Individuals Make Choices Based on Their Budget Constraint",
+        "The Production Possibilities Frontier and Social Choices",
+        "Confronting Objections to the Economic Approach",
+        "What's it all about?",
+        "Understanding through the use of models",
+        "Opportunity cost and the market",
+        "A model of exchange and specialization",
+        "Economy-wide production possibilities",
+        "Data analysis",
+        "Data, theory and economic models",
+        "Ethics, efficiency and beliefs"
+      ],
+      "trimmed_target_unit_titles": []
+    },
+    "units": [
+      {
+        "title": "What Is Economics, and Why Is It Important?",
+        "estimated_minutes": 55,
+        "source_count": 16,
+        "description": "Economics is the study of how humans make decisions in the face of scarcity, and it is important for understanding major problems, good citi",
+        "detail_names": [
+          "Economics",
+          "Scarcity",
+          "FRED",
+          "Division of labor",
+          "Specialization"
+        ]
+      },
+      {
+        "title": "Microeconomics and Macroeconomics",
+        "estimated_minutes": 40,
+        "source_count": 8,
+        "description": "Economics can be divided into two parts: Microeconomics focuses on the actions of individual agents within the economy, like households, wor",
+        "detail_names": [
+          "Microeconomics",
+          "Macroeconomics",
+          "Monetary policy",
+          "Fiscal policy",
+          "Macroeconomic health goals"
+        ]
+      },
+      {
+        "title": "How Economists Use Theories and Models to Understand Economic Issues",
+        "estimated_minutes": 45,
+        "source_count": 10,
+        "description": "Economists use theories and models as simplified representations to analyze economic issues, with theories being more abstract and models mo",
+        "detail_names": [
+          "John Maynard Keynes",
+          "Theory",
+          "Model",
+          "Circular Flow Diagram",
+          "Goods and Services Market"
+        ]
+      },
+      {
+        "title": "How To Organize Economies: An Overview of Economic Systems",
+        "estimated_minutes": 55,
+        "source_count": 14,
+        "description": "An overview of how societies organize their economies, including traditional, command, and market systems, and the rise of globalization.",
+        "detail_names": [
+          "Traditional Economy",
+          "Command Economy",
+          "Market Economy",
+          "Market",
+          "Mixed Economy"
+        ]
+      },
+      {
+        "title": "How Individuals Make Choices Based on Their Budget Constraint",
+        "estimated_minutes": 20,
+        "source_count": 3,
+        "description": "Consider the typical consumer’s budget problem. Consumers have a limited amount of income to spend on the things they need and want. Suppose",
+        "detail_names": [
+          "预算约束"
+        ]
+      },
+      {
+        "title": "The Production Possibilities Frontier and Social Choices",
+        "estimated_minutes": 40,
+        "source_count": 6,
+        "description": "A model that illustrates the constraints society faces and the tradeoffs between two goods, showing the combinations of goods and services a",
+        "detail_names": [
+          "law of increasing opportunity cost",
+          "productive efficiency",
+          "allocative efficiency",
+          "comparative advantage",
+          "absolute advantage"
+        ]
+      },
+      {
+        "title": "Confronting Objections to the Economic Approach",
+        "estimated_minutes": 55,
+        "source_count": 11,
+        "description": "讨论对经济学方法的两类反对意见：人们并不按经济学方式行事，以及即使如此也不应那样行事，并给出经济学家的回应。",
+        "detail_names": [
+          "First Objection: People, Firms, and Society Do Not Act Like This",
+          "Second Objection: People, Firms, and Society Should Not Act This Way",
+          "positive statements",
+          "normative statements",
+          "invisible hand"
+        ]
+      },
+      {
+        "title": "What's it all about?",
+        "estimated_minutes": 55,
+        "source_count": 16,
+        "description": "An introduction to economics as the study of human behaviour using scientific methods, covering big issues, aggregate output, individual beh",
+        "detail_names": [
+          "Microeconomics and Macroeconomics",
+          "Social science",
+          "Aggregate output in a national economy",
+          "Maximizing behaviour",
+          "Markets"
+        ]
+      },
+      {
+        "title": "Understanding through the use of models",
+        "estimated_minutes": 30,
+        "source_count": 4,
+        "description": "Models are formalizations of theory that facilitate scientific inquiry; they are simplified representations of reality that incorporate key ",
+        "detail_names": [
+          "Ptolemy's concept of our Universe",
+          "Heliocentric view",
+          "Economic model example"
+        ]
+      },
+      {
+        "title": "Opportunity cost and the market",
+        "estimated_minutes": 30,
+        "source_count": 3,
+        "description": "The concept that choices involve sacrifices (opportunity costs) and that differences in opportunity costs lead to specialization and exchang",
+        "detail_names": [
+          "Exchange agreements",
+          "Model of exchange"
+        ]
+      },
+      {
+        "title": "A model of exchange and specialization",
+        "estimated_minutes": 40,
+        "source_count": 7,
+        "description": "A model illustrating production possibilities, opportunity costs, and gains from specialization and exchange between two producers.",
+        "detail_names": [
+          "production possibilities frontier",
+          "Consumption possibility frontier (CPF)",
+          "Zero-sum game",
+          "Gains from exchange",
+          "Market design"
+        ]
+      },
+      {
+        "title": "Economy-wide production possibilities",
+        "estimated_minutes": 35,
+        "source_count": 6,
+        "description": "The set of goods and services combinations that can be produced in the economy when all available productive resources are in use.",
+        "detail_names": [
+          "Economy-wide PPF",
+          "Individual PPF",
+          "Concave PPF",
+          "Normal capacity",
+          "Outward movement of the PPF"
+        ]
+      },
+      {
+        "title": "Data analysis",
+        "estimated_minutes": 55,
+        "source_count": 15,
+        "description": "The analysis of behaviour necessarily involves data. Data may serve to validate or contradict a theory. Data analysis, even without being mo",
+        "detail_names": [
+          "Variables",
+          "Data",
+          "Correlation and causation",
+          "Time-series data",
+          "High-frequency data"
+        ]
+      },
+      {
+        "title": "Data, theory and economic models",
+        "estimated_minutes": 35,
+        "source_count": 5,
+        "description": "Investigate the interplay between economic theories and data, using examples of house prices and road fatalities.",
+        "detail_names": [
+          "Economic model",
+          "Scatter diagram",
+          "Regression line",
+          "Non-linear relationship"
+        ]
+      },
+      {
+        "title": "Ethics, efficiency and beliefs",
+        "estimated_minutes": 15,
+        "source_count": 1,
+        "description": "This section discusses the distinction between positive and normative economics, the role of equity and efficiency, and the core beliefs sha",
+        "detail_names": []
+      }
+    ],
+    "tasks": [
+      {
+        "title": "How Individuals Make Choices Based on Their Budget Constraint（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 9,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "How Individuals Make Choices Based on Their Budget Constraint（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 11,
+        "mastery_stage_zh": "已学习（进行中）",
+        "prerequisites": [
+          "How Individuals Make Choices Based on Their Budget Constraint（概念理解）"
+        ]
+      },
+      {
+        "title": "Ethics, efficiency and beliefs（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 7,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Ethics, efficiency and beliefs（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 8,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "Ethics, efficiency and beliefs（概念理解）"
+        ]
+      },
+      {
+        "title": "How Economists Use Theories and Models to Understand Economic Issues（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 20,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "How Economists Use Theories and Models to Understand Economic Issues（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 25,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "How Economists Use Theories and Models to Understand Economic Issues（概念理解）"
+        ]
+      },
+      {
+        "title": "How To Organize Economies: An Overview of Economic Systems（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 25,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "How To Organize Economies: An Overview of Economic Systems（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 30,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "How To Organize Economies: An Overview of Economic Systems（概念理解）"
+        ]
+      },
+      {
+        "title": "Confronting Objections to the Economic Approach（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 25,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Confronting Objections to the Economic Approach（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 30,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "Confronting Objections to the Economic Approach（概念理解）"
+        ]
+      },
+      {
+        "title": "Understanding through the use of models（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 14,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Understanding through the use of models（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 16,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "Understanding through the use of models（概念理解）"
+        ]
+      },
+      {
+        "title": "Economy-wide production possibilities（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 16,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Economy-wide production possibilities（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 19,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "Economy-wide production possibilities（概念理解）"
+        ]
+      },
+      {
+        "title": "What Is Economics, and Why Is It Important?（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 25,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "What Is Economics, and Why Is It Important?（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 30,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "What Is Economics, and Why Is It Important?（概念理解）"
+        ]
+      },
+      {
+        "title": "Microeconomics and Macroeconomics（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 18,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Microeconomics and Macroeconomics（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 22,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "Microeconomics and Macroeconomics（概念理解）"
+        ]
+      },
+      {
+        "title": "The Production Possibilities Frontier and Social Choices（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 18,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "The Production Possibilities Frontier and Social Choices（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 22,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "The Production Possibilities Frontier and Social Choices（概念理解）"
+        ]
+      },
+      {
+        "title": "What's it all about?（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 25,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "What's it all about?（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 30,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "What's it all about?（概念理解）"
+        ]
+      },
+      {
+        "title": "Opportunity cost and the market（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 14,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Opportunity cost and the market（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 16,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "Opportunity cost and the market（概念理解）"
+        ]
+      },
+      {
+        "title": "A model of exchange and specialization（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 18,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "A model of exchange and specialization（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 22,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "A model of exchange and specialization（概念理解）"
+        ]
+      },
+      {
+        "title": "Data analysis（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 25,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Data analysis（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 30,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "Data analysis（概念理解）"
+        ]
+      },
+      {
+        "title": "Data, theory and economic models（概念理解）",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 16,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Data, theory and economic models（应用练习）",
+        "level": "apply",
+        "category": "core",
+        "estimated_minutes": 19,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": [
+          "Data, theory and economic models（概念理解）"
+        ]
+      }
+    ],
+    "llm": {
+      "mode": "llm",
+      "enabled": true,
+      "model": "deepseek-chat",
+      "base_url": "https://api.deepseek.com",
+      "note": "使用 OpenAI 兼容大模型服务",
+      "calls": 47,
+      "successes": 47,
+      "failures": 0,
+      "last_error": null
+    },
+    "ok": true,
+    "elapsed_sec": 107.1,
+    "llm_usage": {
+      "calls": 29,
+      "successes": 29,
+      "failures": 0,
+      "last_error": null
+    },
+    "merged_report": {
+      "multi_source_nodes": [
+        {
+          "name": "Economics",
+          "aliases": [],
+          "node_type": "Concept",
+          "decision_reason": "new",
+          "documents": [
+            "openstax_principles-economics-2e_ch1-2",
+            "libretexts_curtis-irvine_micro_ch1-2"
+          ],
+          "expressions_count": 2,
+          "expressions": [
+            {
+              "doc_id": 2,
+              "desc": "The study of how humans make decisions in the face of scarcity."
+            },
+            {
+              "doc_id": 3,
+              "desc": "The study of human behaviour using scientific methods, aimed at better understanding and improving our world."
+            }
+          ]
+        },
+        {
+          "name": "Scarcity",
+          "aliases": [],
+          "node_type": "Concept",
+          "decision_reason": "new",
+          "documents": [
+            "openstax_principles-economics-2e_ch1-2",
+            "libretexts_curtis-irvine_micro_ch1-2"
+          ],
+          "expressions_count": 2,
+          "expressions": [
+            {
+              "doc_id": 2,
+              "desc": "Scarcity means that human wants for goods, services and resources exceed what is available."
+            },
+            {
+              "doc_id": 3,
+              "desc": "The limited nature of time, income, or productive resources, which imposes constraints on choices."
+            }
+          ]
+        },
+        {
+          "name": "Specialization",
+          "aliases": [],
+          "node_type": "Concept",
+          "decision_reason": "new",
+          "documents": [
+            "openstax_principles-economics-2e_ch1-2",
+            "libretexts_curtis-irvine_micro_ch1-2"
+          ],
+          "expressions_count": 2,
+          "expressions": [
+            {
+              "doc_id": 2,
+              "desc": "Specialization allows workers to focus on the parts of the production process where they have an advantage."
+            },
+            {
+              "doc_id": 3,
+              "desc": "Each individual specializes in specific tasks due to different opportunity costs or efficiencies."
+            }
+          ]
+        },
+        {
+          "name": "Microeconomics",
+          "aliases": [],
+          "node_type": "Concept",
+          "decision_reason": "new",
+          "documents": [
+            "openstax_principles-economics-2e_ch1-2",
+            "libretexts_curtis-irvine_micro_ch1-2"
+          ],
+          "expressions_count": 2,
+          "expressions": [
+            {
+              "doc_id": 2,
+              "desc": "Microeconomics focuses on the actions of individual agents within the economy, like households, workers, and businesses."
+            },
+            {
+              "doc_id": 3,
+              "desc": "The study of individual behaviour in the context of scarcity."
+            }
+          ]
+        },
+        {
+          "name": "Macroeconomics",
+          "aliases": [],
+          "node_type": "Concept",
+          "decision_reason": "llm_distinct",
+          "documents": [
+            "openstax_principles-economics-2e_ch1-2",
+            "libretexts_curtis-irvine_micro_ch1-2"
+          ],
+          "expressions_count": 2,
+          "expressions": [
+            {
+              "doc_id": 2,
+              "desc": "Macroeconomics looks at the economy as a whole. It focuses on broad issues such as growth of production, the number of unemployed people, the inflationary incre"
+            },
+            {
+              "doc_id": 3,
+              "desc": "The study of the economy as a system in which interactions and feedbacks among sectors determine national output, employment and prices."
+            }
+          ]
+        },
+        {
+          "name": "Theory",
+          "aliases": [],
+          "node_type": "Concept",
+          "decision_reason": "new",
+          "documents": [
+            "openstax_principles-economics-2e_ch1-2",
+            "libretexts_curtis-irvine_micro_ch1-2"
+          ],
+          "expressions_count": 2,
+          "expressions": [
+            {
+              "doc_id": 2,
+              "desc": "A simplified representation of how two or more variables interact with each other, used to take a complex, real-world issue and simplify it down to its essentia"
+            },
+            {
+              "doc_id": 3,
+              "desc": "A logical view of how things work, and is frequently formulated on the basis of observation."
+            }
+          ]
+        },
+        {
+          "name": "Model",
+          "aliases": [],
+          "node_type": "Concept",
+          "decision_reason": "new",
+          "documents": [
+            "openstax_principles-economics-2e_ch1-2",
+            "libretexts_curtis-irvine_micro_ch1-2"
+          ],
+          "expressions_count": 2,
+          "expressions": [
+            {
+              "doc_id": 2,
+              "desc": "A more applied or empirical representation used to test theories; in this course, the terms theory and model are used interchangeably."
+            },
+            {
+              "doc_id": 3,
+              "desc": "A formalization of theory that facilitates scientific inquiry."
+            }
+          ]
+        },
+        {
+          "name": "Mixed Economy",
+          "aliases": [],
+          "node_type": "Concept",
+          "decision_reason": "new",
+          "documents": [
+            "openstax_principles-economics-2e_ch1-2",
+            "libretexts_curtis-irvine_micro_ch1-2"
+          ],
+          "expressions_count": 2,
+          "expressions": [
+            {
+              "doc_id": 2,
+              "desc": "An economy that combines elements of command and market (and even traditional) systems."
+            },
+            {
+              "doc_id": 3,
+              "desc": "An economy where goods and services are supplied both by private suppliers and government."
+            }
+          ]
+        },
+        {
+          "name": "机会成本",
+          "aliases": [
+            "opportunity cost",
+            "Opportunity cost"
+          ],
+          "node_type": "Concept",
+          "decision_reason": "new",
+          "documents": [
+            "openstax_principles-economics-2e_ch1-2",
+            "libretexts_curtis-irvine_micro_ch1-2"
+          ],
+          "expressions_count": 3,
+          "expressions": [
+            {
+              "doc_id": 2,
+              "desc": "为了获得想要的东西而必须放弃的东西的价值，即次优选择的价值。"
+            },
+            {
+              "doc_id": 2,
+              "desc": "The value of the next best alternative forgone when making a choice; on the PPF, it is shown by the slope."
+            },
+            {
+              "doc_id": 3,
+              "desc": "The cost of producing one unit of a good in terms of the amount of another good that must be sacrificed."
+            }
+          ]
+        },
+        {
+          "name": "production possibilities frontier",
+          "aliases": [
+            "PPF",
+            "Production possibility frontier (PPF)"
+          ],
+          "node_type": "Concept",
+          "decision_reason": "new",
+          "documents": [
+            "openstax_principles-economics-2e_ch1-2",
+            "libretexts_curtis-irvine_micro_ch1-2"
+          ],
+          "expressions_count": 2,
+          "expressions": [
+            {
+              "doc_id": 2,
+              "desc": "A curve showing the maximum combinations of two goods that a society can produce given its resources and technology."
+            },
+            {
+              "doc_id": 3,
+              "desc": "The combination of goods that can be produced using all of the resources available."
+            }
+          ]
+        }
+      ],
+      "multi_source_count": 10,
+      "duplicate_name_nodes": []
+    }
+  },
+  "scenario_C_cross_discipline": {
+    "course_id": 3,
+    "title": "真实教材-OpenStax 心理学导论 Ch1",
+    "goal": "理解心理学的研究对象、历史流派与科学方法",
+    "depth": "understand",
+    "time_budget_minutes": 300,
+    "status": "ready",
+    "extraction_mode": "llm",
+    "unit_count": 4,
+    "task_count": 4,
+    "graph_stats": {
+      "nodes": 81,
+      "edges": 127,
+      "units": 4,
+      "input_entities": 81,
+      "new_nodes_total": 81,
+      "merged_nodes_total": 0,
+      "aliases_merged_total": 0,
+      "relations_added_total": 127,
+      "relations_merged_total": 26,
+      "llm_fusion_calls": 10,
+      "llm_fusion_merges": 0,
+      "llm_fusion_rejects": 10
+    },
+    "documents": [
+      {
+        "title": "openstax_psychology-2e_ch1",
+        "doc_type": "txt",
+        "pages": 7,
+        "chars": 62947,
+        "chunks": 31,
+        "extraction_mode": "llm",
+        "extraction_stats": {
+          "llm_batches": 4,
+          "llm_processed_batches": 4,
+          "llm_failed_batches": 0,
+          "injected_units": 0
+        },
+        "fusion": {
+          "input_entities": 81,
+          "input_relations": 153,
+          "new_nodes": 81,
+          "merged_nodes": 0,
+          "aliases_merged": 0,
+          "relations_added": 127,
+          "relations_merged": 26,
+          "llm_calls": 10,
+          "llm_merges": 0,
+          "llm_rejects": 10,
+          "llm_alias_checks": 0,
+          "unresolved_relations": []
+        }
+      }
+    ],
+    "compile_report": {
+      "coverage_rate": 1.0,
+      "prerequisite_coverage": 1.0,
+      "prerequisite_violations": null,
+      "feasible": true,
+      "total_estimated_minutes": 210,
+      "warnings": [],
+      "target_unit_titles": [
+        "Contemporary Psychology"
+      ],
+      "trimmed_target_unit_titles": []
+    },
+    "units": [
+      {
+        "title": "What Is Psychology?",
+        "estimated_minutes": 55,
+        "source_count": 15,
+        "description": "Psychology refers to the scientific study of the mind and behavior. Psychologists use the scientific method to acquire knowledge.",
+        "detail_names": [
+          "Psychology",
+          "Scientific method",
+          "Hypothesis",
+          "Theory",
+          "Empirical method"
+        ]
+      },
+      {
+        "title": "History of Psychology",
+        "estimated_minutes": 55,
+        "source_count": 16,
+        "description": "An overview of the shifts in paradigms that have influenced psychology from Wundt and James through today.",
+        "detail_names": [
+          "Wilhelm Wundt",
+          "William James",
+          "Structuralism",
+          "Functionalism",
+          "Introspection"
+        ]
+      },
+      {
+        "title": "Contemporary Psychology",
+        "estimated_minutes": 45,
+        "source_count": 10,
+        "description": "Contemporary psychology is a diverse field that is influenced by all of the historical perspectives described in the preceding section.",
+        "detail_names": [
+          "American Psychological Association (APA)",
+          "Association for Psychological Science (APS)",
+          "Biopsychology and Evolutionary Psychology",
+          "Sensation and Perception",
+          "Developmental Psychology"
+        ]
+      },
+      {
+        "title": "Careers in Psychology",
+        "estimated_minutes": 55,
+        "source_count": 15,
+        "description": "Psychologists can work in many different places doing many different things, with career paths varying by degree level and specialization.",
+        "detail_names": [
+          "Sport and Exercise Psychology",
+          "Clinical Psychology",
+          "Forensic Psychology",
+          "PhD",
+          "dissertation"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Contemporary Psychology",
+        "level": "understand",
+        "category": "core",
+        "estimated_minutes": 45,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "Careers in Psychology",
+        "level": "understand",
+        "category": "extension",
+        "estimated_minutes": 55,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "What Is Psychology?",
+        "level": "understand",
+        "category": "extension",
+        "estimated_minutes": 55,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      },
+      {
+        "title": "History of Psychology",
+        "level": "understand",
+        "category": "extension",
+        "estimated_minutes": 55,
+        "mastery_stage_zh": "未开始",
+        "prerequisites": []
+      }
+    ],
+    "llm": {
+      "mode": "llm",
+      "enabled": true,
+      "model": "deepseek-chat",
+      "base_url": "https://api.deepseek.com",
+      "note": "使用 OpenAI 兼容大模型服务",
+      "calls": 61,
+      "successes": 61,
+      "failures": 0,
+      "last_error": null
+    },
+    "ok": true,
+    "elapsed_sec": 55.1,
+    "llm_usage": {
+      "calls": 14,
+      "successes": 14,
+      "failures": 0,
+      "last_error": null
+    }
+  },
+  "teaching_probe": {
+    "material": {
+      "task": "How Individuals Make Choices Based on Their Budget Constraint（应用练习）",
+      "action": "EXPLAIN",
+      "generated_by": "llm",
+      "llm_generated": true,
+      "title": "How Individuals Make Choices Based on Their Budget Constraint · 应用练习",
+      "explanation": "预算约束描述的是：在给定商品价格和消费者收入（预算）的条件下，消费者能够负担的两种商品的组合。它直观地展示了消费者面临的权衡取舍（tradeoff）和机会成本（opportunity cost）。教材中的例子是 Alphonso 在汉堡和公交车票之间的选择：预算约束线显示了他用全部预算能购买的所有汉堡与车票的组合。其数学表达式为：Budget = P1 × Q1 + P2 × Q2，其中 P1、P2 是两种商品的价格，Q1、Q2 是购买的数量。这个公式表明，消费者花在两种商品上的总支出不能超过其预算。预算约束线是一条向下倾斜的直线，斜率为 -P1/P2，反映了两种商品的相对价格。机会成本是指为了得到某物而必须放弃的东西；在预算约束下，多买一种商品就必须少买另一种商品，放弃的数量就是机会成本。需要注意的是，预算约束模型假设消费者把全部预算用于这两种商品，且价格和收入给定不变；它描述的是“能买什么”，而不是“想买什么”（后者需要结合偏好）。",
+      "explanation_len": 424,
+      "key_points": [
+        "预算约束表示在给定价格和收入下，消费者能负担的两种商品的所有组合。",
+        "预算约束公式：Budget = P1 × Q1 + P2 × Q2，总支出不能超过预算。",
+        "预算约束线向下倾斜，斜率 = -P1/P2，体现两种商品的相对价格。",
+        "预算约束揭示了权衡取舍：多买一种商品必须少买另一种商品。",
+        "机会成本是为了得到某物而放弃的东西；在预算约束下，多买一单位某商品的机会成本是放弃的另一种商品的数量。",
+        "适用条件：两种商品、价格和收入给定、全部预算用于这两种商品。"
+      ],
+      "example": "假设 Alphonso 的预算是 10 美元，汉堡每个 2 美元，公交车票每张 0.5 美元。预算约束为：10 = 2 × Q汉堡 + 0.5 × Q车票。如果他把全部预算用于汉堡，可以买 5 个汉堡（Q车票=0）；如果全部用于车票，可以买 20 张车票（Q汉堡=0）。他也可以选择 3 个汉堡和 8 张车票（2×3 + 0.5×8 = 10）。预算约束线连接 (5,0) 和 (0,20) 两点。多买 1 个汉堡需要放弃 4 张车票（因为 2 美元可以买 4 张车票），所以 1 个汉堡的机会成本是 4 张车票。",
+      "citations_count": 4,
+      "rationale": "按照指定教学动作「系统讲解」生成材料。"
+    },
+    "question_llm": {
+      "id": 1,
+      "question_type": "numeric",
+      "evaluator_type": "numeric",
+      "mode": "llm",
+      "prompt": "某消费者每周用于购买咖啡和面包的预算为 60 元。咖啡每杯 6 元，面包每个 4 元。若他本周购买 6 杯咖啡，那么他最多还能购买多少个面包？",
+      "options": [],
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "requires_review": false
+      },
+      "rubric": []
+    },
+    "subjective_grading": {
+      "question": {
+        "id": 2,
+        "question_type": "short_answer",
+        "prompt": "请结合一个具体例子或问题情境，说明如何运用「How Individuals Make Choices Based on Their Budget Constraint」解决问题，并写出关键步骤或理由。\n（提示：可围绕 Budget Constraint、Opportunity Cost、Budget Constraint Equation 展开）",
+        "rubric": [
+          {
+            "id": "c1",
+            "description": "明确围绕核心概念「How Individuals Make Choices Based on Their Budget Constraint」作答",
+            "weight": 0.3
+          },
+          {
+            "id": "c2",
+            "description": "准确说明其核心含义或原理",
+            "weight": 0.35
+          },
+          {
+            "id": "c3",
+            "description": "结合应用场景、步骤、条件或具体例子说明",
+            "weight": 0.35
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "response_label": "keyword_rich_but_wrong",
+          "response": "机会成本与How Individuals Make Choices Based on Their Budget Constraint有关。How Individuals Make Choices Based on Their Budget Constraint就是在做选择时实际花掉的钱，比如买一杯咖啡花了 30 元，所以机会成本就是这 30 元；例如企业购买设备支付的金额就是机会成本，这是应用场景中的步骤和条件。",
+          "rule": {
+            "score": 0.7867,
+            "result": "correct",
+            "grading_method": "rubric_keyword",
+            "feedback": "回答覆盖了主要评分要点。"
+          },
+          "llm": {
+            "score": 0.32,
+            "result": "incorrect",
+            "grading_method": "rubric_llm",
+            "feedback": "回答虽提及核心概念并给出例子，但概念理解错误：预算约束不是“实际花掉的钱”，机会成本也不是支出金额；未说明预算约束方程、斜率或权衡关系，例子（咖啡、企业购设备）未体现两种商品在收入与价格约束下的选择，步骤与条件流于形式。建议准确界定预算约束与机会成本，并用具体情境列出预算约束方程、可行组合及边际分析步骤。",
+            "rubric_breakdown": [
+              {
+                "id": "c1",
+                "score": 0.6,
+                "met": false,
+                "reason": "提到了核心概念名称，但未真正围绕预算约束展开，仅将其等同于实际花费。"
+              },
+              {
+                "id": "c2",
+                "score": 0.1,
+                "met": false,
+                "reason": "未准确说明预算约束的核心含义（价格、收入下的可行组合、权衡与机会成本），且把机会成本误解为实际支出。"
+              },
+              {
+                "id": "c3",
+                "score": 0.3,
+                "met": false,
+                "reason": "有咖啡、企业购设备等例子并出现“应用场景”“步骤”“条件”等词，但例子与预算约束无关，未给出有效步骤或条件。"
+              }
+            ]
+          }
+        },
+        {
+          "response_label": "good_answer",
+          "response": "机会成本是做出选择时所放弃的次优选择的价值。结合How Individuals Make Choices Based on Their Budget Constraint：例如一个人把一下午时间用于打工赚 100 元，就放弃了用这段时间复习功课的机会；决策时应比较所放弃的最佳替代方案的价值，而不是只比较实际支出的钱。",
+          "rule": {
+            "score": 0.7867,
+            "result": "correct",
+            "grading_method": "rubric_keyword",
+            "feedback": "回答覆盖了主要评分要点。"
+          },
+          "llm": {
+            "score": 0.545,
+            "result": "partial",
+            "grading_method": "rubric_llm",
+            "feedback": "回答正确点出机会成本并给出具体例子，符合围绕主题作答的要求；但未准确阐述预算约束的核心原理（可负担组合、价格与收入约束、权衡取舍），也未写出预算约束方程或分析步骤，例子仅停留在机会成本层面，与题目要求的预算约束分析框架结合不足。建议补充预算约束方程、斜率含义及在给定收入下比较两种商品组合的决策步骤。",
+            "rubric_breakdown": [
+              {
+                "id": "c1",
+                "score": 1.0,
+                "met": true,
+                "reason": "明确提及并围绕「How Individuals Make Choices Based on Their Budget Constraint」作答，关键词命中。"
+              },
+              {
+                "id": "c2",
+                "score": 0.2,
+                "met": false,
+                "reason": "仅准确解释了机会成本，未说明预算约束的核心含义（给定价格与收入下可负担的两种商品组合、权衡取舍），与参考文本重叠度低。"
+              },
+              {
+                "id": "c3",
+                "score": 0.5,
+                "met": false,
+                "reason": "给出了打工与复习的具体例子并说明比较替代方案价值的决策思路，但未涉及预算约束方程、斜率、边际分析等步骤或条件，应用说明较单薄。"
+              }
+            ]
+          }
+        }
+      ],
+      "llm_usage": {
+        "calls": 2,
+        "successes": 2,
+        "failures": 0,
+        "last_error": null
+      }
+    },
+    "submit_answer_with_llm": {
+      "evaluation": {
+        "score": 0.545,
+        "result": "partial",
+        "evidence_strength": 0.6,
+        "grading_method": "rubric_llm",
+        "grading_confidence": 0.78,
+        "requires_review": false,
+        "feedback": "回答正确解释了机会成本并给出具体例子，也点明了主题概念，但未真正说明预算约束的含义（价格、收入与可负担组合）及其方程/斜率，例子也未落在预算约束框架内，属于偏题式举例。建议补充：设收入与两商品价格，写出预算约束方程，说明斜率代表相对价格与机会成本，再结合例子比较不同组合的取舍。"
+      },
+      "task_status": "in_progress",
+      "task_completed_now": false,
+      "memory_update": {
+        "change_kind": "updated",
+        "before": {
+          "mastery": 0.3,
+          "confidence": 0.0
+        },
+        "after": {
+          "mastery": 0.3285,
+          "confidence": 0.129
+        }
+      },
+      "llm_usage": {
+        "calls": 1,
+        "successes": 1,
+        "failures": 0,
+        "last_error": null
+      }
+    },
+    "qa_en": {
+      "mode": "llm",
+      "answer": "**Opportunity cost（机会成本）** 指为了获得某样东西而必须放弃的东西。资料2用 Alphonso 的例子说明：他多买一个汉堡，表面上花 $2，但经济学家会问——在预算不变的情况下，他必须放弃多少张公交票？由于公交票每张 50 美分，他得放弃 4 张票才能多买一个汉堡，这 4 张票才是他真正的成本 [资料2]。\n\n**Sunk cost（沉没成本）** 指已经花掉、无法收回的钱或时间。资料1中 Selena 花 $8 买电影票，看了 30 分钟发现电影很糟：这 $8 就是沉没成本，除非影院经理同情她，否则不会退款 [资料1]。\n\n**两者的区别：**\n- 机会成本关注的是**当前决策中你放弃的替代选择**（如 Selena 继续看下去，仍要付出接下来 90 分钟的时间机会成本）[资料1]。\n- 沉没成本是**已经无法挽回的支出**，不应影响当前决策。资料1的教训是：忘掉已经不可挽回的钱和时间，转而关注边际成本与边际收益 [资料1]。\n\n**简短提示：** 你目前处于“独立应用”阶段，建议用 Selena 的例子自测——判断“$8 电影票”和“接下来 90 分钟”分别属于哪类成本，再对照资料1检查。",
+      "citations_count": 4,
+      "related_units": [
+        "What Is Economics, and Why Is It Important?",
+        "How Individuals Make Choices Based on Their Budget Constraint"
+      ],
+      "memory_note": "学习提示：你之前在「How Individuals Make Choices Based on Their Budget Constraint」的独立应用维度掌握度约为 33%，建议结合本回答后再做一次针对性练习。",
+      "citations": [
+        {
+          "index": 1,
+          "document_title": "openstax_principles-economics-2e_ch1-2",
+          "section": "How Individuals Make Choices Based on Their Budget Constraint",
+          "score": 0.6257
+        },
+        {
+          "index": 2,
+          "document_title": "openstax_principles-economics-2e_ch1-2",
+          "section": "How Individuals Make Choices Based on Their Budget Constraint",
+          "score": 0.5592
+        },
+        {
+          "index": 3,
+          "document_title": "openstax_principles-economics-2e_ch1-2",
+          "section": "What Is Economics, and Why Is It Important?",
+          "score": 0.5143
+        },
+        {
+          "index": 4,
+          "document_title": "openstax_principles-economics-2e_ch1-2",
+          "section": "How Individuals Make Choices Based on Their Budget Constraint",
+          "score": 0.5107
+        }
+      ]
+    },
+    "qa_zh": {
+      "mode": "llm",
+      "answer": "根据现有课程资料，无法回答“什么是机会成本？它与沉没成本有什么区别？”这一问题。\n\n[资料1] 只提供了《Principles of Economics 2e》第1—2章的来源信息，没有包含机会成本或沉没成本的定义与区别说明。因此我不能据此给出可靠解释，也不应编造答案。\n\n建议你补充相关章节的正文内容（尤其是涉及“opportunity cost”和“sunk cost”的段落），我再依据资料为你整理。",
+      "citations_count": 1,
+      "related_units": [],
+      "memory_note": "",
+      "citations": [
+        {
+          "index": 1,
+          "document_title": "openstax_principles-economics-2e_ch1-2",
+          "section": "",
+          "score": 0.0267
+        }
+      ]
+    },
+    "llm_usage": {
+      "calls": 2,
+      "successes": 2,
+      "failures": 0,
+      "last_error": null
+    },
+    "llm_usage_total": {
+      "calls": 7,
+      "successes": 7,
+      "failures": 0,
+      "last_error": null
+    }
+  },
+  "hard_alignment_benchmark": {
+    "n_pairs": 10,
+    "n_equivalent": 4,
+    "n_not_equivalent": 6,
+    "rule_baseline": {
+      "tp": 0,
+      "fp": 2,
+      "tn": 4,
+      "fn": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.4
+    },
+    "llm_judge": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "rows": [
+      {
+        "category": "同义异名（哈希表/散列表）",
+        "name_a": "哈希表",
+        "name_b": "散列表",
+        "expected_equivalent": true,
+        "fusion_score": {
+          "name": 0.3333,
+          "semantic": 0.1361,
+          "type": 1.0,
+          "relation": 0.5,
+          "score": 0.3893
+        },
+        "rule_baseline_equivalent": false,
+        "llm_equivalent": true,
+        "llm_calls": 1,
+        "rule_correct": false,
+        "llm_correct": true
+      },
+      {
+        "category": "同义异名（二叉查找树/二叉搜索树）",
+        "name_a": "二叉查找树",
+        "name_b": "二叉搜索树",
+        "expected_equivalent": true,
+        "fusion_score": {
+          "name": 0.6,
+          "semantic": 0.4334,
+          "type": 1.0,
+          "relation": 0.5,
+          "score": 0.5867
+        },
+        "rule_baseline_equivalent": false,
+        "llm_equivalent": true,
+        "llm_calls": 1,
+        "rule_correct": false,
+        "llm_correct": true
+      },
+      {
+        "category": "同义异名（堆栈/栈）",
+        "name_a": "堆栈",
+        "name_b": "栈",
+        "expected_equivalent": true,
+        "fusion_score": {
+          "name": 0.85,
+          "semantic": 0.2402,
+          "type": 1.0,
+          "relation": 0.5,
+          "score": 0.6066
+        },
+        "rule_baseline_equivalent": false,
+        "llm_equivalent": true,
+        "llm_calls": 1,
+        "rule_correct": false,
+        "llm_correct": true
+      },
+      {
+        "category": "跨语言同义（机会成本/opportunity cost）",
+        "name_a": "机会成本",
+        "name_b": "opportunity cost",
+        "expected_equivalent": true,
+        "fusion_score": {
+          "name": 0.0,
+          "semantic": 0.0,
+          "type": 1.0,
+          "relation": 0.5,
+          "score": 0.225
+        },
+        "rule_baseline_equivalent": false,
+        "llm_equivalent": true,
+        "llm_calls": 1,
+        "rule_correct": false,
+        "llm_correct": true
+      },
+      {
+        "category": "同名异义（数据结构堆/内存堆）",
+        "name_a": "堆",
+        "name_b": "堆",
+        "expected_equivalent": false,
+        "fusion_score": {
+          "name": 1.0,
+          "semantic": 0.0916,
+          "type": 1.0,
+          "relation": 0.5,
+          "score": 0.6071
+        },
+        "rule_baseline_equivalent": true,
+        "llm_equivalent": false,
+        "llm_calls": 1,
+        "rule_correct": false,
+        "llm_correct": true
+      },
+      {
+        "category": "同名异义（数学函数/编程函数）",
+        "name_a": "函数",
+        "name_b": "函数",
+        "expected_equivalent": false,
+        "fusion_score": {
+          "name": 1.0,
+          "semantic": 0.0,
+          "type": 1.0,
+          "relation": 0.5,
+          "score": 0.575
+        },
+        "rule_baseline_equivalent": true,
+        "llm_equivalent": false,
+        "llm_calls": 1,
+        "rule_correct": false,
+        "llm_correct": true
+      },
+      {
+        "category": "上下位关系（二叉树/二叉搜索树，相关但不等价）",
+        "name_a": "二叉树",
+        "name_b": "二叉搜索树",
+        "expected_equivalent": false,
+        "fusion_score": {
+          "name": 0.8875,
+          "semantic": 0.0544,
+          "type": 1.0,
+          "relation": 0.5,
+          "score": 0.5547
+        },
+        "rule_baseline_equivalent": false,
+        "llm_equivalent": false,
+        "llm_calls": 1,
+        "rule_correct": true,
+        "llm_correct": true
+      },
+      {
+        "category": "相关但不等价（抽象数据结构栈/运行时调用栈）",
+        "name_a": "栈",
+        "name_b": "调用栈",
+        "expected_equivalent": false,
+        "fusion_score": {
+          "name": 0.775,
+          "semantic": 0.0,
+          "type": 1.0,
+          "relation": 0.5,
+          "score": 0.4963
+        },
+        "rule_baseline_equivalent": false,
+        "llm_equivalent": false,
+        "llm_calls": 1,
+        "rule_correct": true,
+        "llm_correct": true
+      },
+      {
+        "category": "上下位关系（弹性/需求价格弹性）",
+        "name_a": "弹性",
+        "name_b": "需求价格弹性",
+        "expected_equivalent": false,
+        "fusion_score": {
+          "name": 0.775,
+          "semantic": 0.2816,
+          "type": 1.0,
+          "relation": 0.5,
+          "score": 0.5948
+        },
+        "rule_baseline_equivalent": false,
+        "llm_equivalent": false,
+        "llm_calls": 1,
+        "rule_correct": true,
+        "llm_correct": true
+      },
+      {
+        "category": "相关但不等价（进程/线程）",
+        "name_a": "进程",
+        "name_b": "线程",
+        "expected_equivalent": false,
+        "fusion_score": {
+          "name": 0.5,
+          "semantic": 0.2835,
+          "type": 1.0,
+          "relation": 0.5,
+          "score": 0.4992
+        },
+        "rule_baseline_equivalent": false,
+        "llm_equivalent": false,
+        "llm_calls": 1,
+        "rule_correct": true,
+        "llm_correct": true
+      }
+    ],
+    "notes": "规则基线模拟离线融合：别名/规范化名称完全一致，或融合分数≥0.90 且名称相似度≥0.90 且类型兼容；其余不合并。LLM 判别为 _llm_judge_merge 的实际返回。"
+  },
+  "elapsed_sec": 256.7,
+  "llm_final": {
+    "mode": "llm",
+    "enabled": true,
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com",
+    "note": "使用 OpenAI 兼容大模型服务",
+    "calls": 71,
+    "successes": 71,
+    "failures": 0,
+    "last_error": null
+  }
+}

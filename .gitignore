@@ -1,0 +1,39 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------- Local configuration / secrets ----------
+# 不要提交任何 API Key、Token 或本地环境变量文件
+.env
+.env.*
+!.env.example
+
+# ---------- Runtime data (本地数据库、上传文件、日志) ----------
+backend/data/
+backend/uploads/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# ---------- Frontend ----------
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# ---------- Editors / OS ----------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

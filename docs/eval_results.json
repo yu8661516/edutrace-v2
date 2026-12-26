@@ -1,0 +1,2216 @@
+{
+  "meta": {
+    "name": "EduTrace V2 引擎评测",
+    "generated_at": "2026-12-26 09:12:27",
+    "python": "3.9.5",
+    "note": "离线规则模式运行；配置可用 LLM 后重新运行会把 Ours 的 LLM 语义判别分支纳入。"
+  },
+  "kg": {
+    "corpus": [
+      "教材A_数据结构理论.md",
+      "教材B_数据结构实践.md",
+      "教材C_数据结构进阶.md"
+    ],
+    "gold": {
+      "unit_counts": {
+        "教材A_数据结构理论.md": 11,
+        "教材B_数据结构实践.md": 9,
+        "教材C_数据结构进阶.md": 6
+      },
+      "alignment_clusters": [
+        [
+          [
+            "教材A_数据结构理论.md",
+            "时间复杂度"
+          ],
+          [
+            "教材B_数据结构实践.md",
+            "时间复杂度"
+          ]
+        ],
+        [
+          [
+            "教材A_数据结构理论.md",
+            "线性表"
+          ],
+          [
+            "教材B_数据结构实践.md",
+            "线性表"
+          ],
+          [
+            "教材C_数据结构进阶.md",
+            "线性表"
+          ]
+        ],
+        [
+          [
+            "教材A_数据结构理论.md",
+            "栈"
+          ],
+          [
+            "教材B_数据结构实践.md",
+            "栈"
+          ]
+        ],
+        [
+          [
+            "教材A_数据结构理论.md",
+            "树与二叉树"
+          ],
+          [
+            "教材B_数据结构实践.md",
+            "树与二叉树"
+          ]
+        ],
+        [
+          [
+            "教材A_数据结构理论.md",
+            "查找"
+          ],
+          [
+            "教材B_数据结构实践.md",
+            "查找"
+          ]
+        ],
+        [
+          [
+            "教材A_数据结构理论.md",
+            "排序"
+          ],
+          [
+            "教材B_数据结构实践.md",
+            "排序"
+          ]
+        ],
+        [
+          [
+            "教材A_数据结构理论.md",
+            "哈希表"
+          ],
+          [
+            "教材B_数据结构实践.md",
+            "哈希表"
+          ],
+          [
+            "教材C_数据结构进阶.md",
+            "散列表"
+          ]
+        ]
+      ],
+      "gold_positive_pairs": 11
+    },
+    "llm_enabled": false,
+    "variants": [
+      {
+        "key": "B0_no_fusion",
+        "name": "B0 关键词无融合",
+        "desc": "每个实体独立成节点，不做跨文档合并（只保留来源）",
+        "llm_used": false,
+        "graph": {
+          "nodes": 148,
+          "edges": 135,
+          "learning_unit_nodes": 26,
+          "prerequisite_edges": 28
+        },
+        "extraction": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "alignment": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "merged_gold_pairs": 0,
+          "gold_pairs_total": 11,
+          "error_merge_pairs": 0,
+          "error_merge_rate": 0.0,
+          "missed_gold_pairs": [
+            [
+              [
+                "教材C_数据结构进阶.md",
+                "线性表"
+              ],
+              [
+                "教材B_数据结构实践.md",
+                "线性表"
+              ]
+            ],
+            [
+              [
+                "教材A_数据结构理论.md",
+                "查找"
+              ],
+              [
+                "教材B_数据结构实践.md",
+                "查找"
+              ]
+            ],
+            [
+              [
+                "教材A_数据结构理论.md",
+                "哈希表"
+              ],
+              [
+                "教材C_数据结构进阶.md",
+                "散列表"
+              ]
+            ],
+            [
+              [
+                "教材C_数据结构进阶.md",
+                "散列表"
+              ],
+              [
+                "教材B_数据结构实践.md",
+                "哈希表"
+              ]
+            ],
+            [
+              [
+                "教材B_数据结构实践.md",
+                "栈"
+              ],
+              [
+                "教材A_数据结构理论.md",
+                "栈"
+              ]
+            ],
+            [
+              [
+                "教材A_数据结构理论.md",
+                "排序"
+              ],
+              [
+                "教材B_数据结构实践.md",
+                "排序"
+              ]
+            ],
+            [
+              [
+                "教材A_数据结构理论.md",
+                "哈希表"
+              ],
+              [
+                "教材B_数据结构实践.md",
+                "哈希表"
+              ]
+            ],
+            [
+              [
+                "教材C_数据结构进阶.md",
+                "线性表"
+              ],
+              [
+                "教材A_数据结构理论.md",
+                "线性表"
+              ]
+            ],
+            [
+              [
+                "教材A_数据结构理论.md",
+                "树与二叉树"
+              ],
+              [
+                "教材B_数据结构实践.md",
+                "树与二叉树"
+              ]
+            ],
+            [
+              [
+                "教材B_数据结构实践.md",
+                "时间复杂度"
+              ],
+              [
+                "教材A_数据结构理论.md",
+                "时间复杂度"
+              ]
+            ],
+            [
+              [
+                "教材A_数据结构理论.md",
+                "线性表"
+              ],
+              [
+                "教材B_数据结构实践.md",
+                "线性表"
+              ]
+            ]
+          ],
+          "merged_pairs_sample": []
+        },
+        "traceability": {
+          "total_sources": 148,
+          "valid_chunk_quote_sources": 148,
+          "source_traceability_rate": 1.0,
+          "unit_nodes": 26,
+          "unit_nodes_with_source": 26,
+          "unit_source_coverage": 1.0,
+          "multi_document_nodes": 0,
+          "multi_document_nodes_with_multiple_expressions": 0,
+          "multi_document_examples": [],
+          "invalid_source_examples": []
+        },
+        "clusters": [
+          {
+            "label": "A理论·时间复杂度 = B实践·时间复杂度",
+            "node_ids": [
+              1,
+              69
+            ],
+            "merged": false
+          },
+          {
+            "label": "A理论·线性表 = B实践·线性表 = C进阶·线性表",
+            "node_ids": [
+              7,
+              74,
+              116
+            ],
+            "merged": false
+          },
+          {
+            "label": "A理论·栈 = B实践·栈",
+            "node_ids": [
+              13,
+              80
+            ],
+            "merged": false
+          },
+          {
+            "label": "A理论·树与二叉树 = B实践·树与二叉树",
+            "node_ids": [
+              28,
+              85
+            ],
+            "merged": false
+          },
+          {
+            "label": "A理论·查找 = B实践·查找",
+            "node_ids": [
+              35,
+              90
+            ],
+            "merged": false
+          },
+          {
+            "label": "A理论·排序 = B实践·排序",
+            "node_ids": [
+              54,
+              95
+            ],
+            "merged": false
+          },
+          {
+            "label": "A理论·哈希表 = B实践·哈希表 = C进阶·散列表",
+            "node_ids": [
+              61,
+              101,
+              127
+            ],
+            "merged": false
+          }
+        ]
+      },
+      {
+        "key": "B1_exact_name",
+        "name": "B1 仅规范名精确匹配",
+        "desc": "仅按规范名精确匹配合并；不使用别名、候选评分与 LLM",
+        "llm_used": false,
+        "graph": {
+          "nodes": 124,
+          "edges": 135,
+          "learning_unit_nodes": 18,
+          "prerequisite_edges": 28
+        },
+        "extraction": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "alignment": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8182,
+          "f1": 0.9,
+          "merged_gold_pairs": 9,
+          "gold_pairs_total": 11,
+          "error_merge_pairs": 0,
+          "error_merge_rate": 0.0,
+          "missed_gold_pairs": [
+            [
+              [
+                "教材A_数据结构理论.md",
+                "哈希表"
+              ],
+              [
+                "教材C_数据结构进阶.md",
+                "散列表"
+              ]
+            ],
+            [
+              [
+                "教材C_数据结构进阶.md",
+                "散列表"
+              ],
+              [
+                "教材B_数据结构实践.md",
+                "哈希表"
+              ]
+            ]
+          ],
+          "merged_pairs_sample": [
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "时间复杂度"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "时间复杂度"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "线性表"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "线性表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "线性表"
+                ],
+                [
+                  "教材C_数据结构进阶.md",
+                  "线性表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材B_数据结构实践.md",
+                  "线性表"
+                ],
+                [
+                  "教材C_数据结构进阶.md",
+                  "线性表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "栈"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "栈"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "树与二叉树"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "树与二叉树"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "查找"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "查找"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "排序"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "排序"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "哈希表"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "哈希表"
+                ]
+              ],
+              "correct": true
+            }
+          ]
+        },
+        "traceability": {
+          "total_sources": 148,
+          "valid_chunk_quote_sources": 148,
+          "source_traceability_rate": 1.0,
+          "unit_nodes": 18,
+          "unit_nodes_with_source": 18,
+          "unit_source_coverage": 1.0,
+          "multi_document_nodes": 21,
+          "multi_document_nodes_with_multiple_expressions": 21,
+          "multi_document_examples": [
+            {
+              "name": "线性表",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "线性表是由 n 个数据元素组成的有限序列,元素之间存在一对一的顺序关系,除首尾元素外每个元素都有唯一前驱和后继。"
+            },
+            {
+              "name": "线性表常见误区",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "链表可以像数组一样通过下标在 O(1) 时间内访问任意元素——链表访问第 k 个元素需要从头遍历。"
+            },
+            {
+              "name": "线性表示例",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "通讯录按姓名排序后存放在数组中,可以通过下标直接访问第 k 个联系人,这体现了顺序表的随机访问特性。"
+            },
+            {
+              "name": "哈希表",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "哈希表是通过哈希函数把关键字映射到存储位置,从而实现高效查找、插入和删除的数据结构。"
+            },
+            {
+              "name": "哈希表常见误区",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "哈希表查找的时间复杂度永远是 O(1)——在平均情况下接近 O(1),但发生严重冲突时最坏可能退化为 O(n)。"
+            },
+            {
+              "name": "哈希表示例",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "学生信息表以学号为关键字,通过学号取模得到数组下标进行存储,若多个学号映射到同一位置,则把记录挂到该位置的链表上。"
+            },
+            {
+              "name": "排序",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "排序是把一组数据按照指定关键字重新排列成有序序列的过程。"
+            },
+            {
+              "name": "排序常见误区",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "快速排序在任何情况下都是 O(n log n)——当每次划分极不均衡时,最坏时间复杂度会退化为 O(n^2)。"
+            }
+          ],
+          "invalid_source_examples": []
+        },
+        "clusters": [
+          {
+            "label": "A理论·时间复杂度 = B实践·时间复杂度",
+            "node_ids": [
+              1,
+              1
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·线性表 = B实践·线性表 = C进阶·线性表",
+            "node_ids": [
+              7,
+              7,
+              7
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·栈 = B实践·栈",
+            "node_ids": [
+              13,
+              13
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·树与二叉树 = B实践·树与二叉树",
+            "node_ids": [
+              28,
+              28
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·查找 = B实践·查找",
+            "node_ids": [
+              35,
+              35
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·排序 = B实践·排序",
+            "node_ids": [
+              54,
+              54
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·哈希表 = B实践·哈希表 = C进阶·散列表",
+            "node_ids": [
+              61,
+              61,
+              103
+            ],
+            "merged": false
+          }
+        ]
+      },
+      {
+        "key": "B2_no_llm",
+        "name": "B2 无 LLM 规则融合",
+        "desc": "别名 + 候选评分（S=αS_semantic+βS_name+γS_type+δS_relation）融合，关闭 LLM",
+        "llm_used": false,
+        "graph": {
+          "nodes": 123,
+          "edges": 133,
+          "learning_unit_nodes": 17,
+          "prerequisite_edges": 26
+        },
+        "extraction": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "alignment": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "merged_gold_pairs": 11,
+          "gold_pairs_total": 11,
+          "error_merge_pairs": 0,
+          "error_merge_rate": 0.0,
+          "missed_gold_pairs": [],
+          "merged_pairs_sample": [
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "时间复杂度"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "时间复杂度"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "线性表"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "线性表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "线性表"
+                ],
+                [
+                  "教材C_数据结构进阶.md",
+                  "线性表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材B_数据结构实践.md",
+                  "线性表"
+                ],
+                [
+                  "教材C_数据结构进阶.md",
+                  "线性表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "栈"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "栈"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "树与二叉树"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "树与二叉树"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "查找"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "查找"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "排序"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "排序"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "哈希表"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "哈希表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "哈希表"
+                ],
+                [
+                  "教材C_数据结构进阶.md",
+                  "散列表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材B_数据结构实践.md",
+                  "哈希表"
+                ],
+                [
+                  "教材C_数据结构进阶.md",
+                  "散列表"
+                ]
+              ],
+              "correct": true
+            }
+          ]
+        },
+        "traceability": {
+          "total_sources": 148,
+          "valid_chunk_quote_sources": 148,
+          "source_traceability_rate": 1.0,
+          "unit_nodes": 17,
+          "unit_nodes_with_source": 17,
+          "unit_source_coverage": 1.0,
+          "multi_document_nodes": 21,
+          "multi_document_nodes_with_multiple_expressions": 21,
+          "multi_document_examples": [
+            {
+              "name": "哈希表",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "哈希表是通过哈希函数把关键字映射到存储位置,从而实现高效查找、插入和删除的数据结构。"
+            },
+            {
+              "name": "线性表",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "线性表是由 n 个数据元素组成的有限序列,元素之间存在一对一的顺序关系,除首尾元素外每个元素都有唯一前驱和后继。"
+            },
+            {
+              "name": "线性表常见误区",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "链表可以像数组一样通过下标在 O(1) 时间内访问任意元素——链表访问第 k 个元素需要从头遍历。"
+            },
+            {
+              "name": "线性表示例",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "通讯录按姓名排序后存放在数组中,可以通过下标直接访问第 k 个联系人,这体现了顺序表的随机访问特性。"
+            },
+            {
+              "name": "哈希表常见误区",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "哈希表查找的时间复杂度永远是 O(1)——在平均情况下接近 O(1),但发生严重冲突时最坏可能退化为 O(n)。"
+            },
+            {
+              "name": "哈希表示例",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "学生信息表以学号为关键字,通过学号取模得到数组下标进行存储,若多个学号映射到同一位置,则把记录挂到该位置的链表上。"
+            },
+            {
+              "name": "排序",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "排序是把一组数据按照指定关键字重新排列成有序序列的过程。"
+            },
+            {
+              "name": "排序常见误区",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "快速排序在任何情况下都是 O(n log n)——当每次划分极不均衡时,最坏时间复杂度会退化为 O(n^2)。"
+            }
+          ],
+          "invalid_source_examples": []
+        },
+        "clusters": [
+          {
+            "label": "A理论·时间复杂度 = B实践·时间复杂度",
+            "node_ids": [
+              1,
+              1
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·线性表 = B实践·线性表 = C进阶·线性表",
+            "node_ids": [
+              7,
+              7,
+              7
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·栈 = B实践·栈",
+            "node_ids": [
+              13,
+              13
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·树与二叉树 = B实践·树与二叉树",
+            "node_ids": [
+              28,
+              28
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·查找 = B实践·查找",
+            "node_ids": [
+              35,
+              35
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·排序 = B实践·排序",
+            "node_ids": [
+              54,
+              54
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·哈希表 = B实践·哈希表 = C进阶·散列表",
+            "node_ids": [
+              61,
+              61,
+              61
+            ],
+            "merged": true
+          }
+        ]
+      },
+      {
+        "key": "Ours",
+        "name": "Ours-heuristic（规则融合，未启用 LLM）",
+        "desc": "规则融合 + LLM 语义判别（本次 LLM 实际参与：否，未提供 API Key）",
+        "llm_used": false,
+        "graph": {
+          "nodes": 123,
+          "edges": 133,
+          "learning_unit_nodes": 17,
+          "prerequisite_edges": 26
+        },
+        "extraction": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "alignment": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "merged_gold_pairs": 11,
+          "gold_pairs_total": 11,
+          "error_merge_pairs": 0,
+          "error_merge_rate": 0.0,
+          "missed_gold_pairs": [],
+          "merged_pairs_sample": [
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "时间复杂度"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "时间复杂度"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "线性表"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "线性表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "线性表"
+                ],
+                [
+                  "教材C_数据结构进阶.md",
+                  "线性表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材B_数据结构实践.md",
+                  "线性表"
+                ],
+                [
+                  "教材C_数据结构进阶.md",
+                  "线性表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "栈"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "栈"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "树与二叉树"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "树与二叉树"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "查找"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "查找"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "排序"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "排序"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "哈希表"
+                ],
+                [
+                  "教材B_数据结构实践.md",
+                  "哈希表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材A_数据结构理论.md",
+                  "哈希表"
+                ],
+                [
+                  "教材C_数据结构进阶.md",
+                  "散列表"
+                ]
+              ],
+              "correct": true
+            },
+            {
+              "pair": [
+                [
+                  "教材B_数据结构实践.md",
+                  "哈希表"
+                ],
+                [
+                  "教材C_数据结构进阶.md",
+                  "散列表"
+                ]
+              ],
+              "correct": true
+            }
+          ]
+        },
+        "traceability": {
+          "total_sources": 148,
+          "valid_chunk_quote_sources": 148,
+          "source_traceability_rate": 1.0,
+          "unit_nodes": 17,
+          "unit_nodes_with_source": 17,
+          "unit_source_coverage": 1.0,
+          "multi_document_nodes": 21,
+          "multi_document_nodes_with_multiple_expressions": 21,
+          "multi_document_examples": [
+            {
+              "name": "哈希表",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "哈希表是通过哈希函数把关键字映射到存储位置,从而实现高效查找、插入和删除的数据结构。"
+            },
+            {
+              "name": "线性表",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "线性表是由 n 个数据元素组成的有限序列,元素之间存在一对一的顺序关系,除首尾元素外每个元素都有唯一前驱和后继。"
+            },
+            {
+              "name": "线性表常见误区",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "链表可以像数组一样通过下标在 O(1) 时间内访问任意元素——链表访问第 k 个元素需要从头遍历。"
+            },
+            {
+              "name": "线性表示例",
+              "documents": 3,
+              "expressions": 3,
+              "distinct_expressions": 3,
+              "example": "通讯录按姓名排序后存放在数组中,可以通过下标直接访问第 k 个联系人,这体现了顺序表的随机访问特性。"
+            },
+            {
+              "name": "哈希表常见误区",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "哈希表查找的时间复杂度永远是 O(1)——在平均情况下接近 O(1),但发生严重冲突时最坏可能退化为 O(n)。"
+            },
+            {
+              "name": "哈希表示例",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "学生信息表以学号为关键字,通过学号取模得到数组下标进行存储,若多个学号映射到同一位置,则把记录挂到该位置的链表上。"
+            },
+            {
+              "name": "排序",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "排序是把一组数据按照指定关键字重新排列成有序序列的过程。"
+            },
+            {
+              "name": "排序常见误区",
+              "documents": 2,
+              "expressions": 2,
+              "distinct_expressions": 2,
+              "example": "快速排序在任何情况下都是 O(n log n)——当每次划分极不均衡时,最坏时间复杂度会退化为 O(n^2)。"
+            }
+          ],
+          "invalid_source_examples": []
+        },
+        "clusters": [
+          {
+            "label": "A理论·时间复杂度 = B实践·时间复杂度",
+            "node_ids": [
+              1,
+              1
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·线性表 = B实践·线性表 = C进阶·线性表",
+            "node_ids": [
+              7,
+              7,
+              7
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·栈 = B实践·栈",
+            "node_ids": [
+              13,
+              13
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·树与二叉树 = B实践·树与二叉树",
+            "node_ids": [
+              28,
+              28
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·查找 = B实践·查找",
+            "node_ids": [
+              35,
+              35
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·排序 = B实践·排序",
+            "node_ids": [
+              54,
+              54
+            ],
+            "merged": true
+          },
+          {
+            "label": "A理论·哈希表 = B实践·哈希表 = C进阶·散列表",
+            "node_ids": [
+              61,
+              61,
+              61
+            ],
+            "merged": true
+          }
+        ]
+      }
+    ],
+    "table": [
+      {
+        "key": "B0_no_fusion",
+        "name": "B0 关键词无融合",
+        "精确实体对齐 P": 0.0,
+        "R": 0.0,
+        "F1": 0.0,
+        "误合并对数": 0,
+        "图节点数": 148,
+        "图边数": 135,
+        "来源可追溯率": 1.0
+      },
+      {
+        "key": "B1_exact_name",
+        "name": "B1 仅规范名精确匹配",
+        "精确实体对齐 P": 1.0,
+        "R": 0.8182,
+        "F1": 0.9,
+        "误合并对数": 0,
+        "图节点数": 124,
+        "图边数": 135,
+        "来源可追溯率": 1.0
+      },
+      {
+        "key": "B2_no_llm",
+        "name": "B2 无 LLM 规则融合",
+        "精确实体对齐 P": 1.0,
+        "R": 1.0,
+        "F1": 1.0,
+        "误合并对数": 0,
+        "图节点数": 123,
+        "图边数": 133,
+        "来源可追溯率": 1.0
+      },
+      {
+        "key": "Ours",
+        "name": "Ours-heuristic（规则融合，未启用 LLM）",
+        "精确实体对齐 P": 1.0,
+        "R": 1.0,
+        "F1": 1.0,
+        "误合并对数": 0,
+        "图节点数": 123,
+        "图边数": 133,
+        "来源可追溯率": 1.0
+      }
+    ],
+    "notes": [
+      "当前环境未配置可用 LLM，Ours 的 LLM 语义判别分支未触发，因此本次实测结果标记为 Ours-heuristic（与 B2 无 LLM 规则融合相同）；Ours+LLM 属于完整设计方案，配置 EDUTRACE_LLM_API_KEY 等环境变量后重跑即可得到带 LLM 的实测结果。"
+    ]
+  },
+  "curriculum": {
+    "catalog": [
+      {
+        "id": 1,
+        "title": "时间复杂度",
+        "prereqs": [],
+        "estimated_minutes": 45
+      },
+      {
+        "id": 2,
+        "title": "线性表",
+        "prereqs": [
+          "时间复杂度"
+        ],
+        "estimated_minutes": 55
+      },
+      {
+        "id": 3,
+        "title": "栈",
+        "prereqs": [
+          "线性表"
+        ],
+        "estimated_minutes": 45
+      },
+      {
+        "id": 4,
+        "title": "队列",
+        "prereqs": [
+          "线性表"
+        ],
+        "estimated_minutes": 35
+      },
+      {
+        "id": 5,
+        "title": "递归",
+        "prereqs": [
+          "栈"
+        ],
+        "estimated_minutes": 30
+      },
+      {
+        "id": 6,
+        "title": "树与二叉树",
+        "prereqs": [
+          "递归",
+          "线性表"
+        ],
+        "estimated_minutes": 50
+      },
+      {
+        "id": 7,
+        "title": "查找",
+        "prereqs": [
+          "线性表",
+          "时间复杂度"
+        ],
+        "estimated_minutes": 50
+      },
+      {
+        "id": 8,
+        "title": "二叉搜索树",
+        "prereqs": [
+          "树与二叉树",
+          "查找"
+        ],
+        "estimated_minutes": 45
+      },
+      {
+        "id": 9,
+        "title": "图",
+        "prereqs": [
+          "树与二叉树",
+          "栈"
+        ],
+        "estimated_minutes": 45
+      },
+      {
+        "id": 10,
+        "title": "排序",
+        "prereqs": [
+          "时间复杂度",
+          "线性表"
+        ],
+        "estimated_minutes": 55
+      },
+      {
+        "id": 11,
+        "title": "哈希表",
+        "prereqs": [
+          "线性表",
+          "查找"
+        ],
+        "estimated_minutes": 55
+      },
+      {
+        "id": 12,
+        "title": "双指针",
+        "prereqs": [
+          "线性表",
+          "时间复杂度"
+        ],
+        "estimated_minutes": 40
+      },
+      {
+        "id": 13,
+        "title": "并查集",
+        "prereqs": [
+          "树与二叉树"
+        ],
+        "estimated_minutes": 35
+      },
+      {
+        "id": 14,
+        "title": "平衡二叉树",
+        "prereqs": [
+          "二叉搜索树",
+          "树与二叉树"
+        ],
+        "estimated_minutes": 45
+      },
+      {
+        "id": 15,
+        "title": "单调栈",
+        "prereqs": [
+          "栈"
+        ],
+        "estimated_minutes": 35
+      },
+      {
+        "id": 16,
+        "title": "堆与优先队列",
+        "prereqs": [
+          "树与二叉树",
+          "队列"
+        ],
+        "estimated_minutes": 45
+      },
+      {
+        "id": 17,
+        "title": "最短路径",
+        "prereqs": [
+          "图",
+          "堆与优先队列"
+        ],
+        "estimated_minutes": 45
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": {
+          "id": "S1",
+          "name": "排序入门",
+          "focus": [
+            "排序"
+          ],
+          "depth": "apply",
+          "budget": 240,
+          "goal": "系统掌握排序方法并能应用"
+        },
+        "target_titles": [
+          "排序"
+        ],
+        "systems": {
+          "B0_TOC": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归"
+            ],
+            "included_count": 5,
+            "target_count": 1,
+            "targets_covered": 0,
+            "goal_coverage": 0.0,
+            "prereq_checks": 4,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 210,
+            "time_deviation": 0.125,
+            "feasible": true
+          },
+          "B1_GREEDY": {
+            "included_titles": [
+              "排序",
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列"
+            ],
+            "included_count": 5,
+            "target_count": 1,
+            "targets_covered": 1,
+            "goal_coverage": 1.0,
+            "prereq_checks": 5,
+            "prereq_violations": 2,
+            "prereq_violation_rate": 0.4,
+            "prereq_closure_rate": 0.8,
+            "total_minutes": 235,
+            "time_deviation": 0.0208,
+            "feasible": true
+          },
+          "Ours": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "排序",
+              "队列",
+              "双指针"
+            ],
+            "included_count": 5,
+            "target_count": 1,
+            "targets_covered": 1,
+            "goal_coverage": 1.0,
+            "prereq_checks": 6,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 230,
+            "time_deviation": 0.0417,
+            "feasible": true,
+            "categories": {
+              "core": 1,
+              "prerequisite": 2,
+              "extension": 2
+            },
+            "warnings": []
+          }
+        }
+      },
+      {
+        "scenario": {
+          "id": "S2",
+          "name": "排序与哈希综合",
+          "focus": [
+            "排序",
+            "哈希表"
+          ],
+          "depth": "apply",
+          "budget": 500,
+          "goal": "掌握排序与哈希表并应用于问题求解"
+        },
+        "target_titles": [
+          "排序",
+          "哈希表"
+        ],
+        "systems": {
+          "B0_TOC": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归",
+              "树与二叉树",
+              "查找",
+              "二叉搜索树",
+              "图",
+              "排序",
+              "双指针"
+            ],
+            "included_count": 11,
+            "target_count": 2,
+            "targets_covered": 1,
+            "goal_coverage": 0.5,
+            "prereq_checks": 16,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 495,
+            "time_deviation": 0.01,
+            "feasible": true
+          },
+          "B1_GREEDY": {
+            "included_titles": [
+              "排序",
+              "哈希表",
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归",
+              "树与二叉树",
+              "查找",
+              "二叉搜索树",
+              "并查集"
+            ],
+            "included_count": 11,
+            "target_count": 2,
+            "targets_covered": 2,
+            "goal_coverage": 1.0,
+            "prereq_checks": 15,
+            "prereq_violations": 4,
+            "prereq_violation_rate": 0.2667,
+            "prereq_closure_rate": 0.8182,
+            "total_minutes": 500,
+            "time_deviation": 0.0,
+            "feasible": true
+          },
+          "Ours": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "排序",
+              "查找",
+              "哈希表",
+              "栈",
+              "队列",
+              "双指针"
+            ],
+            "included_count": 8,
+            "target_count": 2,
+            "targets_covered": 2,
+            "goal_coverage": 1.0,
+            "prereq_checks": 11,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 380,
+            "time_deviation": 0.24,
+            "feasible": true,
+            "categories": {
+              "core": 2,
+              "prerequisite": 3,
+              "extension": 3
+            },
+            "warnings": []
+          }
+        }
+      },
+      {
+        "scenario": {
+          "id": "S3",
+          "name": "查找进阶分析",
+          "focus": [
+            "查找"
+          ],
+          "depth": "analyze",
+          "budget": 420,
+          "goal": "深入分析查找算法的适用条件与效率"
+        },
+        "target_titles": [
+          "查找"
+        ],
+        "systems": {
+          "B0_TOC": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归",
+              "树与二叉树",
+              "查找",
+              "二叉搜索树",
+              "图"
+            ],
+            "included_count": 9,
+            "target_count": 1,
+            "targets_covered": 1,
+            "goal_coverage": 1.0,
+            "prereq_checks": 12,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 403,
+            "time_deviation": 0.0405,
+            "feasible": true
+          },
+          "B1_GREEDY": {
+            "included_titles": [
+              "查找",
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归",
+              "树与二叉树",
+              "二叉搜索树",
+              "图"
+            ],
+            "included_count": 9,
+            "target_count": 1,
+            "targets_covered": 1,
+            "goal_coverage": 1.0,
+            "prereq_checks": 12,
+            "prereq_violations": 2,
+            "prereq_violation_rate": 0.1667,
+            "prereq_closure_rate": 0.8889,
+            "total_minutes": 403,
+            "time_deviation": 0.0405,
+            "feasible": true
+          },
+          "Ours": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "查找",
+              "哈希表",
+              "双指针",
+              "栈",
+              "队列",
+              "排序"
+            ],
+            "included_count": 8,
+            "target_count": 1,
+            "targets_covered": 1,
+            "goal_coverage": 1.0,
+            "prereq_checks": 11,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 379,
+            "time_deviation": 0.0976,
+            "feasible": true,
+            "categories": {
+              "core": 1,
+              "prerequisite": 2,
+              "extension": 5
+            },
+            "warnings": []
+          }
+        }
+      },
+      {
+        "scenario": {
+          "id": "S4",
+          "name": "图与最短路径",
+          "focus": [
+            "图",
+            "最短路径"
+          ],
+          "depth": "apply",
+          "budget": 480,
+          "goal": "掌握图的表示、遍历与最短路径算法"
+        },
+        "target_titles": [
+          "图",
+          "最短路径"
+        ],
+        "systems": {
+          "B0_TOC": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归",
+              "树与二叉树",
+              "查找",
+              "二叉搜索树",
+              "图",
+              "排序"
+            ],
+            "included_count": 10,
+            "target_count": 2,
+            "targets_covered": 1,
+            "goal_coverage": 0.5,
+            "prereq_checks": 14,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 455,
+            "time_deviation": 0.0521,
+            "feasible": true
+          },
+          "B1_GREEDY": {
+            "included_titles": [
+              "图",
+              "最短路径",
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归",
+              "树与二叉树",
+              "查找",
+              "二叉搜索树",
+              "并查集"
+            ],
+            "included_count": 11,
+            "target_count": 2,
+            "targets_covered": 2,
+            "goal_coverage": 1.0,
+            "prereq_checks": 15,
+            "prereq_violations": 3,
+            "prereq_violation_rate": 0.2,
+            "prereq_closure_rate": 0.8182,
+            "total_minutes": 480,
+            "time_deviation": 0.0,
+            "feasible": true
+          },
+          "Ours": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归",
+              "树与二叉树",
+              "图",
+              "堆与优先队列",
+              "最短路径",
+              "并查集",
+              "单调栈"
+            ],
+            "included_count": 11,
+            "target_count": 2,
+            "targets_covered": 2,
+            "goal_coverage": 1.0,
+            "prereq_checks": 14,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 465,
+            "time_deviation": 0.0312,
+            "feasible": true,
+            "categories": {
+              "core": 2,
+              "prerequisite": 7,
+              "extension": 2
+            },
+            "warnings": []
+          }
+        }
+      },
+      {
+        "scenario": {
+          "id": "S5",
+          "name": "紧凑预算聚焦哈希表",
+          "focus": [
+            "哈希表"
+          ],
+          "depth": "understand",
+          "budget": 220,
+          "goal": "理解哈希表的核心概念"
+        },
+        "target_titles": [
+          "哈希表"
+        ],
+        "systems": {
+          "B0_TOC": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归"
+            ],
+            "included_count": 5,
+            "target_count": 1,
+            "targets_covered": 0,
+            "goal_coverage": 0.0,
+            "prereq_checks": 4,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 210,
+            "time_deviation": 0.0455,
+            "feasible": true
+          },
+          "B1_GREEDY": {
+            "included_titles": [
+              "哈希表",
+              "时间复杂度",
+              "线性表",
+              "栈"
+            ],
+            "included_count": 4,
+            "target_count": 1,
+            "targets_covered": 1,
+            "goal_coverage": 1.0,
+            "prereq_checks": 4,
+            "prereq_violations": 2,
+            "prereq_violation_rate": 0.5,
+            "prereq_closure_rate": 0.75,
+            "total_minutes": 200,
+            "time_deviation": 0.0909,
+            "feasible": true
+          },
+          "Ours": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "查找",
+              "哈希表"
+            ],
+            "included_count": 4,
+            "target_count": 1,
+            "targets_covered": 1,
+            "goal_coverage": 1.0,
+            "prereq_checks": 5,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 205,
+            "time_deviation": 0.0682,
+            "feasible": true,
+            "categories": {
+              "core": 1,
+              "prerequisite": 3,
+              "extension": 0
+            },
+            "warnings": []
+          }
+        }
+      },
+      {
+        "scenario": {
+          "id": "S6",
+          "name": "全课程系统学习",
+          "focus": [],
+          "depth": "understand",
+          "budget": 900,
+          "goal": "系统学习数据结构全部知识"
+        },
+        "target_titles": [
+          "时间复杂度",
+          "线性表",
+          "栈",
+          "队列",
+          "递归",
+          "树与二叉树",
+          "查找",
+          "二叉搜索树",
+          "图",
+          "排序",
+          "哈希表",
+          "双指针",
+          "并查集",
+          "平衡二叉树",
+          "单调栈",
+          "堆与优先队列",
+          "最短路径"
+        ],
+        "systems": {
+          "B0_TOC": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归",
+              "树与二叉树",
+              "查找",
+              "二叉搜索树",
+              "图",
+              "排序",
+              "哈希表",
+              "双指针",
+              "并查集",
+              "平衡二叉树",
+              "单调栈",
+              "堆与优先队列",
+              "最短路径"
+            ],
+            "included_count": 17,
+            "target_count": 17,
+            "targets_covered": 17,
+            "goal_coverage": 1.0,
+            "prereq_checks": 26,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 755,
+            "time_deviation": 0.1611,
+            "feasible": true
+          },
+          "B1_GREEDY": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "递归",
+              "树与二叉树",
+              "查找",
+              "二叉搜索树",
+              "图",
+              "排序",
+              "哈希表",
+              "双指针",
+              "并查集",
+              "平衡二叉树",
+              "单调栈",
+              "堆与优先队列",
+              "最短路径"
+            ],
+            "included_count": 17,
+            "target_count": 17,
+            "targets_covered": 17,
+            "goal_coverage": 1.0,
+            "prereq_checks": 26,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 755,
+            "time_deviation": 0.1611,
+            "feasible": true
+          },
+          "Ours": {
+            "included_titles": [
+              "时间复杂度",
+              "线性表",
+              "栈",
+              "队列",
+              "单调栈",
+              "查找",
+              "排序",
+              "哈希表",
+              "双指针",
+              "递归",
+              "树与二叉树",
+              "并查集",
+              "二叉搜索树",
+              "图",
+              "平衡二叉树",
+              "堆与优先队列",
+              "最短路径"
+            ],
+            "included_count": 17,
+            "target_count": 17,
+            "targets_covered": 17,
+            "goal_coverage": 1.0,
+            "prereq_checks": 26,
+            "prereq_violations": 0,
+            "prereq_violation_rate": 0.0,
+            "prereq_closure_rate": 1.0,
+            "total_minutes": 755,
+            "time_deviation": 0.1611,
+            "feasible": true,
+            "categories": {
+              "core": 17,
+              "prerequisite": 0,
+              "extension": 0
+            },
+            "warnings": []
+          }
+        }
+      }
+    ],
+    "summary": {
+      "B0_TOC": {
+        "mean_goal_coverage": 0.5,
+        "mean_prereq_violation_rate": 0.0,
+        "mean_prereq_closure_rate": 1.0,
+        "mean_time_deviation": 0.0724,
+        "feasible_rate": 1.0,
+        "total_prereq_violations": 0
+      },
+      "B1_GREEDY": {
+        "mean_goal_coverage": 1.0,
+        "mean_prereq_violation_rate": 0.2556,
+        "mean_prereq_closure_rate": 0.8459,
+        "mean_time_deviation": 0.0522,
+        "feasible_rate": 1.0,
+        "total_prereq_violations": 13
+      },
+      "Ours": {
+        "mean_goal_coverage": 1.0,
+        "mean_prereq_violation_rate": 0.0,
+        "mean_prereq_closure_rate": 1.0,
+        "mean_time_deviation": 0.1066,
+        "feasible_rate": 1.0,
+        "total_prereq_violations": 0
+      }
+    },
+    "table": [
+      {
+        "key": "B0_TOC",
+        "name": "B0 教材目录顺序",
+        "平均目标覆盖率": 0.5,
+        "平均先修违规率": 0.0,
+        "平均先修闭包完整率": 1.0,
+        "平均时间偏差": 0.0724,
+        "预算可行率": 1.0,
+        "先修违规总数": 0
+      },
+      {
+        "key": "B1_GREEDY",
+        "name": "B1 目标直选(忽略先修)",
+        "平均目标覆盖率": 1.0,
+        "平均先修违规率": 0.2556,
+        "平均先修闭包完整率": 0.8459,
+        "平均时间偏差": 0.0522,
+        "预算可行率": 1.0,
+        "先修违规总数": 13
+      },
+      {
+        "key": "Ours",
+        "name": "Ours 自主编排(先修闭包+拓扑)",
+        "平均目标覆盖率": 1.0,
+        "平均先修违规率": 0.0,
+        "平均先修闭包完整率": 1.0,
+        "平均时间偏差": 0.1066,
+        "预算可行率": 1.0,
+        "先修违规总数": 0
+      }
+    ]
+  },
+  "memory": {
+    "tracking": {
+      "config": {
+        "learners": 100,
+        "skills_per_learner": 2,
+        "steps_per_learner": 12,
+        "evidence_records": 1200,
+        "true_forget_tau_days": 18.0,
+        "long_gap_events": 402,
+        "gap_definition": "同一知识单元两次作答之间的间隔天数（>=7 天记为长间隔）",
+        "seed": 20261225
+      },
+      "predictors": {
+        "B0_running_avg": {
+          "tracking_mae": 0.1352,
+          "tracking_rmse": 0.172,
+          "mastery_classification": {
+            "tp": 14,
+            "fp": 31,
+            "fn": 88,
+            "precision": 0.3111,
+            "recall": 0.1373,
+            "f1": 0.1905,
+            "accuracy": 0.9008,
+            "tn": 1067
+          },
+          "long_gap_pre_mae": 0.1816,
+          "long_gap_pre_bias": 0.1739
+        },
+        "B1_BKT_no_forget": {
+          "tracking_mae": 0.1406,
+          "tracking_rmse": 0.2033,
+          "mastery_classification": {
+            "tp": 45,
+            "fp": 118,
+            "fn": 57,
+            "precision": 0.2761,
+            "recall": 0.4412,
+            "f1": 0.3396,
+            "accuracy": 0.8542,
+            "tn": 980
+          },
+          "long_gap_pre_mae": 0.1745,
+          "long_gap_pre_bias": 0.1363
+        },
+        "Ours": {
+          "tracking_mae": 0.1306,
+          "tracking_rmse": 0.1774,
+          "mastery_classification": {
+            "tp": 45,
+            "fp": 89,
+            "fn": 57,
+            "precision": 0.3358,
+            "recall": 0.4412,
+            "f1": 0.3814,
+            "accuracy": 0.8783,
+            "tn": 1009
+          },
+          "long_gap_pre_mae": 0.0819,
+          "long_gap_pre_bias": 0.0007
+        }
+      },
+      "averages": {
+        "B0_running_avg": {
+          "average_prediction": 0.3315
+        },
+        "B1_BKT_no_forget": {
+          "average_prediction": 0.2909
+        },
+        "Ours": {
+          "average_prediction": 0.2493
+        }
+      },
+      "mean_theta": 0.2948,
+      "positive_rate": 0.085
+    },
+    "conflict": {
+      "config": {
+        "sequences_per_scenario": 30,
+        "total_sequences": 120,
+        "seed": 20261225
+      },
+      "summary": {
+        "conflict_detection_rate": 1.0,
+        "high_to_low_confirmed_rate": 1.0,
+        "false_alarm_recovery_rate": 1.0,
+        "low_to_high_confirmed_rate": 1.0,
+        "weak_evidence_specificity": 1.0,
+        "claim_lifecycle_and_audit_integrity": 1.0,
+        "total_sequences": 120
+      },
+      "detail": {
+        "high_to_low": {
+          "n": 30,
+          "detected": 30,
+          "outcome_ok": 30,
+          "no_conflict_ok": null,
+          "audit_ok": 30,
+          "mean_final_mastery": 0.3097
+        },
+        "false_alarm": {
+          "n": 30,
+          "detected": 30,
+          "outcome_ok": 30,
+          "no_conflict_ok": null,
+          "audit_ok": 30,
+          "mean_final_mastery": 0.9081
+        },
+        "low_to_high": {
+          "n": 30,
+          "detected": 30,
+          "outcome_ok": 30,
+          "no_conflict_ok": null,
+          "audit_ok": 30,
+          "mean_final_mastery": 0.3152
+        },
+        "weak_evidence": {
+          "n": 30,
+          "detected": 0,
+          "outcome_ok": null,
+          "no_conflict_ok": 30,
+          "audit_ok": 30,
+          "mean_final_mastery": 0.7899
+        }
+      }
+    }
+  }
+}

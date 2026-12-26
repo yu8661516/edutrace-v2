@@ -1,0 +1,198 @@
+{
+  "slug": "introduction-business",
+  "title": "Introduction to Business",
+  "license": {
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "name": "Creative Commons Attribution License"
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "title": "1 Understanding Economic Systems and Business",
+      "pages": [
+        {
+          "slug": "1-introduction",
+          "title": "Introduction",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:1c542225-081d-4076-81d3-3d4abe62f593.json",
+          "chars": 14683
+        },
+        {
+          "slug": "1-1-the-nature-of-business",
+          "title": "The Nature of Business",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:b97adc9e-9ff7-4e70-8604-09f182019ba5.json",
+          "chars": 28017
+        },
+        {
+          "slug": "1-2-understanding-the-business-environment",
+          "title": "Understanding the Business Environment",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:cabb0f13-a523-475d-9c9c-c8c255fc6d62.json",
+          "chars": 25677
+        },
+        {
+          "slug": "1-3-how-business-and-economics-work",
+          "title": "How Business and Economics Work",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:0cafad1a-91cd-4524-b36d-12c1c880e4a4.json",
+          "chars": 26915
+        },
+        {
+          "slug": "1-4-macroeconomics-the-big-picture",
+          "title": "Macroeconomics: The Big Picture",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:537264d9-0a84-47bd-823e-3093c1d2dcd1.json",
+          "chars": 23178
+        },
+        {
+          "slug": "1-5-achieving-macroeconomic-goals",
+          "title": "Achieving Macroeconomic Goals",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:55347de3-ecd4-4584-b478-43eeccb2603e.json",
+          "chars": 18341
+        },
+        {
+          "slug": "1-6-microeconomics-zeroing-in-on-businesses-and-consumers",
+          "title": "Microeconomics: Zeroing in on Businesses and Consumers",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:78ea8e25-72af-4843-9e65-57fe13f990b6.json",
+          "chars": 25848
+        },
+        {
+          "slug": "1-7-competing-in-a-free-market",
+          "title": "Competing in a Free Market",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:b079347a-3546-4bc7-aa1a-1c8074bc4ef1.json",
+          "chars": 12743
+        },
+        {
+          "slug": "1-8-trends-in-the-business-environment-and-competition",
+          "title": "Trends in the Business Environment and Competition",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:7b713776-b99c-4431-975f-5d4f7a0dae7c.json",
+          "chars": 21636
+        },
+        {
+          "slug": "1-key-terms",
+          "title": "Key Terms",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:73656586-a031-56a4-87ba-053bb6710316.json",
+          "chars": 17721
+        },
+        {
+          "slug": "1-summary-of-learning-outcomes",
+          "title": "Summary of Learning Outcomes",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:1b5546a1-c230-5c92-82fa-d5f70669f8a2.json",
+          "chars": 16543
+        },
+        {
+          "slug": "1-preparing-for-tomorrows-workplace-skills",
+          "title": "Preparing for Tomorrow's Workplace Skills",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:cd71d9a1-58f2-56b3-bf56-7c4f290dd6a1.json",
+          "chars": 5394
+        },
+        {
+          "slug": "1-ethics-activity",
+          "title": "Ethics Activity",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:02b10d06-f39b-5ac6-a802-40e3e743ee34.json",
+          "chars": 6335
+        },
+        {
+          "slug": "1-working-the-net",
+          "title": "Working the Net",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:7ef4dee1-5f57-591d-b0e8-e37918b91a7b.json",
+          "chars": 5519
+        },
+        {
+          "slug": "1-critical-thinking-case",
+          "title": "Critical Thinking Case",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:64fc97dc-ecb6-50a0-93d3-f4ce21b8604b.json",
+          "chars": 7734
+        },
+        {
+          "slug": "1-hot-links-address-book",
+          "title": "Hot Links Address Book",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:5c165a75-7ad5-5452-83d7-1723bb71519e.json",
+          "chars": 5203
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "2 Making Ethical Decisions and Managing a Socially Responsible Business",
+      "pages": [
+        {
+          "slug": "2-introduction",
+          "title": "Introduction",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:288104a9-b9b5-45f7-85e6-5cf074dc65b9.json",
+          "chars": 11662
+        },
+        {
+          "slug": "2-1-understanding-business-ethics",
+          "title": "Understanding Business Ethics",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:477e5fb4-3434-42df-b181-8e44117aa5c0.json",
+          "chars": 17289
+        },
+        {
+          "slug": "2-2-how-organizations-influence-ethical-conduct",
+          "title": "How Organizations Influence Ethical Conduct",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:01fded49-edbc-441d-b9fe-65b1a314a3df.json",
+          "chars": 23308
+        },
+        {
+          "slug": "2-3-managing-a-socially-responsible-business",
+          "title": "Managing a Socially Responsible Business",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:2641e205-6ab3-4ec5-9b09-1ccd1145063c.json",
+          "chars": 18224
+        },
+        {
+          "slug": "2-4-responsibilities-to-stakeholders",
+          "title": "Responsibilities to Stakeholders",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:33ca0b7d-3794-431c-86f2-968d213067f3.json",
+          "chars": 24751
+        },
+        {
+          "slug": "2-5-trends-in-ethics-and-corporate-social-responsibility",
+          "title": "Trends in Ethics and Corporate Social Responsibility",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:0e6bf485-abf0-49d2-9486-a6454e7d7edb.json",
+          "chars": 10390
+        },
+        {
+          "slug": "2-key-terms",
+          "title": "Key Terms",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:7044c2f1-3f84-5c12-b701-1cc2d06d283d.json",
+          "chars": 5815
+        },
+        {
+          "slug": "2-summary-of-learning-outcomes",
+          "title": "Summary of Learning Outcomes",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:6395ea3e-5872-5475-b94b-310b57b11ed0.json",
+          "chars": 9214
+        },
+        {
+          "slug": "2-preparing-for-tomorrows-workplace-skills",
+          "title": "Preparing for Tomorrow's Workplace Skills",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:5b6e1f04-a255-5ed1-81a4-082f201250eb.json",
+          "chars": 5011
+        },
+        {
+          "slug": "2-ethics-activity",
+          "title": "Ethics Activity",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:0f78e310-0251-59c2-8b5a-92f3fd21927d.json",
+          "chars": 7583
+        },
+        {
+          "slug": "2-working-the-net",
+          "title": "Working the Net",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:921fd0ac-4674-500d-96a9-7c767445e205.json",
+          "chars": 5455
+        },
+        {
+          "slug": "2-critical-thinking-case",
+          "title": "Critical Thinking Case",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:aa5e014e-69af-5aa0-8170-39d6438ca03e.json",
+          "chars": 9194
+        },
+        {
+          "slug": "2-hot-links-address-book",
+          "title": "Hot Links Address Book",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4e09771f-a8aa-40ce-9063-aa58cc24e77f@9d3b8c4:3790d3eb-78e7-5a6e-8458-7886e2ca0f1a.json",
+          "chars": 5792
+        }
+      ]
+    }
+  ],
+  "output": "backend\\eval_materials\\openstax_introduction-business_ch1-2.txt",
+  "chars": 151576
+}

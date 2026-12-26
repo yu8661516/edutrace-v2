@@ -1,0 +1,144 @@
+{
+  "slug": "principles-economics-3e",
+  "title": "Principles of Economics 3e",
+  "license": {
+    "url": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike License"
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "title": "1 Welcome to Economics!",
+      "pages": [
+        {
+          "slug": "1-introduction",
+          "title": "Introduction",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:dd99525b-50bb-40ff-ba1e-dd9e345183b4.json",
+          "chars": 7077
+        },
+        {
+          "slug": "1-1-what-is-economics-and-why-is-it-important",
+          "title": "What Is Economics, and Why Is It Important?",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:99d340b7-1345-4b77-87b4-747a7e2f5964.json",
+          "chars": 23851
+        },
+        {
+          "slug": "1-2-microeconomics-and-macroeconomics",
+          "title": "Microeconomics and Macroeconomics",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:d70b25fe-374a-4553-b47e-a21422a6e1b4.json",
+          "chars": 8961
+        },
+        {
+          "slug": "1-3-how-economists-use-theories-and-models-to-understand-economic-issues",
+          "title": "How Economists Use Theories and Models to Understand Economic Issues",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:6ed99720-2eaf-49e8-b816-73d2297ea6e8.json",
+          "chars": 12318
+        },
+        {
+          "slug": "1-4-how-to-organize-economies-an-overview-of-economic-systems",
+          "title": "How To Organize Economies: An Overview of Economic Systems",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:fd2d23a3-1ccd-4593-980e-d7027ab2d6a9.json",
+          "chars": 27286
+        },
+        {
+          "slug": "1-key-terms",
+          "title": "Key Terms",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:e1037b29-92c4-596d-b0ed-50e03aaff6c4.json",
+          "chars": 8125
+        },
+        {
+          "slug": "1-key-concepts-and-summary",
+          "title": "Key Concepts and Summary",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:8db883f9-274a-5f8b-9d17-39b62074d472.json",
+          "chars": 7203
+        },
+        {
+          "slug": "1-self-check-questions",
+          "title": "Self-Check Questions",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:c2c8e273-7535-5f3c-8f31-020dbd425eef.json",
+          "chars": 9385
+        },
+        {
+          "slug": "1-review-questions",
+          "title": "Review Questions",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:d4bfa8d1-4c5c-5e51-b2db-ddd1ce3679bb.json",
+          "chars": 6233
+        },
+        {
+          "slug": "1-critical-thinking-questions",
+          "title": "Critical Thinking Questions",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:ce76d90b-eaea-5689-a9df-752e02743105.json",
+          "chars": 6750
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "2 Choice in a World of Scarcity",
+      "pages": [
+        {
+          "slug": "2-introduction-to-choice-in-a-world-of-scarcity",
+          "title": "Introduction to Choice in a World of Scarcity",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:ca9cd951-dbdc-47f1-be0b-6bf3a669ce2d.json",
+          "chars": 8081
+        },
+        {
+          "slug": "2-1-how-individuals-make-choices-based-on-their-budget-constraint",
+          "title": "How Individuals Make Choices Based on Their Budget Constraint",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:b7c7a31d-06b1-41d4-9d0b-ca54ffb97261.json",
+          "chars": 32610
+        },
+        {
+          "slug": "2-2-the-production-possibilities-frontier-and-social-choices",
+          "title": "The Production Possibilities Frontier and Social Choices",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:071a0776-6f06-4209-aac6-522aa9229b85.json",
+          "chars": 26648
+        },
+        {
+          "slug": "2-3-confronting-objections-to-the-economic-approach",
+          "title": "Confronting Objections to the Economic Approach",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:7e364e3b-4eee-4844-95c2-0a40683d665f.json",
+          "chars": 19318
+        },
+        {
+          "slug": "2-key-terms",
+          "title": "Key Terms",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:3440b692-cb96-5222-9346-6306cebf5e96.json",
+          "chars": 6314
+        },
+        {
+          "slug": "2-key-concepts-and-summary",
+          "title": "Key Concepts and Summary",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:2714152e-7225-57a8-a3f3-8f452885b632.json",
+          "chars": 7957
+        },
+        {
+          "slug": "2-self-check-questions",
+          "title": "Self-Check Questions",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:af5ab6d5-2610-5433-ad82-8f6b6e31897d.json",
+          "chars": 8314
+        },
+        {
+          "slug": "2-review-questions",
+          "title": "Review Questions",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:bf37ab16-f073-5251-9052-e695014a9886.json",
+          "chars": 6533
+        },
+        {
+          "slug": "2-critical-thinking-questions",
+          "title": "Critical Thinking Questions",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:c56981e8-41d5-5796-bb91-06485035ed50.json",
+          "chars": 5403
+        },
+        {
+          "slug": "2-problems",
+          "title": "Problems",
+          "url": "https://openstax.org/apps/archive/20260604.144757/contents/4c34671f-b057-4918-8796-38ca1b2f4151@d5cadb4:0111bbb8-80b7-5b5e-abff-8c8526609310.json",
+          "chars": 4289
+        }
+      ]
+    }
+  ],
+  "output": "backend\\eval_materials\\openstax_principles-economics-3e_ch1-2.txt",
+  "chars": 87822
+}

@@ -1,0 +1,766 @@
+{
+  "passed": 152,
+  "total": 152,
+  "results": [
+    {
+      "name": "A1 /api/health 200 且 status=ok",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A2 version=2.0.0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A3 默认离线规则模式 heuristic / enabled=false",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A4 维度=4 深度=3 教学动作=12",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A5 初始课程数 0、样例数=4",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A6 /api/meta 与 health 一致",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A7 /api/samples 返回 4 份样例且含跨学科样本（经济学）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A8 /api/users 含演示学习者 #1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A9 初始 /api/courses 列表为空",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A10 不存在课程详情 → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A11 不存在课程图谱 → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B1 multipart 上传 Markdown 创建成功",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B1b MD 文档类型识别与单元抽取（经济学示例，学科无关）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B2 上传 TXT 创建成功且抽取单元",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B3 上传 PDF 解析并抽取单元（保留页码）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B4 上传 DOCX 解析并抽取单元",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B5 空白标题 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B6 预算过短（<15 分钟）→ 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B7 空文件上传 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B8 不存在的样例 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B9 样例课程空标题 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C1 样例课程（3 本教材）构建成功",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C2 单元/文档/任务数量符合预期",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C3 编译报告：目标覆盖 100%、先修违规 0、预算可行",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C4 图谱规模：123 节点/133 边、合并 25 次节点、别名/关系融合",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C5 构建流水线步骤完整（ingest→units→compile→migrate）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C6 未启用 LLM：llm.enabled=false、extraction_mode=heuristic",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C7 跨课程迁移字段存在（inherited/diagnostic_required/skipped）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C8 图谱查询：123 节点 / 133 边",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C9 所有边端点均指向存在的节点",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C10 实体对齐：「哈希表」融合多本教材表述且保留别名/多来源",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C11 17 个知识单元节点全部带来源",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 课程详情含 17 单元与任务/依赖/编译报告",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C13 任务分类/先修依赖信息完整",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D1 下一步推荐：包含动作/理由/任务/优先级分量",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D2 推荐附带薄弱点列表",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D3 找到未开始的概念理解任务",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D4 任务详情包含单元描述/目标/来源引文/推荐动作",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D5 默认教学材料：标题/讲解/要点/示例/引文/理由齐全",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D6 相同状态重复请求材料命中缓存（generated_by=cache）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D7 指定教学动作 EXPLAIN 生成材料",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D8 非法教学动作 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D9 不存在任务的材料 → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D10 生成练习题：题干/题型/质量门控通过",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D11 首次答错：判分 0 / incorrect / 反馈含引导",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D12 首次答错：任务进入 in_progress、未完成",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D13 首次证据写入记忆：updated、掌握度低于先验 0.30、无冲突、声明 active",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D13b 新手低掌握时再次答错：正常更新不触发 low_to_high 冲突（需至少 2 条先前证据），证据数累计为 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D14 低掌握（已有 2 条证据）后高可信答对 → 打开 low_to_high 冲突（conflict_opened，disputed 声明，不直接推翻旧判断）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D15 存在冲突时推荐强制 DIAGNOSE 且指向该任务",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D16 学习中心：冲突计数≥1 且包含该单元，进度/薄弱点/事件字段齐全",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D17 冲突期再次答对 → 确认新状态（conflict_confirmed）：冲突关闭、掌握度回升、active 声明、任务完成",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D18 任务 A 冲突确认后：disputed 与旧 active 均 superseded，唯一 active 声明 + memory_conflict_resolved(confirmed_new_state)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D19 冲突解决后下一步不再强制 DIAGNOSE；若任务已通过但掌握度<0.45，则推荐同任务巩固（consolidation=true）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D20 找到第二个未开始的概念理解任务 B",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D21 任务 B 首次答对：掌握度≥0.60、任务完成、声明 active",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D22 任务 B 高掌握后强错误 → 打开 high_to_low 冲突（conflict_opened）、任务重开、写入 task_reopened 事件",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D23 任务 B 冲突时下一步优先 DIAGNOSE 并指向任务 B",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D24 学习中心显示任务 B 单元冲突",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D25 任务 B 冲突期再次答对 → 判定误报（conflict_false_alarm）、冲突关闭、掌握度恢复≥0.55、任务重新完成",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D26 任务 B 误报后：disputed 声明 retracted、旧 active superseded、仅一条 active、事件记录 false_alarm",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D27 误报恢复后学习中心不再显示任务 B 冲突",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D28 找到第三个未开始的概念理解任务 C",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D29 任务 C 首次答对：完成且掌握度≥0.60",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D30 任务 C 答错 → 打开 high_to_low 冲突并重开任务",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D31 任务 C 冲突期再次答错 → 确认新状态（conflict_confirmed）：掌握度低、active 声明生效、任务未完成",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D32 任务 C 确认后：旧 active 与 disputed 均 superseded、仅一条 active、事件 confirmed_new_state",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D33 开放题（应用层级）按评分细则评分：rubric_breakdown 命中、得分≥0.70、低证据强度 0.52",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D34 开放题作答写入记忆并返回评分细则明细/反馈/下一步",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D35 空作答 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D36 不存在的题目 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D37 缺少 question_id → 422",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D38 不存在课程作答 → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D39 课程问答：带引文/相关单元/记忆上下文的回答",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D40 空提问 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D41 问答写入 question_asked 事件",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D42 教学干预：材料投放已记录（含动作/中文名/理由/任务）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E1 学习中心进度统计正确（完成任务数/薄弱点/到期复习/下一步）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E2 记忆视图：summary/units/conflicts/events/interventions 完整",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E3 记忆事件计数与 learning_events 实际行数一致",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E4 事件分页：limit=5 返回 5 条，total 为全量",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E5 事件分页 offset 生效（两页 id 不重叠）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E6 事件类型筛选：memory_conflict 全部匹配且计数一致",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E7 不存在事件类型 → total=0, events=[]",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E8 非法分页 limit=0 → 422",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E9 超限分页 limit=1000 → 422",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E10 event_types 分类计数之和等于总事件数",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E11 找到已有多次证据的状态用于人工修正",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E12 人工修正：返回 ok/新掌握度 0.42/声明版本递增/事件 id",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E13 修正后记忆视图：掌握度 0.42、置信度 0.98、仅一条 active 声明且版本最新",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E14 修正写入 memory_corrected 事件且声明历史保留版本号连续",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E15 修正不存在单元 → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E16 修正非法维度 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E17 修正掌握度越界（1.5）→ 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E18 修正掌握度越界（-0.1）→ 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E19 修正其他课程的单元 id → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E20 遗忘某单元维度：removed 列表含 1 项、返回事件 memory_forgotten",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E21 遗忘后该维度状态消失，相关声明全部标记 forgotten",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E22 重复遗忘幂等：removed=[] 且返回 ok",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E23 遗忘不存在单元 → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "F1 重编排（预算 380/深度 understand）：成功、覆盖 100%、返回 replan_report、任务数变化",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "F2 重编排后原有已完成状态按（单元, 层级）保留",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "F3 重编排后记忆状态与事件未丢失",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "F4 切换聚焦点（图/最短路径）重编排：覆盖 100%、先修 0 违规、预算可行",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "F5 重编排不存在课程 → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "F6 重编排非法深度 → 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "G1 新建更高深度课程：自动迁移旧课程记忆（继承或待诊断参考）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "G2 迁移状态写入新课程：带来源课程信息，不同深度为参考（needs_verification=true）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "G3 存在待验证迁移记忆时下一步优先 DIAGNOSE",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "G4 迁移事件写入 memory_migrated",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "G5 完成迁移诊断作答后：needs_verification 解除并继续学习",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "H1 一键载入演示课程：12 任务、已完成 3、模拟历史、冲突 1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "H2 种子学习中心：到期复习≥1、待处理冲突≥1、薄弱点≥1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "H3 种子下一步：冲突优先 → DIAGNOSE",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "H4 冲突任务材料：action=DIAGNOSE、冲突状态、学习要点与引文齐全",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "H5 诊断答对 → 判定误报并解除冲突",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "H6 冲突解决后下一步切换为到期复习（REVIEW，is_review=true，理由含遗忘风险）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "H7 复习材料：action=REVIEW、记录 review_served 事件",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "H8 完成复习作答：评分正常、记忆更新且 review_count 增加",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "H9 重复 seed（force=false）幂等：返回同一课程且 created=false",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "I1 删除上传课程成功",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "I2 删除后详情 → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "I3 删除课程后各关联表无残留",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "I3b 删除课程后其上传的源文件同步清理",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "I4 删除不存在课程 → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "I5 课程列表与数据库一致",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "I6 学习者 #2 独立拥有种子课程",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J1 所有课程 status=ready",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J2 声明版本号在每个（单元×维度）内从 1 连续递增",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J3 任何（单元×维度）最多一条 active 声明",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J4 声明状态合法 & 证据事件引用均存在",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J5 每个学生状态至少有一条声明历史",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J6 每个现存学生状态恰好 1 条 active 声明；冲突中另有且仅有 1 条 disputed 声明",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J7 无孤立声明（单元存在于同一课程）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J8 全部学习事件 payload 为合法 JSON 且事件类型均在登记集合内",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J9 全部知识来源均可关联到有效节点与片段且引文非空",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J10 全部知识边端点存在于同一课程节点集合",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J11 全部任务均指向本课程知识单元且状态合法",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J12 全部生成题目通过质量门控",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J13 引文与来源片段文本可匹配率≥0.90",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J14 文档记录的已上传源文件均存在",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J15 事件链重放：仅凭 memory_updated 事件即可按公式重建每次掌握度更新与声明版本，且与记录一致",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "K0 诊断测试课程创建成功（聚焦哈希表），存在「哈希表·应用练习」任务且单元有先修",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "K1 诊断接口：沿先修链检查先修单元，返回根因假设/首要假设/诊断计划（离线规则模式）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "K2 未学习场景：先修「查找」被列为候选根因，所有候选信号为 missing_evidence（尚无学习证据）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "K2b 通过真实作答 API 构造学情：查找答错（薄弱），其余先修答对（掌握）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "K3 学情诊断：首要根因是「查找」（low_mastery、1 跳直接先修、路径 哈希表→查找）并给出先修任务与探测建议",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "K4 已掌握的其他先修不再列为根因，根因列表仅保留真实缺口「查找」",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "K5 诊断计划包含先诊断→巩固查找→回到目标任务的步骤",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "K6 人工补齐先修后再次诊断：无先修根因（primary=None），摘要转向当前单元内部原因",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "K7 诊断接口错误处理：不存在任务 / 不存在课程 → 404",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "K8 清理诊断测试课程",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

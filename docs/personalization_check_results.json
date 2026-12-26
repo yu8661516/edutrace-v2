@@ -1,0 +1,805 @@
+{
+  "experiment": "个性化教学对照（同一目标、不同学习历史）",
+  "llm_mode": "heuristic（离线确定性，便于验证证据驱动）",
+  "learners": [
+    {
+      "user_id": 102,
+      "name": "学习者A-薄弱型",
+      "profile": "薄弱型（先修连续答错）",
+      "course_id": 1,
+      "unit_count": 17,
+      "task_count": 16,
+      "simulated_answers": 12,
+      "ancestor_units": [
+        "时间复杂度",
+        "线性表",
+        "查找"
+      ],
+      "ancestor_states": [
+        {
+          "unit": "时间复杂度",
+          "dimension": "apply",
+          "mastery": 0.1356,
+          "mastery_at_update": 0.1356,
+          "confidence": 0.1571,
+          "evidence_count": 2,
+          "conflict": false
+        },
+        {
+          "unit": "时间复杂度",
+          "dimension": "understand",
+          "mastery": 0.0628,
+          "mastery_at_update": 0.0628,
+          "confidence": 0.4671,
+          "evidence_count": 2,
+          "conflict": false
+        },
+        {
+          "unit": "线性表",
+          "dimension": "apply",
+          "mastery": 0.1356,
+          "mastery_at_update": 0.1356,
+          "confidence": 0.1571,
+          "evidence_count": 2,
+          "conflict": false
+        },
+        {
+          "unit": "线性表",
+          "dimension": "understand",
+          "mastery": 0.0628,
+          "mastery_at_update": 0.0628,
+          "confidence": 0.4671,
+          "evidence_count": 2,
+          "conflict": false
+        },
+        {
+          "unit": "查找",
+          "dimension": "apply",
+          "mastery": 0.1356,
+          "mastery_at_update": 0.1356,
+          "confidence": 0.1571,
+          "evidence_count": 2,
+          "conflict": false
+        },
+        {
+          "unit": "查找",
+          "dimension": "understand",
+          "mastery": 0.0628,
+          "mastery_at_update": 0.0628,
+          "confidence": 0.4671,
+          "evidence_count": 2,
+          "conflict": false
+        }
+      ],
+      "next_recommendation": {
+        "action": "REMEDIATE",
+        "action_zh": "针对性补救",
+        "task_id": 1,
+        "task_title": "时间复杂度（概念理解）",
+        "task_unit": "时间复杂度",
+        "task_level": "understand",
+        "rationale": "「时间复杂度」的「概念理解」掌握度仅约 6%，说明存在明确知识缺口，先进行针对性补救讲解，再重新练习。",
+        "consolidation": false,
+        "mastery_stage": "learning",
+        "mastery_stage_zh": "已学习（进行中）",
+        "is_review": false,
+        "priority_score": 0.4613,
+        "components": {
+          "goal_relevance": 0.45,
+          "weakness": 0.9372,
+          "uncertainty": 0.5329,
+          "forgetting_risk": 0.0,
+          "downstream_impact": 1.0,
+          "time_cost": 0.6667
+        },
+        "state": {
+          "mastery": 0.0628,
+          "mastery_at_update": 0.0628,
+          "confidence": 0.4671,
+          "evidence_count": 2
+        }
+      },
+      "diagnosis_for_target": {
+        "target_task": "哈希表（应用练习）",
+        "ancestors_checked": [
+          "线性表",
+          "查找",
+          "时间复杂度"
+        ],
+        "primary": {
+          "unit_title": "线性表",
+          "hop": 1,
+          "path": [
+            "哈希表",
+            "线性表"
+          ],
+          "signals": [
+            "low_mastery"
+          ],
+          "signal_zh": "掌握度很低",
+          "mastery": 0.1356,
+          "mastery_at_update": 0.1356,
+          "confidence": 0.1571,
+          "evidence_count": 2,
+          "score": 0.95,
+          "hypothesis": "「线性表」是「哈希表」的直接先修知识，但当前「独立应用」维度掌握度很低（掌握度约 14%，置信度 16%，2 条证据）；这可能是「哈希表」学习受阻的上游原因，建议先针对「线性表」进行诊断与巩固。",
+          "suggested_probe": "针对先修「线性表」的「独立应用」出诊断题（当前掌握度很低，掌握度约 14%）"
+        },
+        "root_causes": [
+          {
+            "unit_title": "线性表",
+            "hop": 1,
+            "signals": [
+              "low_mastery"
+            ],
+            "score": 0.95,
+            "mastery_at_update": 0.1356
+          },
+          {
+            "unit_title": "查找",
+            "hop": 1,
+            "signals": [
+              "low_mastery"
+            ],
+            "score": 0.95,
+            "mastery_at_update": 0.1356
+          },
+          {
+            "unit_title": "时间复杂度",
+            "hop": 2,
+            "signals": [
+              "low_mastery"
+            ],
+            "score": 0.684,
+            "mastery_at_update": 0.1356
+          }
+        ],
+        "plan": [
+          "① 先诊断：针对先修「线性表」的「独立应用」出诊断题（当前掌握度很低，掌握度约 14%），区分是遗忘、误解还是从未学习。",
+          "② 若诊断确认薄弱：先学习/巩固「线性表」（建议动作 补救讲解 + 练习），再重新评估。",
+          "③ 同时关注其他先修信号：「查找」、「时间复杂度」（见根因列表）。",
+          "④ 先修达标后回到「哈希表（应用练习）」继续练习，并观察掌握度与置信度是否稳定提升。"
+        ],
+        "summary": "「哈希表（应用练习）」的先修链共检查 3 个先修单元，发现 3 条根因假设；首要假设为「线性表」（掌握度很低，路径 哈希表 → 线性表）。"
+      },
+      "recommended_material": {
+        "task_id": 1,
+        "task_title": "时间复杂度（概念理解）",
+        "action": "REMEDIATE",
+        "action_zh": "针对性补救",
+        "title": "时间复杂度 · 概念理解",
+        "generated_by": "heuristic",
+        "rationale": "「时间复杂度」的「概念理解」掌握度仅约 6%，说明存在明确知识缺口，先进行针对性补救讲解，再重新练习。",
+        "explanation_excerpt": "我们先针对「时间复杂度」暴露出的薄弱点做补救。\n\n你当前在「概念理解」的掌握度约 6%、置信度约 47%。\n\n核心内容：时间复杂度(Time Complexity)用于描述算法执行时间随问题规模增长的变化趋势,是选择实现方案时评估性能的核心依据。\n\n需要注意的典型误区：复杂度越低的代码运行一定越快——实际耗时还受数据规模、缓存和常数因子影响,复杂度描述的是增长趋势。\n\n关键要点：循环计数法：通过统计循环体执行次数来估算时间复杂度，嵌套循"
+      },
+      "simulation_log": [
+        {
+          "unit": "时间复杂度",
+          "task": "时间复杂度（概念理解）",
+          "level": "understand",
+          "answers": [
+            {
+              "question_type": "single_choice",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.0983,
+                "confidence": 0.27
+              }
+            },
+            {
+              "question_type": "single_choice",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.0983,
+                "confidence": 0.27
+              },
+              "after": {
+                "mastery": 0.0628,
+                "confidence": 0.4671
+              }
+            }
+          ]
+        },
+        {
+          "unit": "时间复杂度",
+          "task": "时间复杂度（应用练习）",
+          "level": "apply",
+          "answers": [
+            {
+              "question_type": "short_answer",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.2028,
+                "confidence": 0.0819
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.2028,
+                "confidence": 0.0819
+              },
+              "after": {
+                "mastery": 0.1356,
+                "confidence": 0.1571
+              }
+            }
+          ]
+        },
+        {
+          "unit": "线性表",
+          "task": "线性表（概念理解）",
+          "level": "understand",
+          "answers": [
+            {
+              "question_type": "single_choice",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.0983,
+                "confidence": 0.27
+              }
+            },
+            {
+              "question_type": "single_choice",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.0983,
+                "confidence": 0.27
+              },
+              "after": {
+                "mastery": 0.0628,
+                "confidence": 0.4671
+              }
+            }
+          ]
+        },
+        {
+          "unit": "线性表",
+          "task": "线性表（应用练习）",
+          "level": "apply",
+          "answers": [
+            {
+              "question_type": "short_answer",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.2028,
+                "confidence": 0.0819
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.2028,
+                "confidence": 0.0819
+              },
+              "after": {
+                "mastery": 0.1356,
+                "confidence": 0.1571
+              }
+            }
+          ]
+        },
+        {
+          "unit": "查找",
+          "task": "查找（概念理解）",
+          "level": "understand",
+          "answers": [
+            {
+              "question_type": "single_choice",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.0983,
+                "confidence": 0.27
+              }
+            },
+            {
+              "question_type": "single_choice",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.0983,
+                "confidence": 0.27
+              },
+              "after": {
+                "mastery": 0.0628,
+                "confidence": 0.4671
+              }
+            }
+          ]
+        },
+        {
+          "unit": "查找",
+          "task": "查找（应用练习）",
+          "level": "apply",
+          "answers": [
+            {
+              "question_type": "short_answer",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.2028,
+                "confidence": 0.0819
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 0.0,
+              "result": "incorrect",
+              "task_status": "in_progress",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.2028,
+                "confidence": 0.0819
+              },
+              "after": {
+                "mastery": 0.1356,
+                "confidence": 0.1571
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "user_id": 103,
+      "name": "学习者B-进阶型",
+      "profile": "进阶型（先修全部答对并达到巩固标准）",
+      "course_id": 2,
+      "unit_count": 17,
+      "task_count": 16,
+      "simulated_answers": 15,
+      "ancestor_units": [
+        "时间复杂度",
+        "线性表",
+        "查找"
+      ],
+      "ancestor_states": [
+        {
+          "unit": "时间复杂度",
+          "dimension": "apply",
+          "mastery": 0.7271,
+          "mastery_at_update": 0.7271,
+          "confidence": 0.2895,
+          "evidence_count": 4,
+          "conflict": false
+        },
+        {
+          "unit": "时间复杂度",
+          "dimension": "understand",
+          "mastery": 0.6756,
+          "mastery_at_update": 0.6756,
+          "confidence": 0.27,
+          "evidence_count": 1,
+          "conflict": false
+        },
+        {
+          "unit": "线性表",
+          "dimension": "apply",
+          "mastery": 0.7271,
+          "mastery_at_update": 0.7271,
+          "confidence": 0.2895,
+          "evidence_count": 4,
+          "conflict": false
+        },
+        {
+          "unit": "线性表",
+          "dimension": "understand",
+          "mastery": 0.6756,
+          "mastery_at_update": 0.6756,
+          "confidence": 0.27,
+          "evidence_count": 1,
+          "conflict": false
+        },
+        {
+          "unit": "查找",
+          "dimension": "apply",
+          "mastery": 0.7271,
+          "mastery_at_update": 0.7271,
+          "confidence": 0.2895,
+          "evidence_count": 4,
+          "conflict": false
+        },
+        {
+          "unit": "查找",
+          "dimension": "understand",
+          "mastery": 0.6756,
+          "mastery_at_update": 0.6756,
+          "confidence": 0.27,
+          "evidence_count": 1,
+          "conflict": false
+        }
+      ],
+      "next_recommendation": {
+        "action": "INTRODUCE",
+        "action_zh": "引入新知识",
+        "task_id": 23,
+        "task_title": "哈希表（概念理解）",
+        "task_unit": "哈希表",
+        "task_level": "understand",
+        "rationale": "「哈希表」的「无学习证据」维度尚无学习证据，且所有硬性先修任务均已完成，建议先引入新知识。",
+        "consolidation": false,
+        "mastery_stage": "not_started",
+        "mastery_stage_zh": "未开始",
+        "is_review": false,
+        "priority_score": 0.4972,
+        "components": {
+          "goal_relevance": 1.0,
+          "weakness": 0.75,
+          "uncertainty": 1.0,
+          "forgetting_risk": 0.0,
+          "downstream_impact": 0.0667,
+          "time_cost": 0.8333
+        },
+        "state": {
+          "mastery": 0.25,
+          "mastery_at_update": 0.25,
+          "confidence": 0.0,
+          "evidence_count": 0
+        }
+      },
+      "diagnosis_for_target": {
+        "target_task": "哈希表（应用练习）",
+        "ancestors_checked": [
+          "线性表",
+          "查找",
+          "时间复杂度"
+        ],
+        "primary": null,
+        "root_causes": [],
+        "plan": [
+          "① 先修链未发现明显缺口：当前困难更可能来自本单元理解、题目难度或偶然失误。",
+          "② 建议在「哈希表」内先做诊断性提问或更换一道题，确认是否为稳定误解，再决定补救或推进。"
+        ],
+        "summary": "「哈希表（应用练习）」的先修链共检查 3 个先修单元，未发现明显先修缺口。"
+      },
+      "recommended_material": {
+        "task_id": 23,
+        "task_title": "哈希表（概念理解）",
+        "action": "INTRODUCE",
+        "action_zh": "引入新知识",
+        "title": "哈希表 · 概念理解",
+        "generated_by": "heuristic",
+        "rationale": "「哈希表」的「无学习证据」维度尚无学习证据，且所有硬性先修任务均已完成，建议先引入新知识。",
+        "explanation_excerpt": "我们来首次学习「哈希表」。\n\n你当前在「无学习证据」的掌握度约 25%、置信度约 0%。\n\n核心内容：散列表(也称哈希表)通过哈希函数把键映射到桶中,是兼顾平均常数级查找与灵活键类型的通用映射结构。\n\n关键要点：链地址法：把所有映射到同一位置的元素组织成一条链表来解决冲突。；哈希表公式：负载因子 α = n / m；开放地址法：发生冲突时按某种探测规则在表中寻找下一个空位置，如线性探测。"
+      },
+      "simulation_log": [
+        {
+          "unit": "时间复杂度",
+          "task": "时间复杂度（概念理解）",
+          "level": "understand",
+          "answers": [
+            {
+              "question_type": "single_choice",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.6756,
+                "confidence": 0.27
+              }
+            }
+          ]
+        },
+        {
+          "unit": "时间复杂度",
+          "task": "时间复杂度（应用练习）",
+          "level": "apply",
+          "answers": [
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.4058,
+                "confidence": 0.0819
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.4058,
+                "confidence": 0.0819
+              },
+              "after": {
+                "mastery": 0.5192,
+                "confidence": 0.1571
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.5192,
+                "confidence": 0.1571
+              },
+              "after": {
+                "mastery": 0.6295,
+                "confidence": 0.2261
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.6295,
+                "confidence": 0.2261
+              },
+              "after": {
+                "mastery": 0.7271,
+                "confidence": 0.2895
+              }
+            }
+          ]
+        },
+        {
+          "unit": "线性表",
+          "task": "线性表（概念理解）",
+          "level": "understand",
+          "answers": [
+            {
+              "question_type": "single_choice",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.6756,
+                "confidence": 0.27
+              }
+            }
+          ]
+        },
+        {
+          "unit": "线性表",
+          "task": "线性表（应用练习）",
+          "level": "apply",
+          "answers": [
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.4058,
+                "confidence": 0.0819
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.4058,
+                "confidence": 0.0819
+              },
+              "after": {
+                "mastery": 0.5192,
+                "confidence": 0.1571
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.5192,
+                "confidence": 0.1571
+              },
+              "after": {
+                "mastery": 0.6295,
+                "confidence": 0.2261
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.6295,
+                "confidence": 0.2261
+              },
+              "after": {
+                "mastery": 0.7271,
+                "confidence": 0.2895
+              }
+            }
+          ]
+        },
+        {
+          "unit": "查找",
+          "task": "查找（概念理解）",
+          "level": "understand",
+          "answers": [
+            {
+              "question_type": "single_choice",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.6756,
+                "confidence": 0.27
+              }
+            }
+          ]
+        },
+        {
+          "unit": "查找",
+          "task": "查找（应用练习）",
+          "level": "apply",
+          "answers": [
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.3,
+                "confidence": 0.0
+              },
+              "after": {
+                "mastery": 0.4058,
+                "confidence": 0.0819
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.4058,
+                "confidence": 0.0819
+              },
+              "after": {
+                "mastery": 0.5192,
+                "confidence": 0.1571
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.5192,
+                "confidence": 0.1571
+              },
+              "after": {
+                "mastery": 0.6295,
+                "confidence": 0.2261
+              }
+            },
+            {
+              "question_type": "short_answer",
+              "score": 1.0,
+              "result": "correct",
+              "task_status": "completed",
+              "change_kind": "updated",
+              "before": {
+                "mastery": 0.6295,
+                "confidence": 0.2261
+              },
+              "after": {
+                "mastery": 0.7271,
+                "confidence": 0.2895
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "contrast": {
+    "same_goal": "掌握哈希表并能应用（apply，聚焦哈希表，3 本样例教材，预算 600 分钟）",
+    "same_target_task": "哈希表·应用练习",
+    "next_action_differs": true,
+    "next_task_differs": true,
+    "primary_root_cause_differs": true,
+    "recommended_material_action_differs": true,
+    "A_summary": "A 下一步：针对性补救 → 时间复杂度（概念理解）；根因：线性表",
+    "B_summary": "B 下一步：引入新知识 → 哈希表（概念理解）；根因：无先修缺口",
+    "A_material": "针对性补救 · 时间复杂度（概念理解）",
+    "B_material": "引入新知识 · 哈希表（概念理解）"
+  }
+}
