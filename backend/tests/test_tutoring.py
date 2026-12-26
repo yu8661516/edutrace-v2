@@ -130,7 +130,11 @@ def test_material_structured_sections_and_substantive_concept_explanation(db, sa
     course = _course(db, samples, focus="栈")
     task_id = next_recommendation(db, course)["task_id"]
     mat = serve_material(db, course, task_id)
-    assert mat["material_version"] == "v2"
+    assert mat["material_version"] == "v2" and mat.get("material_revision") == "v2.2"
+    # 概念精讲应是连贯行文：无「下面从…展开」「这些概念从不同侧面」「教材首先给出了 N 个」等模板套话与重复标点
+    joined = "\n".join(mat["concept_paragraphs"])
+    for bad in ("下面从", "从不同侧面", "教材首先给出了", "掌握这些内容不仅要", "理解是否到位", "。；", "；。", "。。"):
+        assert bad not in joined, (bad, joined)
     assert mat["definition"] and mat["concept_paragraphs"] and len(mat["concept_paragraphs"]) >= 3
     # 概念精讲不能是寥寥数语：应包含定义 + 关键概念 + 方法/示例/目标等完整段落
     assert len(mat["explanation"]) >= 260, len(mat["explanation"])

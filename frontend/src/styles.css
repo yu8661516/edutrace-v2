@@ -2873,6 +2873,31 @@ input[type="range"] {
 .mat-p:last-child {
   margin-bottom: 0;
 }
+.mat-term {
+  color: #4338ca;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+.mat-p-lead {
+  font-size: 15.5px;
+  color: #111827;
+  font-weight: 600;
+  line-height: 1.95;
+  padding: 10px 14px 10px 16px;
+  border-left: 3px solid #818cf8;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(90deg, #f5f3ff 0%, rgba(245, 243, 255, 0) 72%);
+}
+.mat-p-note {
+  margin-top: 16px;
+  padding: 10px 13px;
+  font-size: 13.5px;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px dashed #dbe2f0;
+  border-radius: 11px;
+  line-height: 1.85;
+}
 .mat-items {
   display: flex;
   flex-direction: column;

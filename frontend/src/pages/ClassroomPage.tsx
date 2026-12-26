@@ -26,12 +26,33 @@ const PRIORITY_FIELDS: { key: string; label: string; weight: number; neg?: boole
 
 const SECTION_KIND_LABEL: Record<string, string> = {
   definition: "先抓住核心",
-  concept: "逐层讲透",
+  concept: "顺着思路读",
   points: "必须掌握",
   example: "学会应用",
   warning: "避开误区",
   check: "检验理解",
 };
+
+/** 把讲解中的「关键术语」轻度高亮，避免大段纯文字带来的阅读疲劳。 */
+function richText(text: string) {
+  const parts = String(text || "").split(/(「[^」]{1,30}」)/g);
+  return parts.map((part, i) =>
+    /^「[^」]{1,30}」$/.test(part) ? (
+      <strong key={i} className="mat-term">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
+function paragraphClass(text: string, index: number, sectionId: string): string {
+  if (sectionId !== "concept") return "mat-p";
+  if (index === 0) return "mat-p mat-p-lead";
+  if (/^(这些内容建立在|把上面的要点)/.test(text)) return "mat-p mat-p-note";
+  return "mat-p";
+}
 
 function materialSections(m: any): any[] {
   if (Array.isArray(m?.sections) && m.sections.length) return m.sections;
@@ -131,7 +152,7 @@ function MaterialContent({ material, onStartPractice }: { material: any; onStart
                 <h3>{sec.title}</h3>
                 {SECTION_KIND_LABEL[kind] && <span className="mat-section-tag">{SECTION_KIND_LABEL[kind]}</span>}
               </header>
-              {sec.text && <p className="mat-definition">{sec.text}</p>}
+              {sec.text && <p className="mat-definition">{richText(sec.text)}</p>}
               {Array.isArray(sec.extra) && sec.extra.length > 0 && (
                 <div className="mat-definition-extra">
                   {sec.extra.map((x: string, i: number) => (
@@ -141,8 +162,8 @@ function MaterialContent({ material, onStartPractice }: { material: any; onStart
               )}
               {Array.isArray(sec.paragraphs) &&
                 sec.paragraphs.map((p: string, i: number) => (
-                  <p key={i} className="mat-p">
-                    {p}
+                  <p key={i} className={paragraphClass(p, i, secId)}>
+                    {richText(p)}
                   </p>
                 ))}
               {Array.isArray(sec.items) && sec.items.length > 0 && (
@@ -151,8 +172,8 @@ function MaterialContent({ material, onStartPractice }: { material: any; onStart
                     <div className="mat-item" key={i}>
                       <div className="mat-item-no">{i + 1}</div>
                       <div className="mat-item-body">
-                        {it.title && <div className="mat-item-title">{it.title}</div>}
-                        <div className="mat-item-text">{it.text}</div>
+                        {it.title && <div className="mat-item-title">{richText(it.title)}</div>}
+                        <div className="mat-item-text">{richText(it.text)}</div>
                       </div>
                     </div>
                   ))}
